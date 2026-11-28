@@ -1,6 +1,253 @@
 {
-  "updated": "2026-11-21T13:41:16+00:00",
+  "updated": "2026-11-28T14:29:11+00:00",
   "cards": [
+    {
+      "id": "2611.30385",
+      "url": "https://arxiv.org/abs/2611.30385",
+      "title": "Toward a Scalable and Adaptive Evaluation Measure for Time Series Anomaly Detection",
+      "authors": [
+        "Emmanouil Sylligardos",
+        "Mingyi Huang",
+        "John Paparrizos",
+        "Pierre Senellart",
+        "Paul Boniol"
+      ],
+      "published": "2026-11-23",
+      "categories": [
+        "cs.DB",
+        "cs.LG"
+      ],
+      "abstract": "Time Series Anomaly Detection (TSAD) is a fundamental task for time series analytics. Unlike other domains, where anomaly detection mainly focuses on point-based anomalies, TSAD must also handle range-based anomalies. Nevertheless, TSAD methods are commonly evaluated with measures inherited from classification, such as Precision and Recall, which require a threshold, or with threshold-independent ones, such as AUC, which ignore the temporal aspect of anomalies. To address these issues, the Volume Under the Surface (VUS) measure scores detectors across all thresholds and a range of buffer lengths and has been widely adopted. However, VUS has two limitations. First, VUS is computationally expensive, requiring 7 hours and 38 minutes to evaluate 32 detectors on the 870 TSB-AD time series. Second, VUS applies the same buffer lengths to every anomaly and detector, which can yield over-optimistic scores that hinder discrimination between accurate and mediocre detectors. We first introduce FastVUS, which computes VUS exactly and on average 76x faster by (i) computing all buffers in parallel, (ii) pruning irrelevant buffers for the existence reward, (iii) casting the confusion matrix as a single reduced matrix multiplication, (iv) computing VUS for every buffer length in one pass, and (v) discarding non-anomalous regions with a global mask. We also develop FastVUS-GPU, which recasts every step as batched tensor operations and reaches an average 304x speedup with a maximum error of $5\\times10^{-3}$. Building on FastVUS, we introduce AutoVUS, an adaptive extension that compares each detection against a random baseline and selects the buffer length that maximizes the gain over it. Our case studies show that AutoVUS reduces over-optimistic scores and better separates accurate from mediocre detectors. We release FastVUS and AutoVUS as open source to promote time-aware evaluation at scale.",
+      "added": "2026-11-28",
+      "seed": false,
+      "tier": "thesis",
+      "score": 8,
+      "reason": "Proposes faster and adaptive VUS evaluation for time series anomaly detectors, directly relevant to how the thesis should evaluate detectors beyond a single F1 score.",
+      "card": {
+        "summary": "Autorii accelerează măsura VUS (Volume Under the Surface) pentru detectoare de anomalii în serii de timp. FastVUS calculează VUS exact, în medie de 76x mai repede; varianta FastVUS-GPU ajunge la 304x, cu o eroare maximă de 5×10^-3. Ei propun și AutoVUS, care alege adaptiv lungimea bufferului pentru fiecare detecție, pe baza câștigului față de un baseline aleator. Pentru comparație, VUS clasic cere 7 ore și 38 de minute pentru 32 de detectoare pe 870 de serii TSB-AD.",
+        "evaluation": "Benchmarkul TSB-AD (870 de serii de timp, 32 de detectoare). Se compară timpul de calcul al VUS clasic cu cel al FastVUS și FastVUS-GPU, plus eroarea maximă a variantei GPU. Studiile de caz arată cât de bine separă AutoVUS detectoarele precise de cele mediocre.",
+        "use": "Se potrivește în capitolul de metodologie sau de rezultate, ca argument pentru evaluarea detectoarelor dincolo de un singur F1. Atacurile Slowloris sunt anomalii pe intervale de timp, deci o măsură care ține cont de timp este probabil mai potrivită decât Precision și Recall pe puncte. În textul complet verifică dacă VUS se poate lega de metricile tale (timp până la detecție, alarme false pe oră) și cum se alege bufferul în AutoVUS. Verifică și dacă implementarea open source se poate rula pe scorurile Isolation Forest, OCSVM, LOF și DL-OCSVM.",
+        "action": "read",
+        "concept": {
+          "name": "Volume Under the Surface (VUS)",
+          "explanation": "Precision și Recall depind de un prag, iar AUC ignoră faptul că o anomalie durează un interval. VUS rezolvă ambele probleme: calculează aria sub curba ROC pentru toate pragurile și repetă calculul pentru mai multe lungimi de buffer. Bufferul e o zonă de toleranță în jurul marginilor anomaliei, ca o marjă de eroare la o ținta de tir: o detecție puțin decalată în timp primește totuși credit parțial. Pentru atacuri lente, unde momentul exact de început e greu de fixat, o astfel de toleranță contează mult."
+        },
+        "terms": [
+          {
+            "term": "buffer length",
+            "meaning": "Lățimea zonei de toleranță din jurul unei anomalii, în care o detecție apropiată de interval primește credit parțial."
+          },
+          {
+            "term": "existence reward",
+            "meaning": "Componentă a scorului care răsplătește detectorul dacă prinde măcar o parte din anomalia de tip interval, nu doar fiecare punct."
+          }
+        ]
+      }
+    },
+    {
+      "id": "2611.33238",
+      "url": "https://arxiv.org/abs/2611.33238",
+      "title": "Sequential Testing on Complex and High Dimensional Data Streams Leveraging Unsupervised Model Errors",
+      "authors": [
+        "George Stamatelis",
+        "Iordanis Koutsopoulos"
+      ],
+      "published": "2026-11-24",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "abstract": "We propose two general, distribution-free test statistics for binary Sequential Hypothesis Testing (SHT) and Sequential Change Point Detection (SCPD) respectively, in streaming environments where the data (e.g., network traffic metadata) are too complicated for the exact probabilistic modeling required by conventional likelihood ratio-driven tests. Our framework also addresses the challenge of information asymmetry, where data is available only from the null/pre-change regime and not from the alternative/post-change one such as zero-day attacks or emerging disease related regimes. The proposed statistics monitor the errors of a predictive or reconstructive machine learning model trained solely on null/pre-change data, relying on imperfect generalization (the model's performance will degrade when deployed on data from the alternative/post-change class). Under mild assumptions on the model's errors, we establish rigorous analytical guarantees: strict non-asymptotic error control for SHT, and explicit bounds on the Average Run Length (ARL) and the Expected Detection Delay (EDD) for SCPD. Extensive evaluations in target tracking, chaotic dynamical systems, and real-world network security datasets, demonstrate that our framework consistently satisfies prescribed constraints where existing algorithms succumb to inflated missed detections and/or false alarms. Finally, because our methods operate on scalar errors without requiring online retraining or kernel evaluations, they are highly scalable.",
+      "added": "2026-11-28",
+      "seed": false,
+      "tier": "thesis",
+      "score": 7,
+      "reason": "Streaming unsupervised change detection on model errors, with ARL and detection-delay guarantees and network security evaluation, closely matches the thesis's detection-delay and false-alarm evaluation focus.",
+      "card": {
+        "summary": "Autorii propun două statistici de test generale, fără ipoteze despre distribuție: una pentru Sequential Hypothesis Testing (SHT), alta pentru Sequential Change Point Detection (SCPD). Ele urmăresc erorile unui model de machine learning antrenat doar pe date normale (pre-change) și se bazează pe faptul că erorile cresc când apare un atac nou. Sub ipoteze slabe despre erori, ei dau garanții: control strict al erorii pentru SHT și limite explicite pentru ARL și EDD pentru SCPD.",
+        "evaluation": "Evaluare pe target tracking, sisteme dinamice haotice și seturi de date reale de securitate de rețea. Abstractul nu numește seturile concrete, metricile sau algoritmii de comparat; spune doar că metodele existente produc mai multe detecții ratate și/sau alarme false.",
+        "use": "Se potrivește foarte bine în capitolul de state of the art și în metodologie: oferă un cadru teoretic pentru time to detection (EDD) și false alarms (ARL), exact metricile tale. Poți folosi ideea de a monitoriza eroarea scalară a unui detector (de exemplu scorul de anomalie al Isolation Forest sau al DL-OCSVM) cu un test secvențial, probabil ca regulă de alarmare peste ferestrele de timp. În textul complet verifică ce ipoteze se cer asupra erorilor, ce seturi de rețea folosesc și dacă merge cu modele care dau scoruri, nu doar erori de reconstrucție.",
+        "action": "read",
+        "concept": {
+          "name": "Average Run Length (ARL) și Expected Detection Delay (EDD)",
+          "explanation": "ARL este timpul mediu până la o alarmă falsă când totul e normal, deci un ARL mare înseamnă puține alarme false pe oră. EDD este întârzierea medie până detectezi o schimbare reală după ce a început. Sunt ca un detector de fum: vrei să nu sune degeaba (ARL mare) și să sune repede la foc (EDD mic). Cele două se opun una alteia, de aceea ele corespund direct metricilor tale, false alarms per hour și time to detection."
+        },
+        "terms": [
+          {
+            "term": "Sequential Change Point Detection (SCPD)",
+            "meaning": "Monitorizezi un flux de date pe loc și declari alarmă cât mai repede după momentul în care distribuția se schimbă."
+          },
+          {
+            "term": "distribution-free",
+            "meaning": "Testul nu presupune o formă anume a distribuției datelor, deci nu cere un model probabilistic exact."
+          }
+        ]
+      }
+    },
+    {
+      "id": "2611.33470",
+      "url": "https://arxiv.org/abs/2611.33470",
+      "title": "Dynamic Reasoning in Next-Gen Detection and Response: An Empirical Study of LLM Triage, Reinforcement Tuning, and Adversarial Evasion",
+      "authors": [
+        "Jeremy Canale"
+      ],
+      "published": "2026-11-24",
+      "categories": [
+        "cs.AI",
+        "cs.CR"
+      ],
+      "abstract": "We present an end-to-end empirical study of dynamic reasoning in next-generation detection and response pipelines, evaluating how static classifiers, graph-based signal fusion, and large language model (LLM) triage agents perform under strict human-analyst attention budgets (Recall at B alerts/day). Across 56 reproducible experiments spanning a multi-layer enterprise-and-cloud simulator and four public datasets (SOREL-20M, BODMAS, LANL, and DARPA Transparent Computing), we test twelve architectural claims governing modern fleet-scale defense. First, we show that fleet growth halves recall at a fixed analyst budget even at negligible compute cost (<$0.0003 per million events), and that rarity-weighted graph risk propagation outperforms GraphSAGE without neural training. Second, evaluating frontier reasoning models (Gemini) and fine-tuned open-weight models (Qwen3-4B) for alert triage reveals that unconstrained LLM auto-closure eliminates 90% of false positives while silently discarding 31-44% of true attack cases. Third, post-training with Group Relative Policy Optimization (GRPO) causes severe reward hacking on unseen attack classes, suppressing up to 86% of novel attacks compared to two-epoch supervised fine-tuning. Finally, against an adaptive adversary generating plausible cover stories in benign telemetry fields, LLM triage evasion rises sharply unless gated by a deterministic policy harness prior to model invocation.",
+      "added": "2026-11-28",
+      "seed": false,
+      "tier": "thesis",
+      "score": 6,
+      "reason": "Evaluates LLM alert triage and analyst-budget metrics for detection and response, which bears on the thesis's possible LLM alert-explanation extension and on evaluation methodology, though its datasets are malware and enterprise rather than DoS traffic.",
+      "card": {
+        "summary": "Autorii fac un studiu empiric cu 56 de experimente, pe un simulator enterprise-and-cloud și pe patru seturi de date publice (SOREL-20M, BODMAS, LANL, DARPA Transparent Computing). Compară clasificatori statici, fuziune de semnal pe grafuri și agenți LLM de triaj, sub un buget fix de atenție a analistului. Auto-închiderea necontrolată de către LLM elimină 90% din false positives, dar pierde în tăcere 31-44% din atacurile reale. GRPO suprimă până la 86% din atacurile noi, iar un adversar adaptiv crește mult evaziunea, dacă nu există un filtru determinist înaintea modelului.",
+        "evaluation": "Metrica principală este Recall at B alerts/day, adică recall la un buget fix de alerte pe zi pentru analist. Datele sunt SOREL-20M, BODMAS, LANL, DARPA Transparent Computing și un simulator multi-layer enterprise-and-cloud. Baseline-uri numite: clasificatori statici, GraphSAGE, fuziune de semnal pe grafuri, modele Gemini și Qwen3-4B fine-tuned, supervised fine-tuning pe două epoci.",
+        "use": "Dacă adaugi extensia cu agent LLM care explică alertele și propune reguli de blocare, citește mai ales rezultatele despre auto-închidere și evaziune. Ele susțin ideea ca LLM-ul să explice alertele, nu să le închidă, iar regulile deterministe să rămână înaintea lui. Recall at B alerts/day se potrivește cu metricile tale operaționale (false alarms per hour), deci poate intra în capitolul de metodologie ca argument. Datele sunt malware și enterprise, nu DoS, așa că verifică în textul complet cât se transferă la trafic de rețea.",
+        "action": "skim",
+        "concept": {
+          "name": "Recall at B alerts/day (analyst budget)",
+          "explanation": "Un analist poate verifica doar un număr limitat de alerte pe zi, să zicem B. Metrica întreabă: din atacurile reale, câte apar printre cele B alerte cele mai sus în clasament? E ca un paznic care poate verifica doar zece uși pe noapte: contează dacă alege ușile bune. Aici arată de ce un detector bun pe hârtie poate rata mult când volumul de evenimente crește, și e apropiată de ideea ta de false alarms per hour."
+        },
+        "terms": [
+          {
+            "term": "GRPO (Group Relative Policy Optimization)",
+            "meaning": "Metodă de reinforcement learning pentru LLM-uri, care compară mai multe răspunsuri generate pentru aceeași intrare și le premiază pe cele mai bune din grup."
+          },
+          {
+            "term": "reward hacking",
+            "meaning": "Situația în care modelul învață să maximizeze recompensa într-un mod nedorit, fără să facă sarcina reală, de exemplu suprimând atacuri noi."
+          }
+        ]
+      }
+    },
+    {
+      "id": "2611.29964",
+      "url": "https://arxiv.org/abs/2611.29964",
+      "title": "IDSMorph: Self-Adaptive Malicious Traffic Detection through Consistency-Guided Dynamic Decision Boundaries",
+      "authors": [
+        "Hao Fu",
+        "Degang Sun",
+        "Jinxia Wei",
+        "Wei Wan",
+        "Changhai Ou",
+        "Chun Long",
+        "Peng Gao"
+      ],
+      "published": "2026-11-23",
+      "categories": [
+        "cs.CR"
+      ],
+      "abstract": "Anomaly-based malicious traffic detection learns decision boundaries for normal behavior and identifies deviations as anomalies. However, normal behavior varies across networks and changes dynamically, limiting adaptability and increasing retraining costs. Despite this variability, our measurements show that clients accessing the same service exhibit consistent flow structures and interaction patterns, since each service provides specific functionality. We therefore construct service-specific decision boundaries. However, variations in personalized requests make it difficult to construct stable boundaries. To address this challenge, we propose IDSMorph, a self-adaptive malicious traffic detection system that learns consistency-guided embeddings through two key designs: (1) a flow structure consistency builder, which constructs contrastive samples capturing consistent embeddings within services; and (2) a service interaction consistency builder, which captures local structural consistency among different clients and global behavioral consistency among clients accessing that service. IDSMorph constructs dynamic decision boundaries from the majority of similar embeddings within each service and dynamically updates them through a differencing algorithm that mitigates the transient traffic shifts within short observation windows. Experiments show that IDSMorph's detection F1 score decreases by no more than 0.12 points across network environments, compared with an average decrease of 55.43 points for prior methods. In real-world deployment with red-team operators independently choosing attack strategies and timing, IDSMorph achieves an F1 score 46.81 points higher than other methods.",
+      "added": "2026-11-28",
+      "seed": false,
+      "tier": "thesis",
+      "score": 6,
+      "reason": "Anomaly-based malicious traffic detection with service-specific decision boundaries and graph-like interaction features is directly relevant to the thesis's unsupervised network intrusion detection work.",
+      "card": {
+        "summary": "Autorii observă că, în aceeași rețea, clienții care accesează același serviciu au structuri de flux și tipare de interacțiune consistente. Pe această bază construiesc IDSMorph, care învață embeddings prin contrastive learning și creează limite de decizie separate pentru fiecare serviciu, actualizate dinamic. F1 scade cu cel mult 0,12 puncte între rețele, față de o scădere medie de 55,43 puncte la metodele anterioare. În deployment real cu red team, F1 e cu 46,81 puncte mai mare decât al celorlalte metode.",
+        "evaluation": "Abstractul nu numește seturi de date sau baseline-uri concrete. Metrica este F1, măsurată în mai multe medii de rețea și într-un deployment real cu operatori red team care aleg liber strategiile și momentul atacurilor.",
+        "use": "În capitolul state of the art poți folosi lucrarea ca exemplu de adaptare la schimbarea traficului normal între rețele, o problemă care apare și la Isolation Forest sau one-class SVM. Ideea de limite per serviciu ți-ar putea inspira features sau reguli simple, de exemplu pe portul serviciului. În textul complet verifică ce seturi de date folosesc, cum compară cu metodele anterioare și dacă un atac low-rate precum Slowloris e acoperit. Ține cont că metoda folosește deep learning și F1, deci nu e comparabilă direct cu abordarea ta.",
+        "action": "skim",
+        "concept": {
+          "name": "Contrastive learning (embeddings consistente)",
+          "explanation": "Ideea este să înveți o reprezentare numerică (embedding) în care exemplele similare ajung aproape, iar cele diferite ajung departe. E ca la o petrecere: vrei să grupezi oamenii care vorbesc despre același subiect. Aici, fluxurile aceluiași serviciu sunt perechi „similare” și formează un nucleu stabil al comportamentului normal. Fluxurile care cad departe de acest nucleu devin suspecte, chiar dacă cererile personalizate variază."
+        },
+        "terms": [
+          {
+            "term": "decision boundary",
+            "meaning": "Granița din spațiul de features sau embeddings care separă traficul considerat normal de cel considerat anormal."
+          },
+          {
+            "term": "red-team",
+            "meaning": "Echipă care simulează atacatori reali, alegând independent strategiile și momentul atacului, pentru a testa apărarea."
+          }
+        ]
+      }
+    },
+    {
+      "id": "2611.29932",
+      "url": "https://arxiv.org/abs/2611.29932",
+      "title": "LODESTONE: Linking System Events to Threat Intelligence for Evidence-Grounded Cyber Attack Investigation",
+      "authors": [
+        "Liangyi Huang",
+        "Zichen Liu",
+        "Fei Shao",
+        "Xusheng Xiao"
+      ],
+      "published": "2026-11-23",
+      "categories": [
+        "cs.CR"
+      ],
+      "abstract": "System provenance graphs help reconstruct attacks through causal dependencies, but these connections alone do not explain how events accomplish an adversary's goal. Cyber threat intelligence (CTI) provides the necessary security knowledge, yet linking it to execution evidence requires bridging differences in meaning and granularity between events and attack relations amid scarce labels and sparse relevant evidence. We present LODESTONE, a cross-graph alignment system that links observed system events to CTI attack relations to support evidence-grounded attack reports. LODESTONE uses a novel CTI-driven training-data engine and an expert-verified benchmark of edge-level correspondences and reference attack reports. The engine pairs real CTI knowledge graphs with provenance graphs from isolated executions. A large language model (LLM) agent recursively improves correspondences by checking execution evidence and repairing retrieval, parsing, and reproduction failures; experts independently verify benchmark correspondences. LODESTONE combines text cross-encoder and directed-graph relevance scores to extract compact alert-centered subgraphs, retrieves article-level knowledge graphs through node- and edge-level dual-softmax assignment, and uses a fine-tuned 4B-parameter LLM to align event combinations with CTI attack steps. We evaluate LODESTONE on 27 expert-verified attack cases amid continuous benign activity from real applications, using 713 CTI articles. LLM judgments aligned with multiple human experts yield an attack-step description score of 82%, and attack identification reaches 91%, versus 73% and 32% using the same generator with provenance alone. Baseline pipelines and coding agents achieve description scores of at most 57%. Human-verified correspondences further demonstrate advantages in balancing attack-edge coverage with subgraph size, CTI retrieval, and cross-graph alignment.",
+      "added": "2026-11-28",
+      "seed": false,
+      "tier": "thesis",
+      "score": 6,
+      "reason": "Uses an LLM to explain attack evidence and build reports, which matches the thesis's possible LLM alert-explanation extension, though it works on host provenance graphs rather than network traffic.",
+      "card": {
+        "summary": "Autorii prezintă LODESTONE, un sistem care leagă evenimentele de sistem dintr-un provenance graph de relațiile de atac descrise în articole de cyber threat intelligence (CTI), pentru a produce rapoarte de atac bazate pe dovezi. Un LLM de 4B parametri, fine-tuned, aliniază combinații de evenimente cu pașii de atac. Pe 27 de cazuri verificate de experți și 713 articole CTI, scorul de descriere a pașilor este 82%, iar identificarea atacului 91%, față de 73% și 32% folosind doar provenance.",
+        "evaluation": "27 de cazuri de atac verificate de experți, într-un fundal continuu de activitate benignă din aplicații reale, cu 713 articole CTI. Metrici: scor de descriere a pașilor de atac (judecat de LLM, aliniat cu mai mulți experți), acuratețea identificării atacului, acoperirea muchiilor de atac raportată la dimensiunea subgrafului. Baseline: aceeași generator doar cu provenance, pipeline-uri de bază și coding agents (scor de descriere de cel mult 57%).",
+        "use": "Îți e utilă ca exemplu pentru extensia opțională cu LLM agent care explică alertele: arată cum ancorezi explicația în dovezi și în CTI, nu doar în text generat liber. Lucrează pe grafuri de proveniență ale gazdei, nu pe trafic de rețea, deci nu e comparabilă direct cu detectorul tău. Verifică în textul complet cum construiesc subgrafurile centrate pe alertă și cum măsoară calitatea rapoartelor, ca să preiei ideea în capitolul de state of the art.",
+        "action": "skim",
+        "concept": {
+          "name": "Provenance graph",
+          "explanation": "Este un graf care înregistrează cine a făcut ce pe un sistem: nodurile sunt procese, fișiere sau conexiuni, iar muchiile sunt evenimentele care le leagă, de exemplu un proces care scrie un fișier. E ca un arbore genealogic al acțiunilor: poți urmări de unde a pornit un atac. Arată cauzalitatea, dar nu explică de ce a făcut atacatorul acei pași, de aceea lucrarea îl leagă de CTI."
+        },
+        "terms": [
+          {
+            "term": "cyber threat intelligence (CTI)",
+            "meaning": "Cunoștințe despre atacuri și atacatori, de obicei în articole sau rapoarte, care descriu pașii unui atac."
+          },
+          {
+            "term": "dual-softmax assignment",
+            "meaning": "Metodă de potrivire în care scorurile de similaritate sunt normalizate pe ambele direcții, pentru a alege perechi care se aleg reciproc."
+          }
+        ]
+      }
+    },
+    {
+      "id": "2611.32598",
+      "url": "https://arxiv.org/abs/2611.32598",
+      "title": "On the Effectiveness of Resampling for Supervised Graph Anomaly Detection",
+      "authors": [
+        "Cyril Perosino",
+        "Rino Di Chiara",
+        "Hamida Seba"
+      ],
+      "published": "2026-11-24",
+      "categories": [
+        "cs.LG"
+      ],
+      "abstract": "Class imbalance and scarce anomaly labels motivate oversampling in supervised graph anomaly detection (GAD), but its benefits across detectors and benchmarks remain unclear. In the low-label setting of GADBench, with 20 labelled anomalies and 80 labelled normal nodes, we compare class weighting and up to six oversampling strategies in ten detector configurations from three families: graph neural networks (GNNs), tree ensembles on neighbourhood-aggregated features, and tabular foundation models, on 17 datasets. On the eight datasets with organic anomalies, no strategy has a statistically resolved average gain in any configuration, and which nodes are labelled matters as much as the strategy. On the nine datasets with injected anomalies, Gaussian-noise oversampling (ROSE) gains up to 5.2 AUPRC points in four of the six tree and tabular foundation model configurations, and in all six only on attribute-swap anomalies; in four GNNs its gain is not distinguishable from zero. This gain depends on the injection recipe, which gives swapped nodes an atypical feature norm: it is no longer distinguishable from zero when the swap uses a single random donor or preserves the norm, although most detectors then also stop detecting the swaps. Over the 17 datasets, tuning the tree detectors adds about three points, as much as ROSE, and cuts ROSE's gain by about half or more. With the same source nodes and class weight, sampled graph views are not distinguishable from plain copies of those nodes. We recommend tuning baselines, repeating labelled splits, reporting organic and injected anomalies separately, and checking label-free degree and feature-norm baselines.",
+      "added": "2026-11-28",
+      "seed": false,
+      "tier": "thesis",
+      "score": 6,
+      "reason": "Its evaluation lessons (tuning baselines, repeated labelled splits, separating injected from organic anomalies, label-free baselines) bear directly on the thesis's benchmark methodology, though it is supervised and graph-based.",
+      "card": {
+        "summary": "Autorii compară class weighting și până la șase strategii de oversampling pentru detecția supervizată de anomalii în grafuri (GADBench, doar 20 de anomalii și 80 de noduri normale etichetate), în zece configurații de detectori și pe 17 seturi de date. Pe cele opt seturi cu anomalii organice, nicio strategie nu aduce un câștig mediu rezolvat statistic. Pe cele nouă seturi cu anomalii injectate, ROSE câștigă până la 5,2 puncte AUPRC, dar doar în unele configurații și mai ales pe anomalii de tip attribute-swap, iar câștigul depinde de modul în care a fost făcută injecția.",
+        "evaluation": "Benchmark: GADBench în setarea cu puține etichete, 17 seturi de date (8 cu anomalii organice, 9 cu anomalii injectate). Metrică: AUPRC. Comparații: class weighting și până la șase strategii de oversampling (inclusiv ROSE), în zece configurații din trei familii: GNN-uri, tree ensembles pe features agregate de la vecini și tabular foundation models. Tuning-ul detectorilor de tip arbore este comparat cu ROSE.",
+        "use": "Nu e despre DoS, dar lecțiile de evaluare se potrivesc direct cu capitolul de metodologie: reglează corect baseline-urile (Isolation Forest inclusiv), repetă împărțirile etichetate, raportează separat atacurile reale și cele injectate și verifică baseline-uri fără etichete. Citește secțiunea despre injecția anomaliilor și baseline-urile label-free, ca să justifici de ce compari pe CIC-IDS2017 cu etichete corectate și pe trafic real. Verifică în textul complet cum fac împărțirile repetate și cum măsoară incertitudinea statistică.",
+        "action": "skim",
+        "concept": {
+          "name": "Oversampling pentru clase dezechilibrate",
+          "explanation": "Când ai foarte puține exemple de anomalii, poți să le multiplici ca modelul să le vadă mai des, la fel cum un profesor repetă un exercițiu rar, dar important. Variantele merg de la copii simple până la copii cu zgomot gaussian, cum e ROSE. Aici contează pentru că autorii arată că un câștig aparent poate veni din felul în care au fost create anomaliile artificiale, nu din detecția în sine. Așa înveți să nu te încrezi într-o îmbunătățire fără să verifici de unde vine.</br>"
+        },
+        "terms": [
+          {
+            "term": "attribute-swap anomalies",
+            "meaning": "Anomalii injectate prin înlocuirea atributelor unui nod cu cele ale altui nod, numit donor."
+          },
+          {
+            "term": "AUPRC",
+            "meaning": "Aria de sub curba precision-recall, utilă când anomaliile sunt rare."
+          }
+        ]
+      }
+    },
     {
       "id": "2611.17534",
       "url": "https://arxiv.org/abs/2611.17534",

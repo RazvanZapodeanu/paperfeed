@@ -2329,5 +2329,1748 @@
     "reason": "Radio astronomy source ranking with Isolation Forest variants is outside network traffic and defensive security, so it offers little for the thesis or practitioner reading.",
     "tier": "skip",
     "score": 2
+  },
+  "2611.34876": {
+    "date": "2026-11-28",
+    "title": "SoK: When FL Clients Cannot Train -- Delegated Federated Learning for IoT",
+    "reason": "A federated learning systematization for IoT delegation concerns privacy and attribution, not network intrusion detection, DoS, or evaluation of traffic anomaly detectors, so it fits neither the thesis nor the defensive field tier.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.34868": {
+    "date": "2026-11-28",
+    "title": "A Survey of Security, Privacy, and Ethics of Large Language Models in Telecom",
+    "reason": "A survey of privacy, security, and ethics risks of LLMs deployed in telecom, which falls under AI safety and governance rather than network intrusion detection or DoS detection.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.34859": {
+    "date": "2026-11-28",
+    "title": "Model Weights, Airlocks and Sandboxes: A Call for Technical Validation of Re-identification Tests under the EDPB Anonymisation Guidelines",
+    "reason": "Covers privacy anonymisation law and re-identification testing of AI model weights, which is outside the reader's network intrusion detection work and falls under the skip list's privacy topics.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.34835": {
+    "date": "2026-11-28",
+    "title": "Full Structure Recovery of Linearized Reed-Solomon Codes",
+    "reason": "Cryptanalysis of linearized Reed-Solomon codes for post-quantum code-based encryption is relevant to neither the reader's network-traffic detection thesis nor defensive practice, so it falls outside all useful tiers.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.34770": {
+    "date": "2026-11-28",
+    "title": "Make the Adversary Spend More: Stateful Deception as a Cost-Exchange Primitive for AI-Era Cyber Defense",
+    "reason": "Defensive SSH honeypot with a local LLM renderer and cost-based evaluation; practical for defenders but not directly citable for the DoS/anomaly-detection thesis.",
+    "tier": "field",
+    "score": 4
+  },
+  "2611.34696": {
+    "date": "2026-11-28",
+    "title": "Distance from the Truth: Why Fragmented Merchant Underwriting Misses Risk, and What Source-Attributable Evidence Changes",
+    "reason": "Merchant underwriting and KYC evidence architecture is fintech/payments compliance, not network intrusion detection or DoS, so it fits neither the thesis nor defensive field topics.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.34684": {
+    "date": "2026-11-28",
+    "title": "BridgeHammer: DNN Backdoor Attack via CPU-iGPU Shared-memory Rowhammer",
+    "reason": "Rowhammer-based backdoor attack on DNNs running on CPU-iGPU shared memory is an attack on AI model integrity with hardware fault injection, which falls under the skip tier (attacks on AI models, hardware security, purely offensive work).",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.34623": {
+    "date": "2026-11-28",
+    "title": "From Models to Services: Systematizing Security Assurance for Model-as-a-Service",
+    "reason": "A systematization of LLM Model-as-a-Service security assurance, focused on attacks and defenses for cloud LLM services, which falls under AI-model attacks and AI safety that the reader's scope excludes.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.34505": {
+    "date": "2026-11-28",
+    "title": "Know the Design, Pick the Attack: Sentence-Keyed Watermarks for LLMs",
+    "reason": "LLM text watermarking and its attacks are outside the reader's network-traffic anomaly detection thesis and not a practitioner defensive topic, so skip.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.34470": {
+    "date": "2026-11-28",
+    "title": "Fuel as Identity: Authenticating Inter-Satellite Laser Links after Total Key Compromise",
+    "reason": "Satellite inter-link authentication after total key compromise is a niche cryptographic protocol paper outside network intrusion detection, DoS, datasets, evaluation methodology, or alert-explaining LLMs, so it falls under skip.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.34417": {
+    "date": "2026-11-28",
+    "title": "Northstar: Efficient Verifiable Negacyclic Polynomial Arithmetic with Applications to Encrypted Lattice-based Multi-Asset ERC-20 and Verifiable FHE",
+    "reason": "Lattice-based verifiable FHE and encrypted ERC-20 on blockchain fall under cryptography and blockchain, which the reader's skip tier explicitly excludes.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.34380": {
+    "date": "2026-11-28",
+    "title": "AgentLens: Graph-guided Security Auditing for LLM-based Agents",
+    "reason": "Offensive-leaning vulnerability discovery and exploit validation in LLM agent applications, outside network traffic anomaly detection and not a thesis citation.",
+    "tier": "skip",
+    "score": 3
+  },
+  "2611.34340": {
+    "date": "2026-11-28",
+    "title": "Poisoning Attacks to Local Differential Privacy Protocols for Dynamic Graphs",
+    "reason": "Data poisoning attacks on local differential privacy protocols for dynamic graphs are adversarial ML work on privacy protocols, not network intrusion detection, so they fall outside the thesis and field scope and count as skip.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.34278": {
+    "date": "2026-11-28",
+    "title": "Latent-in-the-Middle: On the Security of Cross-Model Latent Communication in Multi-Agent Systems",
+    "reason": "Studies jailbreaks and prompt injection on LLM latent KV-cache handoffs, which is AI-model safety rather than network intrusion detection or defensive ML for traffic.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.34258": {
+    "date": "2026-11-28",
+    "title": "Train-Only-Constrained LM for Synthetic Clinical Trajectories: Leak-Safe Calibration and Auditable Dynamics",
+    "reason": "Clinical time-series synthesis with a GPT-style LM and membership-inference audit is unrelated to network intrusion detection, DoS, or security defense, so it falls outside the thesis and field scope.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.34229": {
+    "date": "2026-11-28",
+    "title": "Evaluating Post-Quantum and Hybrid Signatures for Blockchains: Performance, Storage and Ledger Growth",
+    "reason": "Post-quantum signatures for blockchains concern cryptography and ledger storage, which falls outside the reader's network-intrusion-detection thesis and is not defensive ML work, so it is skipped.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.34181": {
+    "date": "2026-11-28",
+    "title": "Agentic-Level Adversarial Purification: Revisiting Diffusion Purifiers on Native-Resolution Agentic Inputs",
+    "reason": "Adversarial purification of vision-language agents is AI-model robustness, not network traffic anomaly detection, so it falls under the skip category.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.33810": {
+    "date": "2026-11-28",
+    "title": "FlipVLA: Backdoor Attacks on Vision-Language-Action(VLA) Models Only Through Bit Flips",
+    "reason": "Backdoor bit-flip attack on robot VLA models is an attack on AI models, which falls under the skip tier for this reader.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.33741": {
+    "date": "2026-11-28",
+    "title": "FlashProve-Next: Verifiable Inference for Production LLM APIs",
+    "reason": "Zero-knowledge proofs for verifying LLM API inference are cryptography and AI-serving integrity, outside the reader's network anomaly detection and defensive-ML scope.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.33672": {
+    "date": "2026-11-28",
+    "title": "Node Differential Privacy via Node-Stable Graph Projections",
+    "reason": "Node-differential privacy for graph-structured data with graph projections is a theory-heavy privacy paper outside the reader's network-intrusion detection focus and not a practitioner defensive topic.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.33666": {
+    "date": "2026-11-28",
+    "title": "Bounding the security of the FALCON signature scheme in the quantum random oracle model",
+    "reason": "Post-quantum signature scheme security proof for FALCON in the QROM; cryptography is explicitly in the skip tier.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.33605": {
+    "date": "2026-11-28",
+    "title": "The Detour Is the Danger: Preserving Security During LLM Agent Recovery",
+    "reason": "Studies LLM agent recovery and security obligations in MCP/Skill workflows, which is AI agent safety rather than network traffic detection, detection rules, or defensive ML the reader needs.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.33595": {
+    "date": "2026-11-28",
+    "title": "Small Leaks Sink Great Ships: Automated Analysis of Protocols That Tolerate Low-Entropy Keys",
+    "reason": "Formal symbolic verification of cryptographic protocols with low-entropy keys falls under the skip category (cryptography), not network anomaly detection or DoS.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.33519": {
+    "date": "2026-11-28",
+    "title": "PRECEPT: Security Self-Improvement of Coding Agents via Evolving Principles",
+    "reason": "Studies coding agents that write secure code, which falls outside the reader's network-traffic anomaly detection focus and is not a detector, dataset, or evaluation paper.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.33508": {
+    "date": "2026-11-28",
+    "title": "Merkle Trees Minimize Verifier Complexity in the ROM",
+    "reason": "Cryptographic lower bound on hash-based vector commitments in the random oracle model; relevant to crypto theory and SNARK internals, not to network anomaly detection or defensive ML practice.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.33486": {
+    "date": "2026-11-28",
+    "title": "Benchmarking Open-Ended Vulnerability Discovery in Windows Kernel Binaries",
+    "reason": "Offensive benchmark of LLM agents finding vulnerabilities in Windows kernel binaries, with no detection, defense, or DoS relevance to the thesis.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.33470": {
+    "date": "2026-11-28",
+    "title": "Dynamic Reasoning in Next-Gen Detection and Response: An Empirical Study of LLM Triage, Reinforcement Tuning, and Adversarial Evasion",
+    "reason": "Evaluates LLM alert triage and analyst-budget metrics for detection and response, which bears on the thesis's possible LLM alert-explanation extension and on evaluation methodology, though its datasets are malware and enterprise rather than DoS traffic.",
+    "tier": "thesis",
+    "score": 6
+  },
+  "2611.33453": {
+    "date": "2026-11-28",
+    "title": "SecID: An LLM-Guided Framework for Threat-Aware Secondary Asset Identification with Quantitative RTL Analysis",
+    "reason": "Hardware RTL security asset identification with LLM agents falls outside the reader's network-traffic anomaly detection focus and is not a practitioner defensive topic.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.33406": {
+    "date": "2026-11-28",
+    "title": "WADJET: Whole-Job Authorization and Dispatch for Job Execution Trust on FPGA System-on-Chip Accelerators",
+    "reason": "Hardware-level authorization for FPGA accelerator jobs falls under the skipped hardware security category, not network traffic anomaly detection or detector evaluation.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.33385": {
+    "date": "2026-11-28",
+    "title": "Poisoning Self-Evolving Security Policies in LLM Agents",
+    "reason": "Concerns poisoning of an LLM agent's self-evolving defense, i.e. attacks on AI systems and prompt injection, which the skip tier explicitly excludes.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.33373": {
+    "date": "2026-11-28",
+    "title": "From Conversations to Commitments: A Design Study of Shared Records for Agent-to-Business Coordination",
+    "reason": "Agent-to-agent coordination with shared attributable records is not about intrusion or DoS detection, LLM explanation of alerts, or datasets, so it falls outside the thesis and defensive field scope.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.33370": {
+    "date": "2026-11-28",
+    "title": "RegionAlign: Manipulating Parameter Layouts for Localized Fault Injection on LLMs and VLMs",
+    "reason": "Offensive fault-injection attack on LLM/VLM weights via supply-chain layout manipulation, outside the reader's detection and evaluation focus.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.33262": {
+    "date": "2026-11-28",
+    "title": "Onnx2TEE: Automated Graph-Aware Model Partitioning for TEE-based Edge AI Protection",
+    "reason": "Protecting edge AI model weights with TEEs and model partitioning is unrelated to network intrusion detection, DoS detection, traffic datasets, or defensive ML tooling, so it falls outside all tiers of interest.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.33045": {
+    "date": "2026-11-28",
+    "title": "A Bernstein-Type Variance-Adaptive PMW Mechanism for DP Query Release",
+    "reason": "Differential privacy query release via Private Multiplicative Weights is a theory/mechanism paper outside the reader's network-intrusion detection, DoS, anomaly-detection, or evaluation-of-detectors focus, and is not a defensive practitioner topic.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.33030": {
+    "date": "2026-11-28",
+    "title": "SALSA: Sampling Adversarial Suffixes from Learned Distributions for LLM Safety Assessment",
+    "reason": "Jailbreak suffix generation against LLMs is an attack on AI models, which the skip tier explicitly covers.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.33015": {
+    "date": "2026-11-28",
+    "title": "PORTA: Systematic Discovery of Vulnerabilities in Identity Brokers",
+    "reason": "Offensive-leaning LLM-driven vulnerability discovery in identity brokers, outside the reader's network traffic anomaly detection and evaluation topics.",
+    "tier": "skip",
+    "score": 3
+  },
+  "2611.32958": {
+    "date": "2026-11-28",
+    "title": "Attestation is All You Need: Toward a Zero-Trust Architecture for HPC AI Agents",
+    "reason": "Runtime attestation for hijacked LLM agents in HPC clusters is mostly about securing AI agents against prompt injection and tool compromise, with host syscall monitoring rather than the reader's ML network-traffic detection, so it falls outside both thesis and field.",
+    "tier": "skip",
+    "score": 3
+  },
+  "2611.32957": {
+    "date": "2026-11-28",
+    "title": "\"I Do Intend to Deliver\": Will LLMs Run a Marketplace Advance-Fee Scam?",
+    "reason": "Studies whether LLMs will run scam conversations, which is AI misuse and safety rather than network traffic detection or defensive tooling for the thesis.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.33254": {
+    "date": "2026-11-28",
+    "title": "Anti-AI in the Wild: From Toxic Discourse to Action",
+    "reason": "Measurement of online anti-AI discourse and data-poisoning or tarpit tools affecting AI training data falls outside intrusion detection, DoS, and detection-evaluation topics, and is not a practitioner defense topic.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.32868": {
+    "date": "2026-11-28",
+    "title": "Sound Distributed Runtime Verification under Incomplete Evidence",
+    "reason": "Distributed runtime verification for robot swarms under incomplete evidence is outside network intrusion detection, DoS, and traffic-anomaly evaluation, and not a practitioner defensive topic.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.32864": {
+    "date": "2026-11-28",
+    "title": "Fresh Keys, Stale Secrets: Numeric Leakage across Linked LLM Prompts",
+    "reason": "Studies privacy leakage of business numbers sent to cloud LLMs, which falls under the skip category for privacy and AI-model attacks rather than network intrusion detection.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.32780": {
+    "date": "2026-11-28",
+    "title": "C3H: Compression-to-Consensus Criteria Hijacking in Multimodal LLM Recommender Systems",
+    "reason": "Attack on multimodal LLM recommender systems promoting target items; this is an attack on AI models outside the reader's detection focus, so it falls under skip.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.32755": {
+    "date": "2026-11-28",
+    "title": "ReQOR: Operator-Discrepancy Subspace Repair for Quantization-Conditioned Backdoors in Large Language Models",
+    "reason": "Defends LLMs against quantization-conditioned backdoors, which falls under attacks on AI models that the reader's skip tier explicitly excludes.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.33243": {
+    "date": "2026-11-28",
+    "title": "Beyond the Efficiency-Efficacy Dilemma: A Critical Analysis of Transferability in Adversarial Malware Detection",
+    "reason": "Studies transfer evasion attacks on ML malware classifiers, which is attacks on AI models and offensive work rather than network traffic anomaly detection or evaluation.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.32710": {
+    "date": "2026-11-28",
+    "title": "Red-Teaming a Sovereign LLM, Its Reasoning and Its Training Stages",
+    "reason": "Red-teaming LLM confidentiality and leakage is an attack on AI models and AI safety, which the reader's skip tier explicitly excludes.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.32686": {
+    "date": "2026-11-28",
+    "title": "CAPTA: Identifying LLMs Behind AI Agents",
+    "reason": "LLM model fingerprinting behind agents serves attacks on AI systems and falls under the excluded AI-model security topics, not network intrusion detection.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.32652": {
+    "date": "2026-11-28",
+    "title": "Power Side-Channel Evaluation using Multi-FPGA Systems",
+    "reason": "Hardware power side-channel evaluation of processors via FPGA partitioning falls under the excluded hardware security category, unrelated to network traffic anomaly detection.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.32610": {
+    "date": "2026-11-28",
+    "title": "Privacy Disclosure Control Benchmark (PDC-Bench): How Faithfully Do LLMs Keep Privacy Constraints on In-Context Disclosure Granularity?",
+    "reason": "LLM privacy disclosure benchmark is about LLM output privacy constraints, not network intrusion detection, DoS, or defensive security; it falls under skip (privacy and AI safety topics).",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.32503": {
+    "date": "2026-11-28",
+    "title": "Analyzing Single-Bit Flips on LLMs and Their Backbone-Matched VLMs",
+    "reason": "Studies bit-flip attacks on LLM and VLM weights, which is attacks on AI models and offensive work, outside the reader's network-traffic detection scope.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.32477": {
+    "date": "2026-11-28",
+    "title": "A Star is Reborn: The PHP Interpreter Rewritten in Safe Rust",
+    "reason": "A formal memory-safety rewrite of the PHP interpreter in Rust is about systems and language security, not anomaly detection, network traffic, or defensive ML, so it falls outside everything the reader needs.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.32456": {
+    "date": "2026-11-28",
+    "title": "On the solving degree and complexity of Gröbner Basis computation over finite fields",
+    "reason": "Pure algebraic cryptanalysis theory on Gröbner basis solving degree over finite fields; unrelated to network traffic anomaly detection, evaluation, or defensive practice, so it falls under skip.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.32389": {
+    "date": "2026-11-28",
+    "title": "AgentBank: Banking on Blockchain Agentic Payments",
+    "reason": "Blockchain agentic payment banking layer is outside the reader's anomaly-detection thesis scope and not a defensive ML practice paper, so it is skip.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.32386": {
+    "date": "2026-11-28",
+    "title": "Spoofing Wireless Sensing with Metasurface-based Physical Deepfakes",
+    "reason": "Attack on wireless sensing via metasurfaces is offensive work on RF sensing, outside the reader's network-traffic anomaly detection scope and not a defensive practitioner topic.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.33231": {
+    "date": "2026-11-28",
+    "title": "A comprehensive survey of deep face verification systems adversarial attacks and defense strategies",
+    "reason": "Survey on adversarial attacks against deep face verification and defenses is about attacks on AI models, which falls under the skip category.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.32303": {
+    "date": "2026-11-28",
+    "title": "ArabFake: A multitask deep learning framework for Arabic fake news Detection, Categorization, and risk prediction",
+    "reason": "Arabic fake news detection with a multitask deep learning transformer is outside the reader's network-traffic anomaly detection focus and explicitly deep-learning based, so it fits neither thesis nor field.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.32302": {
+    "date": "2026-11-28",
+    "title": "Query-Guided Visual Minimization for Selective Disclosure to Cloud VLMs",
+    "reason": "Privacy-preserving image minimization for cloud vision-language models is outside the reader's network-security and anomaly-detection focus and falls under the skipped privacy category.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.33227": {
+    "date": "2026-11-28",
+    "title": "Real Package, Wrong Controller: Static Auditing of Vendor--Protocol Mismatches in LLM-Generated PLC Code",
+    "reason": "Concerns static auditing of LLM-generated PLC code and machine-versus-human code provenance, which is outside network traffic anomaly detection and outside the practitioner defensive topics listed.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.32195": {
+    "date": "2026-11-28",
+    "title": "When Answering Is Administering: Permission Replies That Rewrite Coding-Agent Policy",
+    "reason": "Studies permission-policy attacks on coding-agent runtimes, which is not network traffic anomaly detection, DoS detection, or ML-based defense, so it falls outside the thesis and field scope.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.32194": {
+    "date": "2026-11-28",
+    "title": "LLM Agent Authorization Across Context Compaction",
+    "reason": "Prompt-injection defense for LLM agents via authorization across context compaction is an AI-model security topic explicitly listed as skip, not network intrusion detection.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.32157": {
+    "date": "2026-11-28",
+    "title": "Encrypted Fixed-Point Multiplication in Quasilinear Complexity",
+    "reason": "Purely cryptographic work on homomorphic encryption arithmetic complexity, which falls under the skip tier's cryptography exclusion.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.32128": {
+    "date": "2026-11-28",
+    "title": "Bit-Flip Attacks on Quantized Neural Networks without Knowledge of Model Parameters",
+    "reason": "Offensive bit-flip attack on quantized neural networks, which falls under attacks on AI models and purely offensive work to be skipped.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.32037": {
+    "date": "2026-11-28",
+    "title": "Online Environment Repair for Coding Agents",
+    "reason": "Addresses reward hacking in RL training of coding agents, which is AI safety and training-environment work rather than network intrusion detection or defensive security.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.32024": {
+    "date": "2026-11-28",
+    "title": "APQKE-DR: Entropy-Failure Analysis of a Post-Quantum-Initialized Ratcheted Channel",
+    "reason": "Post-quantum key exchange and RNG-failure analysis of a secure channel is cryptography and secure-channel design, not network intrusion detection or anomaly detection.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.32015": {
+    "date": "2026-11-28",
+    "title": "When Online Adaptation of Resilience Policies Hurts: Safe Exploration and Measurement Pitfalls in Resilience4j",
+    "reason": "Studies online bandit tuning of Java microservice resilience policies, which is not network intrusion detection, DoS detection, or defensive security work.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.31993": {
+    "date": "2026-11-28",
+    "title": "Not Just Any Example: Security Requirements and Fix Patterns for Guiding LLM Vulnerability Repair",
+    "reason": "LLM-driven vulnerability repair for source code is defensive security work a practitioner might want to know, but it is outside the reader's network-traffic anomaly detection thesis.",
+    "tier": "field",
+    "score": 4
+  },
+  "2611.31968": {
+    "date": "2026-11-28",
+    "title": "Audits Need Access, Data, and Compute. But How Much?",
+    "reason": "Paper concerns AI model auditing governance (access, data, compute), which is about attacks-free AI safety auditing rather than network intrusion detection, DoS, datasets, or detection rules, so it falls outside the reader's thesis and defensive field scope.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.31962": {
+    "date": "2026-11-28",
+    "title": "Are Web Agents Still Detectable? Stress-Testing Bot Defenses with Coordinated Evasion",
+    "reason": "Offensive work on evading bot defenses with a stealth browser and human-like input generators, outside the reader's DoS and traffic-anomaly thesis scope.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.31949": {
+    "date": "2026-11-28",
+    "title": "MALET & Katalina: A Large-Scale Dataset and Static Analysis of macOS Malware",
+    "reason": "A macOS malware dataset and static characterization study is useful for defensive malware analysis but is outside the thesis's network-traffic anomaly detection scope.",
+    "tier": "field",
+    "score": 5
+  },
+  "2611.31866": {
+    "date": "2026-11-28",
+    "title": "The Oracle Is Not Enough: Secure Settlement for Prediction Markets",
+    "reason": "Prediction-market settlement and crowdsourced oracle design is blockchain/economic mechanism work outside the reader's detection, evaluation, or defensive ML scope.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.33218": {
+    "date": "2026-11-28",
+    "title": "Demystifying Real-world LLM Service Freeloading",
+    "reason": "A measurement study of unauthorized LLM service abuse, with defense implications but no network intrusion detection or traffic-anomaly content for the thesis.",
+    "tier": "field",
+    "score": 4
+  },
+  "2611.31813": {
+    "date": "2026-11-28",
+    "title": "Agentic Discovery of Soundness Bugs in Safe Rust Bindings",
+    "reason": "Studies LLM agents auditing Rust crate interfaces for soundness bugs, which is software vulnerability discovery rather than network traffic detection, DoS, anomaly detection, or defensive ML the reader needs.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.31806": {
+    "date": "2026-11-28",
+    "title": "Where Did My Tokens Go? Verifiable Token Billing for LLM Services",
+    "reason": "Cryptographic verification of LLM token billing is outside network intrusion detection, DoS, and anomaly-detection evaluation, and offers no practitioner defense content.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.31801": {
+    "date": "2026-11-28",
+    "title": "TopoCryptoEEG: End-to-End Encrypted Framework for Brainprint Authentication",
+    "reason": "Homomorphic-encryption EEG brainprint authentication with privacy and privacy-attack focus is outside the reader's anomaly/intrusion detection thesis and not a defensive security practitioner topic.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.31791": {
+    "date": "2026-11-28",
+    "title": "SwarmLeak: Does Coordination Improve Privacy Attacks on LLM Agents?",
+    "reason": "Studies multi-agent LLM privacy attacks and confidentiality leakage via prompt-style manipulation, which falls under the excluded attacks-on-AI-models category rather than network intrusion detection.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.31781": {
+    "date": "2026-11-28",
+    "title": "HDMark: Holographic Multi-Bit Model Watermarking for Intellectual Property Protection in Hyperdimensional Computing",
+    "reason": "Model watermarking for IP protection of hyperdimensional classifiers is unrelated to network intrusion detection, DoS detection, or the thesis's evaluation topics.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.31774": {
+    "date": "2026-11-28",
+    "title": "BODYBENCH: Evaluating Adversarial Image Defenses Against AI Nudification Inpainting",
+    "reason": "Studies adversarial perturbation defenses for diffusion image inpainting, which is outside network traffic detection and falls under attacks on AI models rather than defensive practice.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.31756": {
+    "date": "2026-11-28",
+    "title": "TACT-Bench: Testing Adaptive Conversational Threats against Tool-Use Agents",
+    "reason": "Benchmark for manipulating LLM tool-use agents into policy violations, which falls under attacks on AI models and AI safety, not network intrusion detection.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.31752": {
+    "date": "2026-11-28",
+    "title": "Separating Measurement Failures from Defence Failures in Split Language-Model Privacy",
+    "reason": "Studies privacy leakage and defence evaluation in split LLM training, which falls under the skip tier (privacy/federated learning and attacks on AI models), not network intrusion detection.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.31744": {
+    "date": "2026-11-28",
+    "title": "Mixed-Initiative Mining of Root-Cause Analyses into Audit Priors for C/C++ Vulnerability Hunting",
+    "reason": "Uses LLM agents and RCA-derived priors for C/C++ source-code vulnerability auditing, which is adjacent to the reader's LLM-agent extension but not network traffic detection, so it is only worth a field card.",
+    "tier": "field",
+    "score": 4
+  },
+  "2611.31721": {
+    "date": "2026-11-28",
+    "title": "SigK: rPPG-based key agreement scheme for mHealth",
+    "reason": "Key agreement from remote PPG for mHealth body area networks is cryptography and wireless/medical device security, which falls under skip.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.31688": {
+    "date": "2026-11-28",
+    "title": "Harvesting Apple's Orchard: A Security Analysis of On-Device CoreML Models Across the Apple Ecosystem",
+    "reason": "Mainly an adversarial-robustness and model-tampering study of Apple's on-device CoreML models, which falls under the skip category for attacks on AI models rather than network traffic defense.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.31681": {
+    "date": "2026-11-28",
+    "title": "Your bids are showing: re-identifying power plants in anonymized market data, and a differentially private alternative",
+    "reason": "Studies re-identification and differential privacy in electricity market offer data, which falls under the skip category for privacy theory and is unrelated to network intrusion detection.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.31636": {
+    "date": "2026-11-28",
+    "title": "Open-Set Radio Frequency Fingerprint Identification with Feature Fusion and Vision Transformer",
+    "reason": "Radio frequency fingerprinting for IoT device authentication is a wireless and hardware-based deep learning topic outside the reader's network-traffic anomaly detection focus.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.31622": {
+    "date": "2026-11-28",
+    "title": "Internal inconsistencies and unresolved experimental evidence in a quantum neurosecurity framework",
+    "reason": "A critique of a quantum healthcare-privacy framework's proofs and experiments, outside network intrusion detection and not practitioner-facing defensive work.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.31606": {
+    "date": "2026-11-28",
+    "title": "Evaluating LLM Security Review Agents with Operationally Sourced Ground Truth",
+    "reason": "Evaluates LLM security code-review agents with operationally sourced ground truth, which is defensive practice but not network traffic anomaly detection, so it fits the field tier rather than the thesis.",
+    "tier": "field",
+    "score": 5
+  },
+  "2611.31585": {
+    "date": "2026-11-28",
+    "title": "How Small Can a Single Shor Run Be? Limits and Constructions for secp256k1",
+    "reason": "Quantum cryptanalysis of secp256k1 via Shor's algorithm (resource estimates, Ekerå tradeoffs) is offensive/cryptography work outside the reader's defensive ML focus, so it is skipped.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.31547": {
+    "date": "2026-11-28",
+    "title": "Aftershock: Yesterday's Linux Kernel Bugs, Tomorrow's Android Exploits",
+    "reason": "Mainly an offensive study of LLM-built Android kernel n-day exploits, though its patch-lag and advisory-visibility findings matter to defenders, so it is field rather than thesis.",
+    "tier": "field",
+    "score": 4
+  },
+  "2611.31541": {
+    "date": "2026-11-28",
+    "title": "Where Agent Defenses Fail: A Case Study of Policy Compositions and Measurement Limits",
+    "reason": "Studies prompt-injection exfiltration and sandbox/mediation policies for coding agents, which is AI agent safety rather than network intrusion detection or DoS detection.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.31468": {
+    "date": "2026-11-28",
+    "title": "Pearl: TEE-Enabled Fair Ordering with Minimal Replication",
+    "reason": "Blockchain consensus with TEE-based fair transaction ordering is unrelated to network intrusion detection, DoS detection, or defensive security work, so it falls outside all tiers worth the reader's time.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.31455": {
+    "date": "2026-11-28",
+    "title": "The Fingerprinting Paradox: Why Sensitivity Undermines Black-Box Model Integrity Verification",
+    "reason": "Concerns black-box integrity verification of outsourced ML models against adaptive malicious providers, which is attacks on AI model integrity rather than network traffic detection, so it falls under skip.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.31429": {
+    "date": "2026-11-28",
+    "title": "Leaks by Installments: Cross-Session Answer Disclosure in LLM Tutors and a Ledger-Based Defense",
+    "reason": "It is about LLM tutor answer leakage and education-policy defenses, which is AI safety and misuse work outside the reader's network-security and anomaly-detection scope.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.31208": {
+    "date": "2026-11-28",
+    "title": "Matching Under Metric Privacy",
+    "reason": "Differential privacy for bipartite matching in Euclidean space is a theory paper on privacy mechanisms, unrelated to network intrusion detection, DoS, or defensive security, so it is skipped.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.31178": {
+    "date": "2026-11-28",
+    "title": "Code-Based Message Authentication with Statistical Guarantees via Coordinate Selection and Masking",
+    "reason": "Information-theoretic message authentication with binary linear codes is cryptography, outside the thesis scope and not a practitioner defense topic.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.31129": {
+    "date": "2026-11-28",
+    "title": "FATCAT: Fault Injection Attacks Targeting Chip-level Alignment",
+    "reason": "Physical fault-injection attack that defeats LLM alignment on hardware; attacks on AI models and hardware security are explicitly skip.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.31122": {
+    "date": "2026-11-28",
+    "title": "The Privacy Cost of Writing an Audit Receipt Before Its Context Is Known",
+    "reason": "Theoretical work on privacy-preserving audit recorders and identification probability, which falls under privacy theory and is outside the thesis and defensive-practitioner scope.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.31110": {
+    "date": "2026-11-28",
+    "title": "Preflight: Agentic Last-Mile Verification for AI Software Supply Chains",
+    "reason": "Defensive malware and supply-chain verification for Python dependencies is practitioner-relevant but outside the thesis's network-traffic anomaly detection scope; the LLM agent synthesizes test harnesses rather than explaining alerts or writing detection rules.",
+    "tier": "field",
+    "score": 4
+  },
+  "2611.31338": {
+    "date": "2026-11-28",
+    "title": "Per-Attack Blocking Hides Catalog Vulnerability: A Weakest-Link Analysis of Tool Manifests",
+    "reason": "Studies LLM agent tool manifests and exfiltration policies, not network traffic anomaly detection, so it falls under the AI-agent and AI-safety exclusions despite a loosely related evaluation-metric point.",
+    "tier": "skip",
+    "score": 3
+  },
+  "2611.31016": {
+    "date": "2026-11-28",
+    "title": "CenShaper: Shaping Proxy Traffic for Censorship Circumvention",
+    "reason": "Censorship circumvention traffic shaping against DPI is outside the reader's defensive ML and intrusion-detection focus, so it falls under skip.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.31010": {
+    "date": "2026-11-28",
+    "title": "Airlock: Robust Sandboxing and Governance of Rogue Agents",
+    "reason": "Hardware TEE architecture for sandboxing AI agents is mainly hardware security and AI-agent containment, outside the thesis topic and not a practitioner detection or SOC paper.",
+    "tier": "skip",
+    "score": 3
+  },
+  "2611.30932": {
+    "date": "2026-11-28",
+    "title": "Carried-Over and Agent-Native Threats in the Supply Chain of LLM Agent Skills",
+    "reason": "Measurement study of vulnerabilities in LLM agent skill packages centered on prompt injection; it is not about network traffic detection, DoS, or detection engineering.",
+    "tier": "skip",
+    "score": 3
+  },
+  "2611.30913": {
+    "date": "2026-11-28",
+    "title": "Demystifying Detectors Guarding Agent Skill Hubs",
+    "reason": "Studies LLM-based detectors for malicious agent skills rather than network traffic anomaly detection, so it is only loosely relevant to the thesis but may interest a practitioner in security tooling.",
+    "tier": "field",
+    "score": 4
+  },
+  "2611.31335": {
+    "date": "2026-11-28",
+    "title": "High Throughput Meets Low Latency: CKKS Functional Bootstrapping on GPUs",
+    "reason": "Homomorphic encryption GPU implementation of CKKS bootstrapping is cryptography, which is explicitly in the skip tier.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.30750": {
+    "date": "2026-11-28",
+    "title": "SchemaCaps: When a Compatible Tool Update Silently Widens an AI Agent's Authority",
+    "reason": "Formal access-control and tool re-approval policy for AI agents (Coq proofs, schema subsumption), not network traffic detection, DoS, anomaly detection, or practitioner detection work.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.31331": {
+    "date": "2026-11-28",
+    "title": "Trustworthy Edge AI: Security, Privacy, and Resilience for Distributed Intelligence",
+    "reason": "A broad book chapter on edge AI security, privacy and resilience; it covers no network intrusion detection, DoS detection, or traffic datasets, so it is outside the reader's thesis scope and not a defensive practitioner paper.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.30745": {
+    "date": "2026-11-28",
+    "title": "Intent-Conditioned Argument Mediation for Tool-Using LLM Agents: Blocking Trusted-but-Unauthorized Arguments",
+    "reason": "Prompt-injection defense for tool-using LLM agents is an attack on AI systems, which the skip tier explicitly covers, not network anomaly detection or traffic analysis.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.30732": {
+    "date": "2026-11-28",
+    "title": "Complying with Cybersecurity Legislation: NIS2 Challenges and Industry Case Study",
+    "reason": "A compliance case study on the NIS2 Directive and enterprise alignment; it is governance and legal work, not network anomaly detection, DoS detection, evaluation methodology, or defensive ML, so it falls outside the thesis and is only marginally of interest to a practitioner.",
+    "tier": "skip",
+    "score": 3
+  },
+  "2611.30624": {
+    "date": "2026-11-28",
+    "title": "Oops!... I Parsed It Again: Tool-Call Smuggling Against LLM Agents",
+    "reason": "Studies JSON parser differentials that let attackers smuggle tool calls past LLM agent guards, which is attack work on AI systems outside network anomaly detection and not useful for the thesis.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.30621": {
+    "date": "2026-11-28",
+    "title": "AgentBouncer: Defending Software Engineering Agents via Dynamic System-Call Mediation",
+    "reason": "Focuses on defending LLM agents against prompt injection and malicious tools, which the reader's skip tier covers as AI-safety work rather than network intrusion detection.",
+    "tier": "skip",
+    "score": 3
+  },
+  "2611.30615": {
+    "date": "2026-11-28",
+    "title": "Bug Bounty Programs in the AI Era: How Does Platform Anti-Spam Friction Affect Vendor Profitability?",
+    "reason": "An economics model of bug bounty platform rules is about vulnerability disclosure economics, not network intrusion detection, DoS detection, datasets, or evaluation methods, and no defensive ML practice is involved, so it falls outside the thesis and offers little for a practitioner.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.30590": {
+    "date": "2026-11-28",
+    "title": "POMA: Beyond Final Flags -- Process-Level Evaluation of Base LLMs in Vulnerability Exploitation",
+    "reason": "Evaluates LLMs on offensive CTF Pwn exploitation and vulnerability reproduction, which is purely offensive work outside network anomaly detection and detection rules.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.30533": {
+    "date": "2026-11-28",
+    "title": "CyberDualEval: Measuring Dual-Use Cyber Risks in Frontier Language Models",
+    "reason": "Benchmarks LLM refusal and exploit generation, which falls under AI safety and offensive work rather than network traffic detection or defensive ML the thesis could use.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.30513": {
+    "date": "2026-11-28",
+    "title": "Queuing for Secrets: Model-Based Remote Timing Attacks",
+    "reason": "Offensive remote timing attack research on websites with stochastic modeling; purely offensive and outside the reader's defensive detection focus.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.30499": {
+    "date": "2026-11-28",
+    "title": "From Dependent Ciphertexts to Sharp Bounds for Polynomial Evaluation in BGV",
+    "reason": "Homomorphic encryption noise analysis for BGV is unrelated to network traffic, DoS detection, anomaly detection, or defensive security, so it falls under the skip tier.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.30483": {
+    "date": "2026-11-28",
+    "title": "When an AI agent makes a mistake in a database, what decides the damage?",
+    "reason": "Studies AI agent database mistakes and recovery, which is operational reliability rather than network intrusion detection, DoS detection, or defensive ML the reader needs.",
+    "tier": "skip",
+    "score": 3
+  },
+  "2611.30453": {
+    "date": "2026-11-28",
+    "title": "PLATRS: A Lattice-Based Linkable Accountable Ring Signature for Permissioned Blockchains",
+    "reason": "Lattice-based ring signature cryptography for permissioned blockchains falls under the skip tier's cryptography and blockchain exclusions, with no link to network intrusion detection.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.30396": {
+    "date": "2026-11-28",
+    "title": "WEPWAWET-CORE: A Hardware-Resident ML-DSA Architecture with Fabric-Generated, Fabric-Sealed Keys for Post-Quantum Avionics",
+    "reason": "Hardware post-quantum signature architecture for spacecraft is cryptography and hardware security, outside the reader's network anomaly detection thesis and not a practitioner defensive-ML topic.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.30383": {
+    "date": "2026-11-28",
+    "title": "Bounded Autonomy: A Trust-Anchored Defense Against Resource-Exhaustion Attacks on Tool-Augmented LLM Agents",
+    "reason": "Focuses on resource-exhaustion attacks against tool-augmented LLM agents and runtime token budgeting, which is an LLM-agent security topic outside the reader's network-traffic detection thesis and not a detection-engineering or measurement paper for practitioners.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.30360": {
+    "date": "2026-11-28",
+    "title": "ArguShield: Enforcing Minimum-Necessary Disclosure in Tool-Calling LLM Agents",
+    "reason": "Studies privacy-preserving mediation of LLM agent tool calls, which falls under privacy and AI safety rather than network intrusion detection or defensive practice.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.30353": {
+    "date": "2026-11-28",
+    "title": "PseuDRAGON: Knowledge-Guided Local LLMs for Financial-Data Pseudonymization in Closed Networks",
+    "reason": "Financial-data pseudonymization with local LLMs and knowledge reuse is off the reader's detection and evaluation focus, and it is a data-privacy workflow rather than defensive security.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.30352": {
+    "date": "2026-11-28",
+    "title": "AutoClip-DPZO: Practical Private Clipping Selection for Differentially Private Zeroth-Order LLM Fine-Tuning",
+    "reason": "Differentially private zeroth-order LLM fine-tuning and clipping selection is a privacy-preserving ML method far from the reader's network intrusion detection focus, so it is skipped.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.30292": {
+    "date": "2026-11-28",
+    "title": "MirrorGuard: Defending LiDAR Perception against Passive Mirror Attacks",
+    "reason": "Defends automotive LiDAR against physical mirror spoofing, which is outside network intrusion detection and not practitioner defensive work for this reader.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.30269": {
+    "date": "2026-11-28",
+    "title": "CHIP: Contrastive Hardware-Image Projection. Can OpenAI CLIP Reconstruct Images from the CPU Computational Footprint?",
+    "reason": "Hardware side-channel attack reconstructing images from CPU counters with generative models; this is offensive work in hardware security, outside the thesis and defensive field scope.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.30259": {
+    "date": "2026-11-28",
+    "title": "Attributing Security Outcomes in LLM-Agent Evaluations: The Role of Content-Free State",
+    "reason": "Studies evaluation validity for LLM-agent prompt-injection benchmarks (attacks on AI systems), not network traffic detection, so it falls under the skip category despite loose methodological overlap.",
+    "tier": "skip",
+    "score": 3
+  },
+  "2611.31318": {
+    "date": "2026-11-28",
+    "title": "Scoring Recovery-Time Agent Security: Proposals, Effects, and Retry Instructions",
+    "reason": "Studies LLM agent tool-call recovery and injected-text attacks on agents, which falls under the skip category for attacks on AI models rather than network traffic detection.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.30146": {
+    "date": "2026-11-28",
+    "title": "Optimal Private Gaussian Multi-sampling",
+    "reason": "Differentially private Gaussian sampling with unknown mean and covariance is theoretical privacy work outside the reader's anomaly-detection and network-traffic scope, so it fits neither thesis nor field.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.30107": {
+    "date": "2026-11-28",
+    "title": "Quantum-Resilient, PUF-Based, and Anonymity-Preserving Authentication and Key Agreement Scheme for UAV Networks",
+    "reason": "PUF-based post-quantum authentication for UAV networks is a cryptographic protocol design outside the reader's network intrusion detection focus and falls under the skip category.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.30106": {
+    "date": "2026-11-28",
+    "title": "Ultrasound Watermark: Real-time Acoustic Watermarking against Voice Scams on Smartphones",
+    "reason": "Acoustic watermarking of live phone calls against voice deepfakes is outside network traffic detection, DoS, and the thesis's evaluation topics, and it is not a practitioner-facing defense topic.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.30063": {
+    "date": "2026-11-28",
+    "title": "LaTSEC: Lattice-Based Threshold Signatures with Native Non-Interactive Identifiable Abort and Compact Per-Party Storage",
+    "reason": "Lattice-based threshold signature cryptography is explicitly out of scope: it is neither intrusion detection nor a dataset or evaluation paper relevant to the thesis.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.30038": {
+    "date": "2026-11-28",
+    "title": "Super-Multiplicativity of the Noncommutative Minimum and Applications to Quantum Privacy and Hypothesis Testing",
+    "reason": "Pure quantum information theory on hockey-stick divergence and hypothesis testing bounds; not network traffic detection, not a defensive ML practice paper, so it falls outside the reader's scope.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.30004": {
+    "date": "2026-11-28",
+    "title": "EnvTrap: Revealing the Environment-Only Attack Surface in Embodied AI via Consequence-Blind Action Execution",
+    "reason": "Embodied AI attack on robot action policies via object rearrangement; not network traffic, DoS, or detection, and it is attacks on AI models, which the skip tier explicitly excludes.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.29999": {
+    "date": "2026-11-28",
+    "title": "Antiphony: A Dual-Process Agent for Deepfake Video Detection with Real-Video Calibration",
+    "reason": "Video deepfake detection with multimodal LLM investigator is outside the reader's network-traffic anomaly detection focus; it is media forensics rather than traffic defense, so skip.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.29982": {
+    "date": "2026-11-28",
+    "title": "Verifying Declared AI Workloads from GPU Supply Current",
+    "reason": "Hardware side-channel compute verification for AI governance falls under the excluded hardware security and AI-policy topics, though its one-class detection and time-to-detection evaluation touch the reader's methods.",
+    "tier": "skip",
+    "score": 3
+  },
+  "2611.29977": {
+    "date": "2026-11-28",
+    "title": "Conartist: Adaptive Agentic Red-Teaming of Computer-Using Agents against Multi-Step Prompt Injection",
+    "reason": "Prompt injection attacks against computer-using agents fall under the reader's skip category (attacks on AI models and purely offensive work).",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.29964": {
+    "date": "2026-11-28",
+    "title": "IDSMorph: Self-Adaptive Malicious Traffic Detection through Consistency-Guided Dynamic Decision Boundaries",
+    "reason": "Anomaly-based malicious traffic detection with service-specific decision boundaries and graph-like interaction features is directly relevant to the thesis's unsupervised network intrusion detection work.",
+    "tier": "thesis",
+    "score": 6
+  },
+  "2611.29960": {
+    "date": "2026-11-28",
+    "title": "Tracing Attacker Diversity Reduction in Adaptive LLM Red Teaming",
+    "reason": "Studies RL-driven diversity collapse in automated red teaming of LLMs, which is attack-side work on AI models rather than network intrusion detection or anomaly-detector evaluation.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.29958": {
+    "date": "2026-11-28",
+    "title": "Packing Stern into L2: GPU-Accelerated Primal-Shortened ISD for High-Codimension Binary Goppa Key Recovery",
+    "reason": "GPU-accelerated information-set decoding attack on McEliece key recovery is cryptanalysis, outside the reader's network-defense thesis and field scope.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.29932": {
+    "date": "2026-11-28",
+    "title": "LODESTONE: Linking System Events to Threat Intelligence for Evidence-Grounded Cyber Attack Investigation",
+    "reason": "Uses an LLM to explain attack evidence and build reports, which matches the thesis's possible LLM alert-explanation extension, though it works on host provenance graphs rather than network traffic.",
+    "tier": "thesis",
+    "score": 6
+  },
+  "2611.29925": {
+    "date": "2026-11-28",
+    "title": "Unshardable Codes",
+    "reason": "Coding-theory paper on unshardable codes for censorship resistance; relevant to neither anomaly detection in traffic nor defensive ML practice, so it falls outside both thesis and field.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.29869": {
+    "date": "2026-11-28",
+    "title": "Comparative Analysis of Machine Learning Classifiers for Lightweight IoT Intrusion Detection Using Feature Reduction",
+    "reason": "Network intrusion detection on tabular traffic features with feature reduction, though it is supervised, IoT-focused, and uses accuracy and MCC rather than time-to-detection, so its value is modest.",
+    "tier": "thesis",
+    "score": 4
+  },
+  "2611.29847": {
+    "date": "2026-11-28",
+    "title": "MobileGrail: Learning Compact Guardrails for On-Device deployable Mobile GUI Agent Safety",
+    "reason": "Runtime safety guardrails for mobile GUI agents address AI agent safety, not network intrusion or DoS detection, so it falls under the excluded AI safety category.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.29804": {
+    "date": "2026-11-28",
+    "title": "FORGETMENOT: Auditing Memory Driven Privacy Risks in Commercial AI Agents",
+    "reason": "Privacy audit of AI agent memory; it is outside network intrusion detection and not a practitioner defense topic, so it falls under the privacy and AI-safety skip category.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.29802": {
+    "date": "2026-11-28",
+    "title": "Relativising Integrity and Robustness: Prompt Injection and Partitioned Enclaves",
+    "reason": "Formal relative-integrity and robustness properties for prompt injection and enclave partitioning; it falls under the skipped category of prompt injection and is not network intrusion detection.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.29756": {
+    "date": "2026-11-28",
+    "title": "Mitigating Nested GTP Attacks: A Closed-Loop eBPF Defense for 5G and Beyond Networks",
+    "reason": "A defensive eBPF/XDP network defense against nested GTP-U attacks in 5G; practical for network defense but not about ML-based detection or the thesis's DoS traffic-feature methods.",
+    "tier": "field",
+    "score": 4
+  },
+  "2611.29734": {
+    "date": "2026-11-28",
+    "title": "Lightweight Spectral Subspace Filtering for Trojan-Resilient AI Inference Engines",
+    "reason": "Backdoor defense for DNN inference engines is an AI-model attack topic explicitly listed under skip, not network traffic or DoS detection.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.29724": {
+    "date": "2026-11-28",
+    "title": "Quantum-Annealing-Assisted Search-Space Reduction for Large-Scale Shortest-Path Computation",
+    "reason": "Quantum-annealing shortest-path search is an optimization and graph-algorithm topic with no link to defensive security, intrusion detection, or traffic analysis.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.29629": {
+    "date": "2026-11-28",
+    "title": "Contamination at the Operating Point: Train-Test Identity Overlap Inflates Low-FMR Face Recognition Accuracy by an Order of Magnitude",
+    "reason": "Face recognition benchmark contamination and evaluation at low FMR is not network intrusion detection or DoS, so it falls outside the thesis scope; it is a biometric ML evaluation paper not useful to a defensive network security student.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.29583": {
+    "date": "2026-11-28",
+    "title": "Feed-Forward Dimension Control for High-Dimensional Quantum Key Distribution over Time-Varying Airborne Free-Space Links",
+    "reason": "Quantum key distribution over airborne free-space links is outside the reader's network intrusion detection and ML defense focus, and falls under the skip tier for quantum cryptography.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.29546": {
+    "date": "2026-11-28",
+    "title": "ParseGap: Testing What Coding Agents Authorize and What Shells Execute",
+    "reason": "Studies command-authorization bypasses in LLM coding agents and shell-based sandboxing, which is neither network anomaly detection nor a detection-engineering topic and falls under AI-agent security and offensive-leaning vulnerability work.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.29532": {
+    "date": "2026-11-28",
+    "title": "Adaptation or Poisoning? Security Risks of Conversational Test-Time Learning in Large Language Models",
+    "reason": "LLM test-time learning jailbreak via adapter poisoning is AI safety/attacks on AI models, which the reader's skip tier explicitly lists.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.29468": {
+    "date": "2026-11-28",
+    "title": "RSWP: Robust SO(3)-Equivariant Watermarking for Panoramic Images",
+    "reason": "Robust watermarking for panoramic images under SO(3) rotations is unrelated to network traffic, intrusion detection, or defensive security, so it falls outside the reader's thesis and field interests.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.29439": {
+    "date": "2026-11-28",
+    "title": "NRSnooper: Enabling Real-Time Bidirectional Traffic Decoding in Commercial 5G NR Networks",
+    "reason": "Passive 5G NR physical-layer decoding is cellular radio research, outside the thesis's network intrusion detection scope and not a practical defensive ML topic.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.31307": {
+    "date": "2026-11-28",
+    "title": "When Successful Collaboration Becomes an Attack Surface: Insider Memory Poisoning in Multi-Agent Systems",
+    "reason": "An attack on LLM multi-agent memory (insider memory poisoning) is AI-safety and offensive work, which falls under skip rather than the reader's network-traffic detection scope.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.29353": {
+    "date": "2026-11-28",
+    "title": "NPUFHE: An Efficient CKKS Execution System for Ascend NPUs",
+    "reason": "Hardware-accelerated CKKS fully homomorphic encryption on Ascend NPUs is a privacy-preserving cryptography systems paper, which falls under the skip tier.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.29350": {
+    "date": "2026-11-28",
+    "title": "DuetFHE: Compiling Dual-Lane Nonlinear Circuits for Complex-Packed CKKS Inference",
+    "reason": "Homomorphic encryption GPU compiler for CKKS inference is unrelated to network intrusion detection, DoS, traffic datasets, or defensive ML, so it falls outside all useful tiers.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.29315": {
+    "date": "2026-11-28",
+    "title": "SWIFT: A Handcrafted, Arithmetic-Minimal FPGA Engine for Real-Time Audio Deepfake Detection",
+    "reason": "Audio deepfake detection with supervised gradient-boosted trees on FPGA is outside the reader's network-traffic anomaly detection focus and not a practitioner defensive topic.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.29301": {
+    "date": "2026-11-28",
+    "title": "AscendFHE: Efficient Fully Homomorphic Encryption on Ascend NPUs",
+    "reason": "Homomorphic encryption hardware acceleration on NPUs is unrelated to network intrusion detection, DoS, anomaly detection, or defensive security, so it falls outside every tier of interest.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.29292": {
+    "date": "2026-11-28",
+    "title": "Near-Field Physical-Layer Authentication Under Noisy Enrollment",
+    "reason": "Wireless physical-layer authentication under noisy enrollment is outside the reader's network-traffic anomaly detection focus and falls under the excluded wireless optimization category.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.29268": {
+    "date": "2026-11-28",
+    "title": "Benchmarking Web Agent Defenses Against Adaptive Visual Prompt Injection",
+    "reason": "Adversarial attacks on web agents via visual prompt injection fall under AI-model attacks and agent security, which the reader's skip tier explicitly excludes.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.29260": {
+    "date": "2026-11-28",
+    "title": "Revealing Semantic Gaps in Zero-Knowledge Virtual Machines via Obligation-Targeted Semantic Fuzzing",
+    "reason": "Fuzzing zkVM constraint systems for soundness and completeness bugs is blockchain and zero-knowledge cryptography work, outside the network-traffic detection scope and not a practitioner defensive topic.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.29244": {
+    "date": "2026-11-28",
+    "title": "TurboFHE: An Efficient and Scalable Multi-GPU Framework for Homomorphic LLM Inference",
+    "reason": "Multi-GPU compiler and planner for homomorphic encryption LLM inference is unrelated to network intrusion detection, DoS detection, or defensive ML, so it falls outside all useful tiers.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.29217": {
+    "date": "2026-11-28",
+    "title": "Persistent Jailbreak Backdoor Attack",
+    "reason": "Jailbreak backdoors planted in LLMs are an attack on AI models, which the reader's skip tier explicitly excludes.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.29188": {
+    "date": "2026-11-28",
+    "title": "Ziv Meets Sumcheck: Zero-Knowledge Proofs of Floating-Point LLM Inference",
+    "reason": "Zero-knowledge proofs of floating-point LLM inference concern verifiable computation for neural networks, which falls outside the reader's anomaly-detection and defensive-ML focus and is not a network-traffic, evaluation, or alert-explanation topic.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.29177": {
+    "date": "2026-11-28",
+    "title": "Rateless Lattice Codes over Fading Wiretap Channels: Finite-Length Secrecy and the Secret-Key Capacity of Degraded Sessions",
+    "reason": "Physical-layer secrecy of rateless lattice codes over wiretap fading channels is unrelated to network intrusion detection, DoS, or ML-based defense, so it falls outside the thesis and practitioner-relevant tiers.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.29067": {
+    "date": "2026-11-28",
+    "title": "HiPerfCC-StateReuse: Ciphertext Reuse for Fast Confidential GPU Data Movement",
+    "reason": "Confidential GPU data movement and AES-GCM ciphertext reuse is systems/hardware-security performance work outside anomaly detection, DoS, datasets, or evaluation methodology, so it is skipped.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.29018": {
+    "date": "2026-11-28",
+    "title": "Watermark Claims Under Test: Lessons from Auditing a Production LLM",
+    "reason": "Studies LLM output watermark detection and provenance auditing, which is outside the reader's network-traffic anomaly detection focus and not a practitioner defensive topic.",
+    "tier": "skip",
+    "score": 3
+  },
+  "2611.29004": {
+    "date": "2026-11-28",
+    "title": "Consumer-Time Validity in Stateful AI Runtimes: Verifying Recovered State and Deferred Authority",
+    "reason": "Studies state-consistency and authority-freshness bugs in LLM serving engines and agent runtimes, which is outside network intrusion detection, detector evaluation, and defensive practice.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.31302": {
+    "date": "2026-11-28",
+    "title": "Towards Efficient Attack Tree Generation from Attack Graphs for Unobservable Target Analysis",
+    "reason": "Attack-tree and attack-graph modeling from partial observations is defensive security analysis, but it is not anomaly detection, DoS detection, or evaluation, so it fits only as a practitioner-level field read.",
+    "tier": "field",
+    "score": 3
+  },
+  "2611.28945": {
+    "date": "2026-11-28",
+    "title": "Q-TRACE: Physics-based zero-day attack detection for decoy-state quantum key distribution",
+    "reason": "Quantum key distribution device-attack detection is outside the reader's network-traffic and defensive-ML scope and not practitioner-facing for them.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.28941": {
+    "date": "2026-11-28",
+    "title": "ActWithin: Bounding Wrong-Payment Risk in Delegated Payment Batches",
+    "reason": "Studies wrong-payment risk in delegated crypto payment batches, which is outside network intrusion detection, DoS detection, and detector evaluation.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.28928": {
+    "date": "2026-11-28",
+    "title": "Intrinsic Value Modules: Trusted-Hardware Support for Locally Final Offline Asset Transfer",
+    "reason": "Trusted-hardware offline digital cash protocol; unrelated to network intrusion detection, DoS, ML detectors, or defensive practice.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.28911": {
+    "date": "2026-11-28",
+    "title": "Ads for Agents: Measuring Ad-Serving MCP Servers",
+    "reason": "Measures paid ads returned through MCP tool results and their disclosure, which is about AI agent advertising and disclosure rather than intrusion detection, DoS, datasets, or detection evaluation.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.28834": {
+    "date": "2026-11-28",
+    "title": "Operational Assurance for LLM-Based Systems under Governance Opacity",
+    "reason": "Covers AI governance and auditing of LLM applications, which falls under AI safety and model evaluation rather than network traffic detection or defensive security practice.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.28825": {
+    "date": "2026-11-28",
+    "title": "More Is Never Less: Affordable Robustness to Additive Attacks via Monotone Multiple-Instance Learning",
+    "reason": "Supervised adversarial-robustness architecture for static malware classifiers; it is off the reader's network-traffic anomaly detection focus and sits in the adversarial-ML-on-models area the skip tier covers.",
+    "tier": "skip",
+    "score": 3
+  },
+  "2611.28823": {
+    "date": "2026-11-28",
+    "title": "When Being Wrong Is Right: Reverse-Capability Audio CAPTCHAs through Psychoacoustic Design",
+    "reason": "An audio CAPTCHA paper attacking LALMs is about bot verification design, not network intrusion detection, DoS, or traffic anomaly detection, so it falls outside both the thesis and field tiers.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.28790": {
+    "date": "2026-11-28",
+    "title": "Reporting Differential Privacy Guarantees via Operationally Equivalent $\\varepsilon$: What Does $\\varepsilon=19.61$ Mean for the 2020 U.S. Census?",
+    "reason": "Differential privacy reporting for Census data is privacy theory outside the reader's intrusion-detection thesis and not a practitioner defensive topic, so it falls under skip.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.28763": {
+    "date": "2026-11-28",
+    "title": "Who Is Prompt-Injecting Coding Agents? An Empirical Study of Hidden AI-Directed Text on GitHub",
+    "reason": "Measurement study of indirect prompt injection against AI coding agents on GitHub, which falls under the excluded prompt-injection and AI-model attack category rather than network traffic or intrusion detection.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.28748": {
+    "date": "2026-11-28",
+    "title": "Beyond Single-Turn Privacy: Training-Data Leakage in Conversational RAG",
+    "reason": "Studies training-data PII extraction from RAG language models, an attack-on-AI and privacy topic outside the reader's network-intrusion detection scope.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.28704": {
+    "date": "2026-11-28",
+    "title": "Zero-Trust Formal Methods: AI Agents Build Verified Checkers for Untrusted Solvers",
+    "reason": "Formal verification of SAT/SMT/ASP solver certificates with AI-generated proofs is outside network anomaly detection and the defensive practice scope.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.28702": {
+    "date": "2026-11-28",
+    "title": "HiPerfCC-KVCache: Accelerating Confidential LLM Serving with Hierarchical KV Caching",
+    "reason": "Systems paper on confidential-computing LLM serving and KV-cache transfers; relevant neither to network intrusion detection nor to defensive ML practice for the reader, so it falls outside thesis and field scope.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.31299": {
+    "date": "2026-11-28",
+    "title": "PEACE-TEST-PROTOCOL: Polarization-Keyed Examination Papers and Mandatory Issued Eyewear that Displace AI Glasses and Extend Universal Design",
+    "reason": "Proposes a physical anti-camera exam-paper scheme using issued eyewear and polarization keying; relates to exam cheating prevention and AI glasses, not network traffic, DoS, or ML detection, so it fits neither thesis nor practitioner field interests.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.28687": {
+    "date": "2026-11-28",
+    "title": "QUISA: A Compact, Flexible and Unified Instruction-Set Coprocessor for QR-UOV Signature",
+    "reason": "FPGA hardware implementation of a post-quantum multivariate signature coprocessor is unrelated to network intrusion detection, DoS, or the reader's defensive ML focus, so it falls under skip.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.28653": {
+    "date": "2026-11-28",
+    "title": "InstantCoFFEA: Fast and accurate Tor flow correlation at realistic scale",
+    "reason": "Offensive Tor deanonymization attack via flow correlation, which is not DoS detection or a defensive tool, so it falls under purely offensive work.",
+    "tier": "skip",
+    "score": 3
+  },
+  "2611.28651": {
+    "date": "2026-11-28",
+    "title": "Anti OS Fingerprinting, Revisited: A Loadable Kernel Module for FreeBSD and What Twenty-Five Years Changed",
+    "reason": "Anti OS fingerprinting on FreeBSD is an offensive-leaning evasion/deception technique outside the reader's detection focus, not a DoS detection, dataset, or evaluation paper.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.28605": {
+    "date": "2026-11-28",
+    "title": "APUF-SNG: A Low-Cost Arbiter-PUF Stochastic Number Generator with Tunable Output Probability",
+    "reason": "Hardware stochastic number generator based on arbiter PUFs for stochastic computing; unrelated to network traffic anomaly detection, DoS, or defensive ML, so skip.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.28602": {
+    "date": "2026-11-28",
+    "title": "A Model Obfuscation and Controllable Authorization Scheme for Deep Learning as a Service",
+    "reason": "Model obfuscation and key-based authorization for deployed DL models is IP protection, outside the thesis's network-traffic detection scope and outside the field topics.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.28584": {
+    "date": "2026-11-28",
+    "title": "Right Verdict, Right Reason? An Execution-Grounded Study of Whether LLM Vulnerability Detectors Understand Vulnerabilities",
+    "reason": "Evaluates whether LLM detectors truly understand vulnerabilities, using baselines and post-cutoff data to expose benchmark pitfalls, which bears on how the thesis should evaluate detectors, though it targets source code rather than network traffic.",
+    "tier": "thesis",
+    "score": 5
+  },
+  "2611.28552": {
+    "date": "2026-11-28",
+    "title": "Praxis: Practical Witness Encryption for NP",
+    "reason": "Witness encryption for NP is a cryptography construction, which the reader's screening rules place in the skip tier.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.28543": {
+    "date": "2026-11-28",
+    "title": "Weight-Space Backdoors in Open-Weight LLMs: Cross-Architecture Attacks and Blind Model Forensics",
+    "reason": "Studies backdoor insertion into open-weight LLMs, which falls under the skip tier for attacks on AI models rather than network traffic detection.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.28491": {
+    "date": "2026-11-28",
+    "title": "SoK: Splitting the Trigger or Adding Attackers? Disentangling Distributed Backdoor Attacks in Federated Learning",
+    "reason": "Studies backdoor attacks on federated learning models, which falls under attacks on AI models that the reader's criteria mark as skip.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.28460": {
+    "date": "2026-11-28",
+    "title": "Optimal User-Level Private Stochastic Convex Optimization and Mean Estimation with Heavy Tails",
+    "reason": "Differentially private heavy-tailed stochastic convex optimization and mean estimation is a statistical-learning theory result far from anomaly detection, traffic analysis, or defensive security, so it does not fit the reader's thesis or field work.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.31294": {
+    "date": "2026-11-28",
+    "title": "Information Security Risk Preparedness in Electronic Data Interchange: A Comparative Assessment of General IT and Healthcare Environments",
+    "reason": "A survey on EDI security preparedness and organizational risk-taking, not on network intrusion detection, DoS detection, or evaluation of detectors, so it fits none of the reader's thesis topics and is not a practitioner technical paper.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.28408": {
+    "date": "2026-11-28",
+    "title": "The Effect of Security-Focused Prompts on Reported Findings: A Controlled Experiment on 400 AI-Generated Web Applications",
+    "reason": "Studies the security of code generated by agentic coding tools under prompt variants, which is outside the thesis's network-traffic detection scope and not a practitioner defense topic in the field tier.",
+    "tier": "skip",
+    "score": 3
+  },
+  "2611.28396": {
+    "date": "2026-11-28",
+    "title": "Targeted In-Context Poisoning of Tabular Foundation Models: An Empirical Study",
+    "reason": "This is an attack on AI models (in-context data poisoning of tabular foundation models), which falls under the skip tier rather than detection of network traffic.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.28354": {
+    "date": "2026-11-28",
+    "title": "Understanding Membership Inference Attacks on EEG Models",
+    "reason": "Membership inference attacks on EEG models are an attack on AI models and privacy, which falls under the skip category for this reader.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.28345": {
+    "date": "2026-11-28",
+    "title": "Toward Adversarially Robust World Models",
+    "reason": "Adversarial attacks on latent world models for embodied AI fall under attacks on AI models, which the skip tier explicitly excludes.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.28344": {
+    "date": "2026-11-28",
+    "title": "Enabling Verifiable Output Lineage for Virtualized ML Workload Execution",
+    "reason": "Covers TEE-based attestation and proof of execution for ML workloads on Intel TDX, which is hardware and systems security outside the reader's network-intrusion detection scope.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.28317": {
+    "date": "2026-11-28",
+    "title": "Quantity-Level FDIA in SDR-Based P2P Energy Trading: Cyber-Economic Impact and Pre-Clearing Detection",
+    "reason": "Studies false data injection in P2P energy markets with random forest detectors, which is outside network traffic anomaly detection and DoS work and not practitioner security content.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.28314": {
+    "date": "2026-11-28",
+    "title": "INSEP: Refusal-Direction Inseparability as a Defense Against Abliteration",
+    "reason": "Defense against abliteration of LLM safety alignment concerns attacks on AI models and AI safety, which the skip tier explicitly covers.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.28312": {
+    "date": "2026-11-28",
+    "title": "An LLM-Assisted Multi-Objective AutoML Framework for Efficient Network Intrusion Detection",
+    "reason": "Network intrusion detection on CICIDS2017 with an LLM-guided policy and multi-objective evaluation (latency, model size) is relevant to the thesis, though the detector is supervised LightGBM rather than one-class.",
+    "tier": "thesis",
+    "score": 5
+  },
+  "2611.28303": {
+    "date": "2026-11-28",
+    "title": "Cross-Boundary Vulnerability Management for SDVs: A Traceability Architecture at the ISO/SAE 21434 and EU Cyber Resilience Act Interface",
+    "reason": "Regulatory compliance paper on automotive vulnerability handling under UN R155 and the CRA; it has no network intrusion detection, DoS, ML, or evaluation content relevant to the reader's thesis or defensive ML work.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.28245": {
+    "date": "2026-11-28",
+    "title": "Development of an Effective Federated Learning-Based Defense System Against Phishing Attacks on Mobile Platforms",
+    "reason": "Phishing detection with federated learning on mobile is outside the reader's network-traffic anomaly detection focus and is not a defensive-practitioner topic like SOC or forensics, so it falls under skip.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.27964": {
+    "date": "2026-11-28",
+    "title": "Your Camera Can Hear You: Side-Channel Acoustic Eavesdropping via Android Camera2 Metadata",
+    "reason": "Purely offensive mobile side-channel attack on speech eavesdropping; it is outside the reader's network-traffic detection thesis and not a defensive practitioner topic.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.27920": {
+    "date": "2026-11-28",
+    "title": "Autonomous Parameter Surgery: How LLMs Implant Selective Backdoors into Language Models",
+    "reason": "Attack on AI models: an LLM autonomously implants selective backdoors into language model weights, which falls under the skip tier.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.27909": {
+    "date": "2026-11-28",
+    "title": "Metadata-Private Voice Communication over Tor using Post-Quantum Key Encapsulation",
+    "reason": "Secure anonymous voice system built on Tor and post-quantum key exchange; it is cryptography and privacy engineering, not ML-based detection or defensive practice.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.27905": {
+    "date": "2026-11-28",
+    "title": "AnimalFarm: Auditing the Generation and Detection of Hateful Images Featuring Anthropomorphic Characters",
+    "reason": "Studies hateful image generation and multimodal hateful-content detection, which is AI safety and content moderation rather than network intrusion detection or defensive security work.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.27860": {
+    "date": "2026-11-28",
+    "title": "Who Grades the Agent? Privilege Separation for Coding-Agent Benchmarks",
+    "reason": "It covers evaluation integrity for LLM coding-agent benchmarks, which falls outside network intrusion detection and sits closer to AI safety and evaluation work the reader is told to skip.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.27816": {
+    "date": "2026-11-28",
+    "title": "BinXSight: Fast Binary Program Summarization via Hierarchical Modular Decomposition",
+    "reason": "LLM-based summarization of stripped binaries for malware analysis is useful defensive knowledge for a practitioner, but it is not about network traffic anomaly detection or alert explanation for the thesis.",
+    "tier": "field",
+    "score": 4
+  },
+  "2611.27735": {
+    "date": "2026-11-28",
+    "title": "Post-Quantum Migration in Brownfield 5G Core Networks: Verified Hybrid Key Establishment, Performance, and Rollback",
+    "reason": "Post-quantum cryptography migration of 5G core TLS links is cryptography deployment, which falls under skip rather than the detection or defense topics of the reader's thesis or field.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.27729": {
+    "date": "2026-11-28",
+    "title": "Do Alice and Bob Dream of the Oracle? Wishful Cryptanalysis",
+    "reason": "Offensive cryptanalysis of Keccak and AES using AI agents falls outside the thesis topics and is the kind of purely offensive work the reader should skip.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.27679": {
+    "date": "2026-11-28",
+    "title": "Too Fast to Doubt? Skipping Reasoning Leaves Jev-like Models Vulnerable",
+    "reason": "The paper studies prompt injection and calibration failures in LLM decision models, which falls under attacks on AI models and is outside the reader's detection-focused thesis and defensive field topics.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.27625": {
+    "date": "2026-11-28",
+    "title": "Manipulation-resistant reputation for peer-to-peer scientific publishing: a combination-therapy approach",
+    "reason": "Reputation manipulation in P2P publishing is unrelated to the reader's network intrusion detection, DoS, or anomaly detection work, so it falls outside every useful tier.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.27596": {
+    "date": "2026-11-28",
+    "title": "Isonomy: Isolating Every Request from Timing Side Channels at Nearly Full-Sharing Throughput in Multi-Instance LLM Prefill",
+    "reason": "Studies timing side channels in multi-tenant LLM prefix caches, which falls outside network intrusion detection and outside the practitioner defensive topics in the field tier.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.27567": {
+    "date": "2026-11-28",
+    "title": "Mjolnir: Finding and Reproducing Vulnerabilities in Root-of-Trust Firmware and RTL with Project-Grounded Agents",
+    "reason": "LLM-agent vulnerability discovery in RoT firmware and RTL is outside the thesis topics and outside the listed field areas such as detection engineering, SOC automation, and traffic analysis.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.27473": {
+    "date": "2026-11-28",
+    "title": "Dugong: Composing Uncertified DAG Consensus",
+    "reason": "A distributed consensus protocol paper on DAG-based Byzantine atomic broadcast with formal proofs; it is far from anomaly detection, DoS, or traffic-analysis work and falls outside the reader's defensive ML thesis scope.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.27460": {
+    "date": "2026-11-28",
+    "title": "Poisoning Attacks and Collaborative Defense Framework for LightRAG-Based Construction Regulation Knowledge",
+    "reason": "Studies poisoning attacks on a RAG knowledge base for construction regulations, which is an attack on AI systems rather than network traffic detection or DoS work.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.27426": {
+    "date": "2026-11-28",
+    "title": "Cleave: Severing Guardrails and Auditing Spectral Coupling in Open-Weight LLMs",
+    "reason": "Attack on LLM safety guardrails with offensive exploit generation focus; matches skip (attacks on AI models, purely offensive work).",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.27425": {
+    "date": "2026-11-28",
+    "title": "TrojanMaxxing: One-shotting VLM Backdoors with Weight-Space Programming",
+    "reason": "Backdoor attack on vision-language models via weight editing is an offensive AI-model attack, which falls under the skip tier.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.27410": {
+    "date": "2026-11-28",
+    "title": "Detecting Word-Substitution Poisoning of a RAG Knowledge Base with Relative Entropy and Runtime Verification",
+    "reason": "Studies poisoning attacks on a RAG knowledge base, which falls under attacks on AI models rather than network traffic detection or defensive ML the reader would cite.",
+    "tier": "skip",
+    "score": 3
+  },
+  "2611.27270": {
+    "date": "2026-11-28",
+    "title": "Suspected Until Inspected: Neuro-Symbolic Detection of Broken Access Control in Server-Side Web Applications",
+    "reason": "Web application access-control bug finding via static analysis and an LLM auditor is outside the reader's network-traffic thesis scope, but is relevant defensive web-security work a practitioner might want to know about.",
+    "tier": "field",
+    "score": 3
+  },
+  "2611.27253": {
+    "date": "2026-11-28",
+    "title": "Proactive Defense Benchmark against Deepfake Generation",
+    "reason": "Deepfake image-protection benchmarking is outside network traffic anomaly detection and the reader's evaluation topics, so it falls under skip.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.27250": {
+    "date": "2026-11-28",
+    "title": "PCC: Proof-Carrying Credentials for Enhanced Anonymity and Post-Quantum Delegation",
+    "reason": "Cryptographic delegatable anonymous credentials with recursive proofs; relates to neither network intrusion detection nor defensive ML, so it falls outside the thesis and defensive practitioner scope.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.27216": {
+    "date": "2026-11-28",
+    "title": "Correct Precedents Induce Policy Violations in On-Device LLM Agents",
+    "reason": "An LLM agent policy-compliance failure and a LoRA fix, which is AI safety rather than network intrusion detection or detection engineering.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.27199": {
+    "date": "2026-11-28",
+    "title": "Enhancing Metaverse Security using Explainable AI-based Intrusion Detection Framework",
+    "reason": "Network intrusion detection with ML and XAI, but it is supervised, reports accuracy only, and focuses on IoT datasets rather than the reader's unsupervised DoS setting.",
+    "tier": "thesis",
+    "score": 4
+  },
+  "2611.27175": {
+    "date": "2026-11-28",
+    "title": "Felid: A Flexible and Efficient Design for Transformer Fine-Tuning over Encrypted Data",
+    "reason": "Homomorphic encryption for transformer fine-tuning is unrelated to network intrusion detection, DoS detection, or defensive security, and falls under skipped topics like cryptography.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.27174": {
+    "date": "2026-11-28",
+    "title": "\"More Than You Expect!\": Leakage-Abuse Attacks on Encrypted Vector Search",
+    "reason": "A leakage-abuse attack on encrypted vector search is a privacy and cryptography topic with no link to network traffic anomaly detection or DoS work, and it is offensive in nature.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.27112": {
+    "date": "2026-11-28",
+    "title": "Markdown Is Not a Firewall: four coding agents, one rules file, four boundaries",
+    "reason": "Studies whether coding-agent rules files hold at security boundaries, which is agent behavior and AI safety rather than network intrusion detection, DoS detection, or defensive ML for the thesis.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.27095": {
+    "date": "2026-11-28",
+    "title": "Epistemic Guard: Out-of-Process MCP Receipt Proxying, Post-Turn Prose Supervision, and Provenance-Gated Memory for Tool-Using Autonomous Agents",
+    "reason": "Targets LLM agent runtime verification (MCP receipts, prose fabrication, memory provenance), which is AI-agent safety rather than network traffic detection, DoS work, or defensive practice the reader needs.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.27088": {
+    "date": "2026-11-28",
+    "title": "Railroads as Cyber-Physical Systems: Cybersecurity Implications of Increasing Automation -- Threats, Consequences, and Operational Resilience",
+    "reason": "Rail cyber-physical security review is about critical infrastructure OT security, not network traffic anomaly detection or DoS, so it fits field at best for a practitioner interested in defensive work.",
+    "tier": "field",
+    "score": 3
+  },
+  "2611.28168": {
+    "date": "2026-11-28",
+    "title": "SecretSifter: A Runtime Secret-Detection Engine for Live Web Traffic",
+    "reason": "A web-defense tool for detecting exposed secrets in live traffic; practical for a practitioner but not ML-based or related to the thesis's DoS and anomaly-detection focus.",
+    "tier": "field",
+    "score": 4
+  },
+  "2611.27041": {
+    "date": "2026-11-28",
+    "title": "Subverting Tool Arguments: Defense-Evading Metadata Poisoning in LLM Agents",
+    "reason": "Attacks on LLM agents via poisoned tool metadata are an AI-attack topic that the skip tier explicitly excludes as offensive or prompt-injection work, and it is not network traffic detection.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.26987": {
+    "date": "2026-11-28",
+    "title": "GeoCloak: Defending Against Geolocation Reasoning in Multimodal Language Models via Perceptual Image Editing",
+    "reason": "Privacy defense against multimodal LLM geolocation inference from images; outside the reader's network intrusion detection focus and closer to skip than field.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.26983": {
+    "date": "2026-11-28",
+    "title": "Privacy Protection in Self-Evolving Personal Agents: Persistent Memory and Cross-Carrier Transfer",
+    "reason": "Privacy of persistent memory in self-evolving personal agents is about LLM agent memory and privacy, which falls under skip (privacy and AI-system topics outside the reader's detection focus).",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.26941": {
+    "date": "2026-11-28",
+    "title": "Extracting Next Generation Access Control Policies from Natural Language Using LLMs: An Intermediate-Representation Approach with Back-Translation Verification",
+    "reason": "Covers LLM translation of natural-language access-control rules into NGAC policy graphs, which is outside the reader's traffic-based DoS detection focus and not detection engineering.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.26936": {
+    "date": "2026-11-28",
+    "title": "SecretAgent: A Multi-Agent Framework for Privacy Protection against Vision Language Models",
+    "reason": "Privacy protection of images against vision-language models via adversarial perturbations is an adversarial/AI-model-attack topic, which the skip tier explicitly covers.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.26824": {
+    "date": "2026-11-28",
+    "title": "A Unified Framework for Intelligent Cyber Attack Detection and Alert Correlation",
+    "reason": "Network intrusion detection with ML plus signature rules and alert correlation is close to the thesis topic, though the abstract is vague on methods and metrics.",
+    "tier": "thesis",
+    "score": 5
+  },
+  "2611.31286": {
+    "date": "2026-11-28",
+    "title": "The Industrialization of Noise: Why Automated Proof-Solving is the Same Old Dead End",
+    "reason": "A philosophy-of-mathematics essay on automated proof-solving; not about network traffic, intrusion detection, datasets, or evaluation, and not defensive security work.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.26739": {
+    "date": "2026-11-28",
+    "title": "Exploring Early Vulnerability Analysis via Automatic Identification of Vulnerability-Introducing Commits",
+    "reason": "Concerns labeling flaws in source-code vulnerability datasets and VIC identification, which is adjacent to the thesis's dataset-label-error theme but not about network traffic or anomaly detection.",
+    "tier": "field",
+    "score": 3
+  },
+  "2611.28152": {
+    "date": "2026-11-28",
+    "title": "STEGOGUARD-LM: Evaluating End-to-End Protection Against LLM Covert Channels",
+    "reason": "Studies steganographic covert channels in LLM text outputs, which is AI-safety and LLM misuse work outside the thesis's network-traffic anomaly detection scope and not a practitioner defensive topic.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.26436": {
+    "date": "2026-11-28",
+    "title": "When lies look like noise: certifying untrusted entanglement swapping",
+    "reason": "Quantum entanglement swapping security in quantum repeater networks is unrelated to network intrusion detection, DoS, anomaly detection, or defensive ML, so it falls outside all tiers of interest.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.32314": {
+    "date": "2026-11-28",
+    "title": "Operationalizing Quantum Machine Learning for IoT Network Intrusion Detection",
+    "reason": "Intrusion detection on IoT network traffic with cross-domain and calibration evaluation is adjacent to the thesis, but it is supervised quantum-classical work with no unsupervised or one-class component.",
+    "tier": "thesis",
+    "score": 4
+  },
+  "2611.28486": {
+    "date": "2026-11-28",
+    "title": "Covertness Recovery in Multi-RAT UAV Swarms Under Post-Detection Threat Escalation via Lifelong Reinforcement Learning",
+    "reason": "UAV swarm covert communication with RL under jamming and spoofing is wireless and adversarial-optimization work outside the reader's anomaly-detection and defensive-ML scope, so it falls under skip.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.32714": {
+    "date": "2026-11-28",
+    "title": "FourStat: A Dual AutoEncoder Leveraging Frequency and Stationarity for Time Series Anomaly Detection",
+    "reason": "Univariate time-series anomaly detection with autoencoders and a new threshold-free metric; not network-specific and uses deep learning, but the evaluation metric is citable for the thesis's evaluation discussion.",
+    "tier": "thesis",
+    "score": 4
+  },
+  "2611.32598": {
+    "date": "2026-11-28",
+    "title": "On the Effectiveness of Resampling for Supervised Graph Anomaly Detection",
+    "reason": "Its evaluation lessons (tuning baselines, repeated labelled splits, separating injected from organic anomalies, label-free baselines) bear directly on the thesis's benchmark methodology, though it is supervised and graph-based.",
+    "tier": "thesis",
+    "score": 6
+  },
+  "2611.33238": {
+    "date": "2026-11-28",
+    "title": "Sequential Testing on Complex and High Dimensional Data Streams Leveraging Unsupervised Model Errors",
+    "reason": "Streaming unsupervised change detection on model errors, with ARL and detection-delay guarantees and network security evaluation, closely matches the thesis's detection-delay and false-alarm evaluation focus.",
+    "tier": "thesis",
+    "score": 7
+  },
+  "2611.32138": {
+    "date": "2026-11-28",
+    "title": "VIDE : Training-Free Video Anomaly Detection via Visual Intrinsic Distribution Estimation",
+    "reason": "Training-free video anomaly detection with CLIP embeddings is outside network traffic and not a defensive security practice the reader would cite or use.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2611.32033": {
+    "date": "2026-11-28",
+    "title": "Scale-Robust and Global-Aware Representation Learning for Multivariate Time Series Anomaly Detection",
+    "reason": "A general deep graph-based multivariate time-series anomaly detector, not tied to network traffic or DoS, and it relies on deep learning, which the reader excludes as a detector.",
+    "tier": "skip",
+    "score": 3
+  },
+  "2611.30736": {
+    "date": "2026-11-28",
+    "title": "Object-Centric Differentiable Logic Networks for Abstract Visual Reasoning",
+    "reason": "Abstract visual reasoning with object-centric perception and LUT-based logic networks is unrelated to network intrusion detection, DoS attacks, traffic datasets, or defensive security, so it falls outside every tier of the reader's interests.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2611.30385": {
+    "date": "2026-11-28",
+    "title": "Toward a Scalable and Adaptive Evaluation Measure for Time Series Anomaly Detection",
+    "reason": "Proposes faster and adaptive VUS evaluation for time series anomaly detectors, directly relevant to how the thesis should evaluate detectors beyond a single F1 score.",
+    "tier": "thesis",
+    "score": 8
+  },
+  "2611.28488": {
+    "date": "2026-11-28",
+    "title": "AMP-OD: Active Model Probing for Unsupervised Outlier Model Selection--Extended Version",
+    "reason": "Unsupervised outlier model selection for generic tabular outlier detection is not about network traffic or DoS, and it is not a practitioner-facing defensive topic, so it falls outside both the thesis and field tiers.",
+    "tier": "skip",
+    "score": 2
   }
 }
