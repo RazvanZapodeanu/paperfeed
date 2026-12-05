@@ -1,6 +1,291 @@
 {
-  "updated": "2026-11-28T14:29:11+00:00",
+  "updated": "2026-12-05T14:40:32+00:00",
   "cards": [
+    {
+      "id": "2612.00810",
+      "url": "https://arxiv.org/abs/2612.00810",
+      "title": "Prior Shift in Disguise: Rethinking the Evaluation of Data Augmentation for Rare-Attack Network Intrusion Detection",
+      "authors": [
+        "Huiheng Li",
+        "Zikang Liu"
+      ],
+      "published": "2026-12-01",
+      "categories": [
+        "cs.CR",
+        "cs.LG",
+        "cs.NI"
+      ],
+      "abstract": "Rare attack classes such as web injections, backdoors and worms are the hardest for flow-based network intrusion detectors and have the fewest labelled flows, which has made synthetic training data, most recently from large language models (LLMs), a popular remedy. We show that much of its reported benefit can be produced by the evaluation itself. On CSE-CIC-IDS2018, NF-UNSW-NB15-v3 and CIC-IDS2017, 13-44% of test flows are copies of training flows unless duplicates are removed, results vary 3 to 13 times more across train/test splits than across training seeds, and on one dataset the entire gain of oversampling is reproduced by shifting the decision threshold of an unaugmented detector. We therefore evaluate augmentation under a protocol with de-duplication, repeated splits, reweighting baselines and a threshold-only baseline, covering 13 rare classes, four tree-ensemble detectors and sources from SMOTE and generic tabular generators to fine-tuned LLMs from two model families. The fine-tuned LLMs generate flows that a classifier can barely distinguish from real ones, yet no generator is consistently better than class weighting or random oversampling; augmentation does not improve PR-AUC and increases benign false positives. A controlled experiment shows that the gains come from a shift of the decision boundary whose benefit depends on the attack prior of the test data. Detection is limited by class overlap, which persists with the full flow features and on an industrial network, and richer features help more than any augmentation. We derive an evaluation checklist for researchers and a decision procedure for operators.",
+      "added": "2026-12-05",
+      "seed": false,
+      "tier": "thesis",
+      "score": 9,
+      "reason": "Rigorous evaluation of network intrusion detectors on CIC-IDS2017 and similar datasets, covering duplicate leakage, split variance and threshold effects, which directly informs the thesis methodology.",
+      "card": {
+        "summary": "Autorii arată că o mare parte din beneficiul raportat al datelor sintetice (SMOTE, generatoare tabulare, LLM-uri fine-tuned) pentru clasele de atac rare vine din evaluare. Pe CSE-CIC-IDS2018, NF-UNSW-NB15-v3 și CIC-IDS2017, 13-44% din fluxurile de test sunt copii ale celor de antrenare, iar variația între split-uri e de 3-13 ori mai mare decât între seed-uri. Cu un protocol corect, niciun generator nu bate class weighting sau random oversampling, PR-AUC nu crește, iar fals pozitivele benigne cresc.",
+        "evaluation": "Seturi de date: CSE-CIC-IDS2018, NF-UNSW-NB15-v3, CIC-IDS2017, plus o rețea industrială. 13 clase rare, patru detectoare de tip tree-ensemble, surse sintetice de la SMOTE și generatoare tabulare generice până la LLM-uri fine-tuned din două familii. Baseline-uri: class weighting, random oversampling și un baseline care doar mută pragul de decizie. Metrici: PR-AUC și fals pozitive benigne.",
+        "use": "Merge direct în capitolul de metodologie și în cel de rezultate: justifică de-duplicarea fluxurilor pe CIC-IDS2017, repetarea split-urilor și raportarea variației, plus compararea cu o variantă care doar mută pragul. Verifică în textul complet cum fac de-duplicarea și cum aleg pragul, ca să aplici aceleași reguli la Isolation Forest, OCSVM, LOF și DL-OCSVM. Lucrarea e despre clasificare supervizată pe clase rare, nu despre detecție nesupervizată, deci reții protocolul, nu metodele.",
+        "action": "read",
+        "concept": {
+          "name": "Prior shift (schimbarea probabilității a priori a atacurilor)",
+          "explanation": "Prior shift înseamnă că proporția de atacuri din datele de test diferă de cea din antrenare, deși atacurile în sine arată la fel. Gândește-te la un alarmist de incendiu: dacă îl faci mai sensibil, prinde mai multe incendii, dar sună și mai des fără motiv. Dacă în test sunt multe atacuri, sensibilitatea mărită pare un câștig, iar dacă sunt puține, produce doar fals pozitive. Aici explică de ce oversampling-ul pare să ajute: mută granița de decizie, iar beneficiul depinde de cât de frecvente sunt atacurile în test."
+        },
+        "terms": [
+          {
+            "term": "duplicate leakage",
+            "meaning": "Fluxuri identice apar și în antrenare, și în test, deci detectorul pare bun doar pentru că a văzut deja răspunsul."
+          },
+          {
+            "term": "threshold-only baseline",
+            "meaning": "Detectorul fără augmentare, la care schimbi doar pragul de decizie, pentru a vedea dacă augmentarea aduce ceva în plus."
+          }
+        ]
+      }
+    },
+    {
+      "id": "2611.36399",
+      "url": "https://arxiv.org/abs/2611.36399",
+      "title": "An Empirical Evaluation of Validation Practices for Machine Learning-Based Network Intrusion Detection",
+      "authors": [
+        "João R. Campos"
+      ],
+      "published": "2026-11-26",
+      "categories": [
+        "cs.CR",
+        "cs.LG"
+      ],
+      "abstract": "Machine Learning (ML) techniques have attracted significant research interest in this domain, with numerous studies reporting near-perfect results on widely used intrusion datasets. In this practical experience report, we conduct a systematic evaluation as a reality check of current ML-based intrusion detection approaches reported in the literature,focusing on widely used public datasets under more careful evaluation conditions. We first reproduce representative prior studies using commonly adopted validation practices, highlighting how easily reported results can become biased. The same models are then reevaluated under stricter, leakage-resistant conditions, revealing that performance is frequently inflated by improper partitioning and weak cross-dataset generalization. Model behavior is analyzed across binary, multiclass, and expert detection tasks, as well as under cross-dataset validation, to identify limitations under more realistic assumptions. Overall, our results indicate that the effective detection capability of current MLbased IDS on public flow datasets appears to be substantially more limited than suggested by optimistic benchmark results, highlighting the need for caution when interpreting reported performance and for greater rigor in empirical evaluation.",
+      "added": "2026-12-05",
+      "seed": false,
+      "tier": "thesis",
+      "score": 9,
+      "reason": "Empirical reality check of ML-based network intrusion detection validation, data leakage and cross-dataset generalization directly matches the thesis's dataset-flaw and evaluation-pitfall concerns.",
+      "card": {
+        "summary": "Autorii reproduc studii reprezentative de ML pentru intrusion detection, folosind practicile obișnuite de validare, apoi reevaluează aceleași modele în condiții mai stricte, rezistente la leakage. Performanța se dovedește frecvent umflată de partiționarea improprie a datelor și de generalizarea slabă între dataset-uri. Concluzia: capacitatea reală de detecție pe dataset-uri publice de flow-uri este mult mai limitată decât sugerează rezultatele optimiste.",
+        "evaluation": "Abstractul menționează dataset-uri publice de flow-uri larg folosite, fără să le numească. Sarcinile sunt binary, multiclass și expert detection, plus cross-dataset validation. Baseline-urile sunt studiile din literatură reproduse cu validarea obișnuită, comparate cu reevaluarea leakage-resistant.",
+        "use": "E util la capitolele state of the art și methodology: poți justifica de ce nu te bazezi pe un split aleatoriu și de ce testezi cross-dataset, între CIC-IDS2017, 2017-SUEE și CTU-SME-11. Verifică în textul complet cum definesc partiționarea corectă (probabil pe timp sau pe sesiune) și ce dataset-uri folosesc, ca să iei argumente concrete pentru evaluarea ta.",
+        "action": "read",
+        "concept": {
+          "name": "Data leakage în evaluare",
+          "explanation": "Leakage apare când informații din setul de test ajung, direct sau indirect, în antrenare. E ca la examen: dacă ai văzut deja subiectele, nota nu mai arată cât știi. În traficul de rețea, flow-uri aproape identice din același atac pot ajunge și în train, și în test la un split aleatoriu. Modelul pare excelent, dar doar recunoaște ce a mai văzut, deci în rețele reale va greși mult mai des."
+        },
+        "terms": [
+          {
+            "term": "cross-dataset validation",
+            "meaning": "Antrenezi modelul pe un dataset și îl testezi pe altul, ca să vezi dacă generalizează dincolo de particularitățile unei singure colecții."
+          },
+          {
+            "term": "expert detection",
+            "meaning": "Probabil o sarcină în care detectezi un anumit tip de atac, cu un model specializat pe el, nu o clasificare generală."
+          }
+        ]
+      }
+    },
+    {
+      "id": "2612.04641",
+      "url": "https://arxiv.org/abs/2612.04641",
+      "title": "GenWebSec: Adaptive Web Application Firewall Hardening with Co-Evolving LLM Attack and Defense Agents",
+      "authors": [
+        "Vahid Babaey",
+        "Arun Ravindran"
+      ],
+      "published": "2026-12-02",
+      "categories": [
+        "cs.CR",
+        "cs.AI"
+      ],
+      "abstract": "Large language models (LLMs) enable attackers to rapidly generate and adapt exploit payloads in response to defensive updates, outpacing manual web application firewall (WAF) rule maintenance. Evaluating automated defenses solely against static attack corpora leaves open whether synthesized rules remain compact and effective when attackers adapt. We present GenWebSec, an execution-grounded framework that pairs LLM attack and defense agents in a closed WAF hardening loop. Generated exploits are validated through live application execution and WAF replay; the defender then synthesizes rules individually or in groups under coverage-checked admission and strict benign false-positive bounds before renewed attack search challenges the updated defense. Across six custom SQL injection (SQLi) and cross-site scripting (XSS) targets protected by ModSecurity WAF with OWASP Core Rule Set (CRS) 4.29.0, 78.0-99.6% of application-valid payloads bypassed CRS, and every confirmed bypass also evaded Coraza and BunkerWeb WAFs under the same ruleset. On matched fixed corpora, grouped synthesis reduced median rule counts from 93.5-297 (per-payload) to 1-3 per page while blocking 99.6-100% of bypasses. Under iterative adaptive hardening, renewed search found post-update bypasses in 19 of 60 runs, yet grouped hardening converged to a median of one rule per run (range 1-4), blocked 2,420 of 2,421 in-loop bypasses, and kept mean added false positives at or below 0.28%. Frozen rules generalized across attack models (blocking 96.3-100% of attacks from a different LLM) and transferred unchanged to unseen applications (bWAPP and OWASP Juice Shop), blocking 89.4-94.9% of SQLi and 97.6-97.7% of XSS bypasses (on bWAPP) with zero added false positives on external benign traffic.",
+      "added": "2026-12-05",
+      "seed": false,
+      "tier": "thesis",
+      "score": 6,
+      "reason": "Its LLM-driven synthesis of blocking rules matches the thesis's possible LLM extension, though it targets web SQLi/XSS rather than the network-traffic DoS focus.",
+      "card": {
+        "summary": "Autorii prezintă GenWebSec, un cadru în care un agent LLM atacator și unul defensiv se antrenează alternativ pentru a întări un WAF. Exploit-urile sunt validate prin execuție reală și replay prin WAF, apoi regulile se sintetizează individual sau în grup, cu limite stricte de fals pozitive. Pe șase ținte SQLi/XSS cu ModSecurity și OWASP CRS 4.29.0, 78,0-99,6% dintre payload-urile valide ocolesc CRS. Regulile grupate scad numărul median de la 93,5-297 la 1-3 pe pagină, blocând 99,6-100% din bypass-uri.",
+        "evaluation": "Șase ținte personalizate SQLi și XSS, protejate de ModSecurity cu OWASP CRS 4.29.0. Bypass-urile confirmate sunt testate și pe Coraza și BunkerWeb. Transferul se măsoară pe aplicațiile bWAPP și OWASP Juice Shop, iar generalizarea pe atacuri produse de un alt LLM. Baseline-ul este sinteza de reguli per payload, comparată cu cea grupată. Metricile sunt numărul de reguli, procentul de bypass-uri blocate și fals pozitivele adăugate pe trafic benign.",
+        "use": "Pentru teza ta este util doar ca model al extensiei cu agent LLM: bucla atac-apărare, regulile sintetizate sub limită de fals pozitive și verificarea înainte de admitere. Domeniul (web, SQLi/XSS) diferă de DoS lent, deci nu îl cita ca stare a artei pentru detecție. Verifică în textul complet cum se validează o regulă înainte de acceptare și cum se măsoară fals pozitivele, idei pe care le-ai putea adapta la reguli de blocare pentru Slowloris.",
+        "action": "skim",
+        "concept": {
+          "name": "Admitere a regulilor cu verificare de acoperire și limită de fals pozitive",
+          "explanation": "Gândește-te la un paznic care primește o listă nouă de interdicții: o acceptă doar dacă oprește intruși noi și nu respinge vizitatorii obișnuiți. Aici o regulă generată de LLM intră în WAF doar dacă acoperă bypass-uri noi, nu dublează reguli existente și nu depășește pragul de fals pozitive pe trafic benign. Contează pentru tine pentru că orice regulă de blocare propusă de un agent LLM pentru DoS ar avea nevoie de aceeași poartă de control, altfel ai produce multe alerte false pe oră.  Sinteza pe grupuri ajută și la compactitate, adică puține reguli care acoperă multe atacuri."
+        },
+        "terms": [
+          {
+            "term": "WAF (web application firewall)",
+            "meaning": "Firewall care filtrează cererile HTTP către o aplicație web pe baza unor reguli, de exemplu OWASP CRS."
+          },
+          {
+            "term": "Bypass",
+            "meaning": "Payload de atac valid care trece de reguli fără a fi blocat de WAF."
+          }
+        ]
+      }
+    },
+    {
+      "id": "2612.03530",
+      "url": "https://arxiv.org/abs/2612.03530",
+      "title": "ZeroSphere: Multi-Evidence Open-Set Recognition for Wi-Fi Intrusion Detection",
+      "authors": [
+        "Yassine Himeur",
+        "Adel Oulefki",
+        "Shadi Atalla",
+        "Mohammad Sami Zitouni",
+        "Salem Titouni",
+        "Idris Messaoudene",
+        "Wathiq Mansoor"
+      ],
+      "published": "2026-12-02",
+      "categories": [
+        "cs.CR",
+        "cs.LG",
+        "cs.NI"
+      ],
+      "abstract": "Machine-learning-based wireless intrusion detection systems (WIDS) achieve near-perfect accuracy on IEEE 802.11 benchmarks under closed-set evaluation, yet unseen attack families remain hard to detect in deployment. We formulate zero-day attack detection in Wi-Fi networks as an open-set recognition problem and introduce a leave-one-attack-family-out protocol on AWID3, withholding each of 13 families in turn, excluding identifiers and received-signal-strength features, and evaluating unseen-family detection under a false-alarm budget. We propose ZeroSphere, which combines (i) a hyperspherical frame encoder trained with synthetic outliers from cross-family mixup; (ii) global prototype-based and local nearest-neighbour novelty scores; and (iii) fusion of these scores with class-balanced random-forest uncertainty, calibrated on known traffic only. Averaged over all families and three seeds, ZeroSphere achieves an AUROC of 0.859 and detects 73.5% of unseen-attack frames at a 3.8% false-alarm rate. It reduces FPR95 from 0.658 to 0.300 relative to the random forest and outperforms softmax, energy, Mahalanobis, and deep nearest-neighbour baselines. At a 5% false-alarm budget, its detection rate matches the random forest's, indicating that its advantage lies in novelty recognition. Including received signal strength raises closed-set macro-F1 from 0.916 to 0.992, while stealthy attacks such as KRACK remain challenging.",
+      "added": "2026-12-05",
+      "seed": false,
+      "tier": "thesis",
+      "score": 6,
+      "reason": "Open-set intrusion detection on network traffic with unseen-attack evaluation under false-alarm budgets fits the thesis's evaluation and anomaly-detection topics, though it is Wi-Fi specific and partly supervised.",
+      "card": {
+        "summary": "Autorii tratează detecția atacurilor zero-day în Wi-Fi ca problemă de open-set recognition și propun un protocol leave-one-attack-family-out pe AWID3, cu 13 familii de atac excluse pe rând. ZeroSphere combină un encoder hipersferic, scoruri de noutate (prototipuri și cel mai apropiat vecin) și incertitudinea unui random forest. În medie pe familii și 3 seed-uri obține AUROC 0.859 și detectează 73.5% din cadrele unui atac nou la 3.8% alarme false, iar FPR95 scade de la 0.658 la 0.300 față de random forest.",
+        "evaluation": "Dataset: AWID3, cu protocolul leave-one-attack-family-out pe 13 familii, fără identificatori și fără received-signal-strength. Metrici: AUROC, FPR95, rata de detecție la un buget de alarme false (3.8% și 5%), macro-F1 în setarea closed-set. Baseline-uri: random forest, softmax, energy, Mahalanobis, deep nearest-neighbour.",
+        "use": "Ți-e util la capitolul de evaluare: ideea de a măsura detecția atacurilor nevăzute la un buget fix de alarme false se apropie de metrica ta de alarme false pe oră. Verifică în textul complet cum e calibrat pragul doar pe trafic cunoscut și cum sunt numărate alarmele, pe cadre sau pe evenimente. Metoda în sine e specifică Wi-Fi și parțial supervizată (random forest, clase cunoscute), deci nu se potrivește direct cu detecția nesupervizată a atacurilor slow DoS.",
+        "action": "skim",
+        "concept": {
+          "name": "Open-set recognition",
+          "explanation": "Într-o evaluare closed-set modelul vede la test doar clase pe care le-a întâlnit la antrenare, ca un elev examinat exact din ce a învățat. Open-set înseamnă că apar și clase noi, iar modelul trebuie să spună „asta nu cunosc” în loc să o încadreze forțat într-o clasă veche. Contează aici pentru că un IDS real întâlnește atacuri noi, iar scorurile mari din benchmark-uri closed-set ascund această slăbiciune. Seamănă cu detecția de anomalii: și acolo vrei să semnalezi ce nu seamănă cu traficul cunoscut."
+        },
+        "terms": [
+          {
+            "term": "FPR95",
+            "meaning": "Rata de alarme false (trafic normal marcat ca atac) în momentul în care pragul detectează 95% din atacurile noi; mai mic înseamnă mai bine."
+          },
+          {
+            "term": "Cross-family mixup",
+            "meaning": "Amestecarea liniară a exemplelor din familii de atac diferite pentru a crea outlieri sintetici, folosiți la antrenare ca să simuleze ce nu s-a văzut."
+          }
+        ]
+      }
+    },
+    {
+      "id": "2612.02701",
+      "url": "https://arxiv.org/abs/2612.02701",
+      "title": "QuickSign: Translating Network Intrusion Detection Models into Signature Rules",
+      "authors": [
+        "Xin Fan Guo",
+        "Giovanni Apruzzese",
+        "Lorenzo Cavallaro",
+        "Sergio Maffeis",
+        "Fabio Pierazzi"
+      ],
+      "published": "2026-12-01",
+      "categories": [
+        "cs.CR"
+      ],
+      "abstract": "Neural Networks (NNs) are state-of-the-art in Network Intrusion Detection Systems (NIDSs). However, their deployment is complex. Their output is a classification decision, which is ill-suited for being consumed by human analysts, who understand and trust better signature rules. In this work, we address this limitation and operationalize NNs for network intrusion detection. To this end, we propose QuickSign, a foundational framework that translates the output of NN-based detectors into rules that can be integrated in signature-based NIDSs. At a high-level, QuickSign takes a teacher NN trained to detect network attacks as input, and yields another NN that, after processing a given packet-capture trace, produces rules that match the (opaque) decisions of the teacher NN. In addition, the rules produced by QuickSign are, by design, expressed in a format that security operators are accustomed to, and hence intrinsically facilitate triaging. We empirically demonstrate the effectiveness of QuickSign by using four established NN-based detectors and evaluated all on attacks from four well-known benchmark datasets. We demonstrate that QuickSign produces signature rules that approximate, and at times improve, the performance of the NN models. Put simply, QuickSign provides the foundation to make research on NN-driven NIDS practical.",
+      "added": "2026-12-05",
+      "seed": false,
+      "tier": "thesis",
+      "score": 6,
+      "reason": "Covers intrusion detection in network traffic and turning opaque detector decisions into signature rules, which the thesis could cite for rule generation, though it relies on neural networks.",
+      "card": {
+        "summary": "Autorii propun QuickSign, un framework care ia un NN antrenat să detecteze atacuri (teacher) și produce un alt NN. Acesta, după ce procesează o captură de pachete, generează reguli de tip signature care reproduc deciziile opace ale teacher-ului. Testele folosesc patru detectoare bazate pe NN și patru benchmark-uri; regulile aproximează performanța NN-urilor și uneori o îmbunătățesc.",
+        "evaluation": "Patru detectoare NIDS bazate pe NN, evaluate pe atacuri din patru benchmark-uri cunoscute (abstractul nu le numește). Se compară performanța regulilor generate cu cea a modelelor NN teacher.",
+        "use": "Poți cita lucrarea în capitolul state of the art, la partea despre transformarea deciziilor opace ale detectorilor în reguli pe care operatorii le înțeleg, aproape de extensia ta cu reguli de blocare. Nu se potrivește direct cu metodologia ta, pentru că se bazează pe NN, iar tu nu folosești deep learning. Verifică în textul complet ce benchmark-uri folosesc (probabil se suprapun cu CIC-IDS2017), cum măsoară fidelitatea regulilor față de teacher și dacă ideea poate fi adaptată la un detector fără NN, precum Isolation Forest.",
+        "action": "skim",
+        "concept": {
+          "name": "Distilarea teacher-student",
+          "explanation": "Un model mare și opac (teacher) este folosit ca să învețe un alt model (student), care îi copiază deciziile, dar are altă formă. E ca un profesor care dictează răspunsuri, iar elevul le scrie într-un caiet cu reguli clare. Aici studentul produce reguli de tip signature, pe care analiștii le pot citi, verifica și integra în sistemele existente. Pentru teza ta contează ideea de a obține reguli din deciziile unui detector, inclusiv unul nesupervizat."
+        },
+        "terms": [
+          {
+            "term": "signature-based NIDS",
+            "meaning": "Sistem de detecție a intruziunilor care semnalează traficul ce se potrivește cu reguli sau tipare predefinite ale atacurilor cunoscute."
+          },
+          {
+            "term": "triaging",
+            "meaning": "Sortarea și prioritizarea alertelor de către analiști, ca să se ocupe mai întâi de cele importante."
+          }
+        ]
+      }
+    },
+    {
+      "id": "2612.02646",
+      "url": "https://arxiv.org/abs/2612.02646",
+      "title": "Intelligent Event-Safe Cyber-Physical Attack Detection and Localization in Critical Water Infrastructure: A Cross-Dataset Study of SWaT and WADI",
+      "authors": [
+        "Victor Kebande"
+      ],
+      "published": "2026-12-01",
+      "categories": [
+        "cs.CR"
+      ],
+      "abstract": "Cyberattacks against water infrastructure can manipulate digital controls and produce physical consequences, requiring systems that can both detect attacks and localize their effects. This paper proposes a Cyber-Physical Attack Detection and Localization (CPS-ADL) framework combining an Autoencoder, Isolation Forest, temporal XGBoost, validation-calibrated late fusion ensemble, reconstruction-based component and zone localization, and SHapley Additive exPlanations (SHAP). The CPS-ADL framework has been evaluated on the official SWaT and WADI datasets using chronological, event-safe partitions and validation-selected thresholds. On WADI, late fusion achieved an F1-score of 0.3184, a ROC-AUC of 0.8390, and detected three of four unseen attack events with a median delay of 25s. On SWaT, the autoencoder achieved a ROC-AUC of 0.9121, while Isolation Forest detected five of seven unseen attack events and outperformed the fused model. Among the events detected by the ensemble, reconstruction-based localization achieved a top-5 component hit rate and zone accuracy of 0.6667 on both datasets. The results show that fusion effectiveness depends on infrastructure-specific operating conditions and that reconstruction evidence is more suitable for physical component and zone localization than SHAP feature importance alone.",
+      "added": "2026-12-05",
+      "seed": false,
+      "tier": "thesis",
+      "score": 6,
+      "reason": "Unsupervised anomaly detection on tabular sensor features with Isolation Forest, careful event-safe evaluation and detection-delay metrics closely match the thesis's methodology, though the domain is industrial control systems rather than network traffic.",
+      "card": {
+        "summary": "Autorii propun CPS-ADL, un framework pentru detecția și localizarea atacurilor în infrastructura de apă, care combină Autoencoder, Isolation Forest, XGBoost temporal, late fusion calibrat pe validare, localizare prin reconstrucție și SHAP. Pe WADI, late fusion obține F1 0.3184 și ROC-AUC 0.8390 și detectează 3 din 4 atacuri nevăzute, cu întârziere mediană de 25 s. Pe SWaT, Autoencoder-ul are ROC-AUC 0.9121, iar Isolation Forest detectează 5 din 7 atacuri nevăzute și depășește modelul fuzionat.",
+        "evaluation": "Datasets: SWaT și WADI oficiale, cu partiții cronologice „event-safe” și praguri alese pe setul de validare. Metrici: F1, ROC-AUC, numărul de evenimente de atac detectate, întârzierea mediană la detecție, top-5 component hit rate și zone accuracy (ambele 0.6667). Baseline-uri: componentele individuale (Autoencoder, Isolation Forest, XGBoost temporal) comparate cu fuziunea.",
+        "use": "Merită reținut pentru capitolul de metodologie și pentru cel de rezultate: arată cum să împarți datele cronologic fără să rupi evenimentele de atac și cum să raportezi detecția pe evenimente și întârzierea, nu doar F1. Rezultatul că Isolation Forest bate fuziunea pe SWaT îți susține alegerea lui ca baseline. În textul complet verifică cum definesc „event-safe”, cum aleg pragul pe validare și cum măsoară întârzierea. Domeniul e ICS, nu trafic de rețea, deci transferul spre Slowloris e doar indirect.",
+        "action": "skim",
+        "concept": {
+          "name": "Event-safe chronological split",
+          "explanation": "Un atac durează o perioadă continuă de timp. Dacă împarți aleatoriu ferestrele, jumătate dintr-un atac ajunge în train și jumătate în test, iar modelul „a văzut deja” atacul. Într-o partiție event-safe păstrezi timpul în ordine și nu tai niciun eveniment între seturi, ca la un examen în care subiectele de test nu apar în exercițiile de antrenament. Pentru teza ta contează, pentru că time to detection are sens doar pe atacuri complet nevăzute."
+        },
+        "terms": [
+          {
+            "term": "late fusion",
+            "meaning": "Combini scorurile finale ale mai multor modele (aici calibrate pe validare) într-un singur scor, în loc să le combini trăsăturile sau straturile interne."
+          },
+          {
+            "term": "SHAP",
+            "meaning": "Metodă care atribuie fiecărei trăsături o contribuție la scorul unei predicții, folosită pentru a explica de ce a fost dat un anumit alert."
+          }
+        ]
+      }
+    },
+    {
+      "id": "2612.04258",
+      "url": "https://arxiv.org/abs/2612.04258",
+      "title": "Superlog Photon 1.0: Matching Frontier LLM Accuracy in Log Anomaly Detection at 65,000x Lower Latency on CPU",
+      "authors": [
+        "Arseniy Shishaev",
+        "Nicolò Magnante"
+      ],
+      "published": "2026-12-02",
+      "categories": [
+        "cs.LG"
+      ],
+      "abstract": "As AI-assisted development accelerates code churn, log templates and failure modes evolve too quickly for supervised anomaly detectors, which break down on unseen systems. 7B-8B LLM-based detectors transfer better but are too slow and expensive to run on GPUs over high-volume log streams, and existing cross-system methods rely on offline warm-up splits rather than adapting live. Meanwhile, LLM agents can now act as automated alert investigators that return triage feedback online, letting a fast CPU first-stage model catch novel faults from day one while keeping investigator calls low. We present Superlog Photon 1.0 (Photon), a CPU-first log anomaly detection model built for this two-stage triage loop on unseen systems with no offline warm-up. Photon pairs a compact 33.4M-parameter text encoder for zero-shot scoring with lightweight online adaptation from investigator feedback and simple window-level signals. Evaluated online from the first log line across 29.7 million log lines from four unseen systems (BGL, Liberty, Spirit, Thunderbird), with each model trained only on the other three, Photon achieves 0.9894 Mean F1 (0.9871 +/- 0.0018 across 3 seeds), 0.9813 Mean Recall, and 0.23% mean window false discovery rate, at 0.068-0.103 ms per 100-line window on a single CPU core (10x-85x faster than LSTM/MoE baselines). Versus escalating every unseen template to an investigator, Photon cuts calls 39.5x (6,011 to 152, filtering 98.3% of benign templates); versus Claude Opus with verdict caching, it matches F1 (0.9894 vs. 0.9893) with 3.65x fewer investigator calls and 65,700x lower steady-state per-window latency. On identical chronological 50/50 splits, Photon reaches 0.9809 Mean F1 (0.63% FDR) at a 1% query budget and 0.9824 at 2%, outperforming reproduced LogMoE (0.4747 at 1%) and LogAction (0.8568 at 2%), and achieves 0.9800 F1 (0.20% FDR) on the LogAction 20-line BGL split.",
+      "added": "2026-12-05",
+      "seed": false,
+      "tier": "field",
+      "score": 6,
+      "reason": "Log anomaly detection with LLM investigator triage is adjacent to the thesis's alert-explanation and evaluation themes, but it targets system logs rather than network traffic, so it fits better as practitioner reading.",
+      "card": {
+        "summary": "Autorii prezintă Photon, un model de detecție a anomaliilor în loguri, rulat pe CPU, care funcționează în două etape: un encoder text de 33,4M parametri face scoring zero-shot, apoi se adaptează online din feedback-ul unui agent LLM investigator. Pe 29,7 milioane de linii de log din patru sisteme neîntâlnite (BGL, Liberty, Spirit, Thunderbird) obține 0,9894 Mean F1, 0,9813 Mean Recall și 0,23% window false discovery rate, la 0,068–0,103 ms per fereastră de 100 de linii. Egalează Claude Opus cu verdict caching (0,9894 vs. 0,9893) cu de 3,65 ori mai puține apeluri la investigator și latență de 65.700 de ori mai mică.",
+        "evaluation": "Date: BGL, Liberty, Spirit și Thunderbird (29,7 milioane de linii), cu evaluare online de la prima linie și antrenare doar pe celelalte trei sisteme. Metrici: Mean F1, Mean Recall, window false discovery rate (FDR), latență per fereastră de 100 de linii pe un singur nucleu CPU, numărul de apeluri la investigator. Baseline-uri: LSTM/MoE, escaladarea fiecărui template nou către investigator, Claude Opus cu verdict caching, LogMoE și LogAction reproduse, pe split-uri cronologice 50/50 și pe split-ul LogAction de 20 de linii pe BGL.",
+        "use": "Merită răsfoit ca exemplu de arhitectură în două etape, cu un model rapid care filtrează și un agent LLM care investighează doar alertele ambigue. Se leagă de extensia ta opțională cu agent LLM pentru explicarea alertelor, iar raportarea FDR pe fereastră se apropie de ideea ta de alarme false pe oră. În textul complet verifică cum se definește exact FDR-ul pe fereastră și cât de mult depinde rezultatul de feedback-ul investigatorului. Atenție: datele sunt loguri de sistem, nu trafic de rețea, deci rezultatele probabil nu se transferă direct.",
+        "action": "skim",
+        "concept": {
+          "name": "Zero-shot scoring cu adaptare online",
+          "explanation": "Zero-shot înseamnă că modelul dă un scor de anomalie pe un sistem pe care nu l-a văzut niciodată, fără reantrenare. Gândește-te la un paznic nou care recunoaște din prima ce pare ciudat, apoi învață repede din corecțiile șefului. Aici corecțiile vin de la agentul investigator și din semnale simple pe fereastră, iar modelul se ajustează din mers. Contează pentru că nu mai ai nevoie de o perioadă offline de warm-up pe sistemul țintă."
+        },
+        "terms": [
+          {
+            "term": "false discovery rate (FDR)",
+            "meaning": "Proporția alertelor care sunt false din totalul alertelor emise, aici calculată la nivel de fereastră de timp."
+          },
+          {
+            "term": "verdict caching",
+            "meaning": "Reutilizarea răspunsului deja primit de la LLM pentru un template de log repetat, ca să nu mai fie apelat de fiecare dată."
+          }
+        ]
+      }
+    },
     {
       "id": "2611.30385",
       "url": "https://arxiv.org/abs/2611.30385",
