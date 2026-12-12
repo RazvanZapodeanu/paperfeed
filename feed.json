@@ -1,6 +1,339 @@
 {
-  "updated": "2026-12-05T14:40:32+00:00",
+  "updated": "2026-12-12T21:00:01+00:00",
   "cards": [
+    {
+      "id": "2612.17143",
+      "url": "https://arxiv.org/abs/2612.17143",
+      "title": "Generalizing Across Networks: Evaluating Model Transferability for Intrusion Detection",
+      "authors": [
+        "Miguel Silva",
+        "João Vitorino",
+        "Daniela Pinto",
+        "Ivone Amorim",
+        "Eva Maia",
+        "Isabel Praça"
+      ],
+      "published": "2026-12-10",
+      "categories": [
+        "cs.CR",
+        "cs.LG"
+      ],
+      "abstract": "As cyber threats continue to evolve, attackers improve their techniques to optimize the effectiveness of their malicious activities. In response, there has been a significant increase in the implementation of Machine Learning (ML) and Deep Learning (DL) in Network Intrusion Detection Systems (NIDS). Choosing high-quality, representative datasets is a critical step in improving detection accuracy; however, many datasets have been available for a long time, some for over two decades, raising questions about the ability of ML and DL models to generalize across different and possibly outdated network scenarios. This study evaluates the generalization capability of models such as LGBM, RF, XGB, and LSTM, particularly in identifying previously unseen attacks. A significant challenge addressed is the inconsistency introduced by different flow exporters, which compute features differently, affecting model reliability. To mitigate this, HERA is used to rebuild datasets directly from original PCAP files. Additionally, we investigated the impact of feature selection on generalization and examined how performance changes when combining different datasets. When evaluated on alternative datasets, however, their behavior diverges, and in some cases, similar traffic patterns allow for reasonable generalization, while in others, the uniqueness of the dataset leads to significant performance drops.",
+      "added": "2026-12-12",
+      "seed": false,
+      "tier": "thesis",
+      "score": 8,
+      "reason": "Evaluates generalization of intrusion detection models across network datasets and flaws from flow exporter feature inconsistency, directly relevant to the thesis's dataset and evaluation concerns.",
+      "card": {
+        "summary": "Autorii testează cât de bine generalizează modelele LGBM, RF, XGB și LSTM când sunt antrenate pe un set de date și evaluate pe altul, mai ales pe atacuri nevăzute. Pentru că flow exporter-ele diferite calculează features diferit, folosesc HERA ca să reconstruiască seturile de date direct din fișierele PCAP originale. Rezultatul: comportamentul diferă de la un set la altul. Uneori traficul similar permite o generalizare rezonabilă, alteori specificul setului duce la scăderi mari de performanță.",
+        "evaluation": "Modelele comparate sunt LGBM, RF, XGB și LSTM. Evaluarea se face pe seturi de date alternative față de cel de antrenare, inclusiv prin combinarea mai multor seturi și cu diferite selecții de features. Abstractul nu numește seturile concrete și nici metricile.",
+        "use": "Se potrivește direct în capitolele de state of the art și methodology: îți justifică de ce calculezi features din PCAP-uri brute, cu același cod pentru toate seturile (CIC-IDS2017, 2017-SUEE, CTU-SME-11), în loc să folosești CSV-urile gata exportate. Verifică în textul complet cum funcționează HERA, ce seturi de date au folosit și dacă atacurile slow DoS apar printre cele nevăzute. Merită și ca argument pentru testarea cross-dataset în capitolul de rezultate.",
+        "action": "read",
+        "concept": {
+          "name": "Generalizare între seturi de date (cross-dataset)",
+          "explanation": "Un model poate învăța particularitățile unei rețele, nu atacul în sine. E ca un student care memorează baremul unui profesor și pică la altul. Testul corect e să antrenezi pe un set și să evaluezi pe altul. Pentru teza ta contează mult, fiindcă ai trei seturi diferite și vrei concluzii care să nu depindă de un singur set."
+        },
+        "terms": [
+          {
+            "term": "flow exporter",
+            "meaning": "Instrument care transformă pachetele brute în fluxuri cu features precum durata sau numărul de pachete, iar fiecare instrument le calculează puțin diferit."
+          },
+          {
+            "term": "HERA",
+            "meaning": "Instrument folosit aici pentru a reconstrui seturile de date direct din PCAP-urile originale, ca features să fie calculate uniform."
+          }
+        ]
+      }
+    },
+    {
+      "id": "2612.17030",
+      "url": "https://arxiv.org/abs/2612.17030",
+      "title": "CAST: Composable Attack Scenarios with Traceable Labels",
+      "authors": [
+        "Abdullah Aldaihan",
+        "Shubh Sinhal",
+        "Fahad Alotaibi",
+        "Sergio Maffeis"
+      ],
+      "published": "2026-12-10",
+      "categories": [
+        "cs.CR"
+      ],
+      "abstract": "Intrusion detection research depends on datasets whose environments, activities, telemetry, and labels are costly to revise once released: flawed designs cannot be regenerated under corrected conditions, alternative benign and attacker behaviours cannot be explored, and ground truth derived from incomplete attack reports diverges across studies. We advocate providing dataset users with experiment control: the ability to revise how a dataset is generated and examine how its ground truth is derived. In particular, we present CAST, a dataset generation framework that provides experiment control. CAST assembles machines, networks, and monitors into scenarios which coordinate a broad range of realistic benign and malicious behaviors. Each behavior yields a time-bounded input/output record from which explicit labeling strategies derive labels that can be inspected, reproduced, and revised without re-running the experiment. We contribute two novel labeled datasets and the scenarios used to generate them, one for Linux and one for Windows. Both scenarios use the same benign workload design and implement four attacks including a noisy automated campaign, a stealthy intrusion, and a mimicry-based evasive attack. We use these datasets to benchmark four recent Provenance-based Intrusion Detection Systems (PIDSs) across the eight attacks. Results show that although the ROC-AUC of these systems is generally above 90%, they suffer from low PR-AUC 0%-50% and an average ADP of 25%. As a consequence, detecting some of these attacks would leave analysts with many false alarms to investigate. The use of CAST to build differentiated attacks against the same benign baseline made it possible to reveal these blind spots in model generalization.",
+      "added": "2026-12-12",
+      "seed": false,
+      "tier": "thesis",
+      "score": 8,
+      "reason": "Presents an IDS dataset generator with traceable labels and benchmarks showing ROC-AUC misleads versus PR-AUC and alarm burden, directly relevant to the thesis's dataset-flaw and evaluation-pitfall material.",
+      "card": {
+        "summary": "Autorii prezintă CAST, un framework de generare de dataseturi pentru detecția intruziunilor, în care mașinile, rețelele și monitoarele sunt asamblate în scenarii, iar etichetele se derivă din înregistrări time-bounded prin strategii explicite de labeling. Ei publică două dataseturi noi (Linux și Windows), cu patru atacuri fiecare, și testează patru PIDS recente. ROC-AUC depășește în general 90%, dar PR-AUC este între 0% și 50%, iar ADP mediu este de 25%.",
+        "evaluation": "Patru sisteme PIDS (Provenance-based Intrusion Detection Systems) recente, testate pe cele două dataseturi noi, Linux și Windows, cu opt atacuri în total. Metrici: ROC-AUC, PR-AUC și ADP.",
+        "use": "Îți dă un argument concret pentru capitolul de state of the art și pentru cel de metodologie: un ROC-AUC mare poate ascunde multe alarme false, exact ideea din evaluarea ta pe alarme false pe oră. Verifică în textul complet cum este definit ADP (probabil o măsură a poverii alarmelor pentru analist) și cum sunt rederivate etichetele fără a relua experimentul, ca să compari cu problemele de etichetare din CIC-IDS2017. PIDS lucrează pe provenance, nu pe trafic de rețea, deci rezultatele nu se transferă direct.",
+        "action": "skim",
+        "concept": {
+          "name": "ROC-AUC versus PR-AUC",
+          "explanation": "ROC-AUC măsoară cât de bine separă detectorul clasele, dar folosește rata de alarme false raportată la toate exemplele benigne. Când traficul benign e uriaș față de atacuri, chiar și o rată mică de alarme false înseamnă multe alarme reale de investigat. PR-AUC se uită la precision, deci arată câte dintre alarme sunt atacuri adevărate. E ca un test medical pentru o boală rară: pare precis, dar majoritatea rezultatelor pozitive sunt false. De aceea scorul tău pe alarme false pe oră e mai onest decât un singur scor ROC."
+        },
+        "terms": [
+          {
+            "term": "Provenance-based IDS (PIDS)",
+            "meaning": "Sistem de detecție care analizează graful cauzal al activității de pe un host (procese, fișiere, conexiuni), nu pachetele de rețea."
+          },
+          {
+            "term": "Mimicry attack",
+            "meaning": "Atac care imită comportamentul benign ca să treacă nedetectat de detector."
+          }
+        ]
+      }
+    },
+    {
+      "id": "2612.12931",
+      "url": "https://arxiv.org/abs/2612.12931",
+      "title": "flowlint: Auditing network intrusion detection datasets from the feature table alone",
+      "authors": [
+        "Pekka Pietikäinen"
+      ],
+      "published": "2026-12-08",
+      "categories": [
+        "cs.CR",
+        "cs.NI"
+      ],
+      "abstract": "Intrusion detection research relies on a few public flow datasets, most produced by some version of CICFlowMeter. The extractor, its version and settings are rarely stated, yet each version's faults change what the columns mean, and users usually have only the released feature table. If a fault's rows follow the labels, a classifier can learn how the traffic was captured and extracted instead of the attack. I present flowlint, a linter that tells from the feature table alone which extractor family produced a dataset, which capture and extractor faults affected how many rows, and how the file was handled afterwards, such as a spreadsheet re-save. On synthetic flows with one known fault each, eight extractor builds gave the predicted verdicts in all 112 cells. On CIC-IDS2017, flowlint's count of split-off connection endings is within 0.02% of the rows a published re-extraction removed. In a registered analysis of seven public datasets, rows from extractor faults follow the labels in 15 of 17 dataset-flag pairs. In the corrected CIC-IDS2017, packets longer than an Ethernet frame appear in 99.98% of the DoS Hulk and DDoS rows and 12.5% of the benign ones, so one column nearly separates those attacks by capture setup. Public NTLFlowLyzer code, with one line re-enabled, reproduces BCCC-CIC-IDS2017's 2.4 million rows, its doubled web-attack connections included. The checks tell dataset users what to fix or drop, and give authors a reason to publish the extractor, its version and settings.",
+      "added": "2026-12-12",
+      "seed": false,
+      "tier": "thesis",
+      "score": 8,
+      "reason": "Audits CIC-IDS2017-style flow datasets for extractor artifacts and label leakage, directly relevant to the thesis's dataset-flaw and evaluation concerns.",
+      "card": {
+        "summary": "Autorul prezintă flowlint, un linter care deduce doar din tabelul de features ce extractor (familia CICFlowMeter) a produs datasetul, ce defecte de captură și extracție afectează câte rânduri și cum a fost fișierul prelucrat ulterior (de exemplu re-salvat într-un spreadsheet). Pe fluxuri sintetice, cu câte un defect cunoscut, 8 build-uri de extractor au dat verdictul prezis în toate cele 112 celule. Pe CIC-IDS2017, numărul de finaluri de conexiune separate se află la 0,02% de rândurile eliminate de o re-extracție publicată, iar în 15 din 17 perechi dataset-flag rândurile defecte urmează etichetele.",
+        "evaluation": "Fluxuri sintetice cu câte un defect cunoscut (8 build-uri de extractor, 112 celule); CIC-IDS2017 comparat cu o re-extracție publicată; analiză înregistrată pe 7 dataset-uri publice; CIC-IDS2017 corectat; BCCC-CIC-IDS2017 reprodus cu NTLFlowLyzer.",
+        "use": "Se potrivește direct în capitolul de state of the art și în metodologie, la partea despre defectele dataset-urilor și evaluare. În CIC-IDS2017 corectat, o singură coloană (pachete mai lungi decât un cadru Ethernet) separă aproape perfect DoS Hulk și DDoS de trafic benign, deci un detector ar putea învăța setup-ul de captură, nu atacul. Verifică în textul complet dacă același lucru apare la atacurile slow (Slowloris) și rulează flowlint pe 2017-SUEE și CTU-SME-11, dacă se aplică.",
+        "action": "read",
+        "concept": {
+          "name": "Label leakage prin artefacte de extractor",
+          "explanation": "Dacă rândurile afectate de un defect al extractorului apar mai ales într-o clasă, modelul poate învăța defectul, nu atacul. E ca un elev care ghicește răspunsul după cerneala cu care e scris, nu după conținut. Contează la tine pentru că Isolation Forest sau DL-OCSVM ar putea părea bune doar fiindcă detectează diferențe de captură. Scorurile bune pe CIC-IDS2017 nu dovedesc atunci că detectezi atacul."
+        },
+        "terms": [
+          {
+            "term": "CICFlowMeter",
+            "meaning": "Extractor de fluxuri care transformă capturile de pachete în tabele de features per conexiune, folosit pentru mai multe dataset-uri publice de intruziuni."
+          },
+          {
+            "term": "linter",
+            "meaning": "Unealtă care verifică automat un fișier sau un cod și semnalează probleme probabile, fără a-l modifica."
+          }
+        ]
+      }
+    },
+    {
+      "id": "2612.12181",
+      "url": "https://arxiv.org/abs/2612.12181",
+      "title": "PIDSBench: Towards Solid Ground for Evaluating Provenance-based Intrusion Detection",
+      "authors": [
+        "Lingzhi Wang"
+      ],
+      "published": "2026-12-07",
+      "categories": [
+        "cs.CR"
+      ],
+      "abstract": "Provenance-based intrusion detection has become an active research area in response to Advanced Persistent Threats (APTs). However, current evaluation practices and datasets can lead to misleading assessments of detection performance. We systematically investigate these problems and develop a new evaluation methodology and benchmark to address them. On the evaluation side, ground-truth annotation has been opaque, inconsistent, and coarse-grained, and conventional detection metrics fail to capture how early attacks are detected and which TTPs are covered. On the dataset side, our analysis of the widely used DARPA Engagement 3 datasets reveals two limitations. First, attacks and benign activity are separable by a context-free lookup table over single events. Second, attack activity is temporally concentrated. To address the annotation and metric problems, we introduce a layered attack annotation methodology to provide reproducible ground truth at multiple levels, and two new metrics, Time-weighted Entity Detection Precision (TW-EDP) and TTP Detection Precision (TTPDP), to evaluate early detection and TTP coverage. To address the dataset limitations, we propose PIDSBENCH, a framework for building PIDS benchmarks. PIDSBENCH uses an LLM computer-use agent to simulate normal users, generating diverse benign activity that changes from day to day. It also records detailed attack execution information, enabling rigorous ground-truth annotation and the proposed metrics. Moreover, PIDSBENCH records every scenario so that it can be replayed and modified, enabling controlled experiments that static datasets do not support. We build and release a dataset with PIDSBENCH, and our experiments with two state-of-the-art PIDSs show that a single-event shortcut in DARPA E3 largely disappears in our datasets, and that how detectors compare depends on the benign scenario.",
+      "added": "2026-12-12",
+      "seed": false,
+      "tier": "thesis",
+      "score": 8,
+      "reason": "Critiques evaluation practices and dataset shortcuts in intrusion detection (DARPA E3) and proposes new detection metrics, directly relevant to the thesis's evaluation methodology, though it targets host provenance rather than network traffic.",
+      "card": {
+        "summary": "Autorii arată că evaluarea detectoarelor de intruziuni bazate pe provenance (PIDS) dă rezultate înșelătoare: adnotările de ground-truth sunt opace și grosiere, iar în DARPA E3 atacurile se separă de traficul benign printr-un simplu lookup table peste evenimente izolate. Propun metodologie de adnotare pe straturi, metricile TW-EDP și TTPDP și PIDSBENCH, un framework care generează activitate benignă cu un agent LLM. Pe două PIDS de top, scurtătura cu un singur eveniment dispare în mare parte, iar clasamentul detectoarelor depinde de scenariul benign.",
+        "evaluation": "Analiza setului DARPA Engagement 3 și experimente cu două PIDS state-of-the-art, pe datasetul nou construit cu PIDSBENCH. Metricile noi propuse sunt TW-EDP și TTPDP.",
+        "use": "Îți folosește la capitolul de metodologie și la state of the art: argumentul că F1 nu măsoară cât de devreme e detectat un atac se potrivește cu alegerea ta de time to detection și false alarms per hour. Verifică în textul complet cum se definește ponderea în timp din TW-EDP și cum testează scurtătura cu lookup table, ca să faci un test similar pe CIC-IDS2017 și pe celelalte seturi. Lucrarea vizează host provenance, nu trafic de rețea, deci ia ideile, nu metricile direct.",
+        "action": "read",
+        "concept": {
+          "name": "Dataset shortcut (scurtătură în date)",
+          "explanation": "Un detector poate părea foarte bun pentru că datele conțin un indiciu trivial, nu pentru că a înțeles atacul. E ca un elev care ia notă mare învățând că răspunsul corect e mereu «C». Aici, atacurile din DARPA E3 se separă de activitatea benignă printr-un lookup table peste evenimente singulare, deci scorurile mari nu dovedesc detecție reală. Pentru teza ta contează să verifici dacă și CIC-IDS2017 are astfel de scurtături, de exemplu anumite porturi sau flag-uri."
+        },
+        "terms": [
+          {
+            "term": "Provenance-based intrusion detection (PIDS)",
+            "meaning": "Detecție de intruziuni care modelează activitatea unui host ca graf de cauzalitate între procese, fișiere și conexiuni, nu ca trafic de rețea."
+          },
+          {
+            "term": "TTP (Tactics, Techniques, and Procedures)",
+            "meaning": "Descrierea tiparului de comportament al unui atacator, adică obiectivele, metodele și pașii concreți folosiți."
+          }
+        ]
+      }
+    },
+    {
+      "id": "2612.10484",
+      "url": "https://arxiv.org/abs/2612.10484",
+      "title": "IoT-PRISM: CICIoT2023, CICIoMT2024 and CIC IIoT 2025 Rebuilt from Their Packet Captures, with Sender-Derived Labels, Leakage-Controlled Splits and Flow Features for Intrusion Detection",
+      "authors": [
+        "Hassan N. Noura",
+        "Ola Salman"
+      ],
+      "published": "2026-12-07",
+      "categories": [
+        "cs.CR"
+      ],
+      "abstract": "CICIoT2023, CICIoMT2024 and CIC IIoT 2025 are widely used intrusion detection benchmarks for IoT, medical-IoT and industrial-IoT networks. The published features of CICIoT2023 and CICIoMT2024 suffer from inaccurate traffic labelling, data leakage and limited feature representation. This work rebuilds the three datasets from their packet captures (4,482,456,728, 687,226,201 and 488,163,230 packets) using a unified extractor and releases them as IoT-PRISM, with four contributions. (1) Labels: each one-second bidirectional flow record carries a rule-derived reference label, preserves the original capture label and distinguishes ordinary traffic from attack traffic. (2) Leakage: fixed temporal splits with state-reset gaps prevent record, flow and historical context overlap. (3) Features: 209 documented features in eight groups describe each record and its 10-60 s context. A weighted audit of 782 sampled records by language-model reviewers confirms more than 99.99% of attack-labelled records and at least 98.2% of reference-benign records. (4) Combination: the three datasets share a unified feature schema and attack nomenclature. On CICIoMT2024, correcting labels reduces the benign false-positive rate from 8.11% to 0.36%, while the flow features improve category macro F1 from 0.770 to 0.920. IoT-PRISM (release 1.3) contains 27,780,501, 2,177,296 and 11,149,118 flow records, alongside corrected window records and sampling frames. Five benchmark tasks with reference results are provided. These datasets support controlled detector comparisons on laboratory traffic rather than claims of performance in deployed networks.",
+      "added": "2026-12-12",
+      "seed": false,
+      "tier": "thesis",
+      "score": 8,
+      "reason": "Rebuilds network intrusion detection datasets to fix label errors and data leakage, which directly bears on the thesis's dataset-flaw and evaluation concerns.",
+      "card": {
+        "summary": "Autorii reconstruiesc trei dataset-uri IoT de intruziune (CICIoT2023, CICIoMT2024, CIC IIoT 2025) direct din capturile de pachete, cu un extractor unificat, și le publică ca IoT-PRISM. Rezultatul: etichete derivate din reguli, split-uri temporale fără scurgeri de date și 209 features în opt grupuri. Pe CICIoMT2024, corectarea etichetelor scade rata de false positives pe trafic benign de la 8,11% la 0,36%, iar noile flow features ridică macro F1 pe categorii de la 0,770 la 0,920.",
+        "evaluation": "Datasets: CICIoT2023, CICIoMT2024 și CIC IIoT 2025, reconstruite în IoT-PRISM. Metrici: benign false-positive rate, macro F1 pe categorii și un audit ponderat al etichetelor pe 782 de înregistrări eșantionate, făcut de revizori de tip language model. Baseline-urile: features-urile publicate inițial pentru CICIoMT2024.",
+        "use": "Este exact genul de argument de care ai nevoie în capitolele de state of the art și metodologie: dataset-urile celebre au etichete greșite și scurgeri de date, iar asta schimbă rezultatele mult, cum ai văzut și la CIC-IDS2017. Verifică în textul complet cum sunt construite split-urile cu state-reset gaps și cum sunt derivate etichetele din reguli, ca să le adaptezi la CIC-IDS2017, 2017-SUEE și CTU-SME-11. Atenție: datele sunt de laborator, iar autorii spun clar că nu garantează performanță în rețele reale.",
+        "action": "read",
+        "concept": {
+          "name": "Data leakage (scurgere de date)",
+          "explanation": "Scurgerea apare când informație din setul de test ajunge, direct sau indirect, în cel de antrenare. E ca un student care vede subiectele de examen înainte: nota arată bine, dar nu măsoară ce știe cu adevărat. În trafic de rețea, două înregistrări vecine din același flow sau din aceeași fereastră de timp sunt aproape identice, deci un split aleatoriu le poate pune una în train și una în test. Rezultatele devin prea optimiste, iar compararea detectoarelor din teza ta ar fi nedreaptă."
+        },
+        "terms": [
+          {
+            "term": "temporal split with state-reset gaps",
+            "meaning": "Împărțire train/test în ordine cronologică, cu pauze între ele în care starea extractorului se resetează, ca nicio înregistrare sau context istoric să nu treacă dintre părți."
+          },
+          {
+            "term": "reference label",
+            "meaning": "Etichetă derivată prin reguli din comportamentul traficului (probabil după emițător), păstrată alături de eticheta originală a capturii."
+          }
+        ]
+      }
+    },
+    {
+      "id": "2612.06885",
+      "url": "https://arxiv.org/abs/2612.06885",
+      "title": "Should LLM Agents Override a Strong Intrusion Detector? Measuring Corrections and Harms",
+      "authors": [
+        "Mohammad Shafayet Jamil Hossain",
+        "A. B. M. Kamrul Islam Riad",
+        "Mohammad Ishtiaque Khan",
+        "Md Minhaz Chowdhury",
+        "Sharaban Tahora",
+        "Sharmin Yeasmin",
+        "Hossain Shahriar",
+        "Alfredo Cuzzocrea"
+      ],
+      "published": "2026-12-04",
+      "categories": [
+        "cs.CR"
+      ],
+      "abstract": "Large language model (LLM) agents are increasingly used in cybersecurity, but their ability to improve intrusion detection remains unclear. This study evaluates five machine learning models using the CICIDS2017 dataset containing 2,830,743 network flows. XGBoost achieved the highest accuracy of 99.9341% on 424,612 test flows compared to other models. We then compared XGBoost with a standard LLM and a tool-assisted Agentic AI, both using Qwen3-4B. Among 97 confidence-stratified test cases, the standard LLM reproduced all XGBoost decisions, while the Agentic AI changed 18 decisions, correcting 2 errors but introducing 16 new ones. As a result, accuracy decreased from 82.47% to 68.04%, and false positives increased from 4 to 18. These findings suggest that access to additional tools and explanations does not necessarily improve intrusion detection. This study also introduces an evaluation framework that measures both the benefits and harms of AI-based decision review.",
+      "added": "2026-12-12",
+      "seed": false,
+      "tier": "thesis",
+      "score": 8,
+      "reason": "Evaluates LLM agents reviewing an intrusion detector's decisions on CICIDS2017, which directly bears on the thesis's possible LLM-agent extension and on dataset and evaluation pitfalls.",
+      "card": {
+        "summary": "Autorii compară cinci modele de machine learning pe CICIDS2017 (2.830.743 de flows); XGBoost câștigă cu o acuratețe de 99,9341% pe 424.612 flows de test. Apoi pun un LLM simplu și un Agentic AI cu tool-uri (ambele Qwen3-4B) să revizuiască deciziile XGBoost pe 97 de cazuri stratificate după confidence. LLM-ul simplu copiază toate deciziile; agentul modifică 18, corectează 2 și introduce 16 greșeli noi, iar acuratețea scade de la 82,47% la 68,04%, iar false positives cresc de la 4 la 18.",
+        "evaluation": "Dataset: CICIDS2017 (2.830.743 flows, 424.612 flows de test). Metrici: acuratețe, număr de false positives, corecții față de greșeli introduse. Baselines: cinci modele de machine learning (XGBoost este cel mai bun), un LLM standard și un Agentic AI cu tool-uri, ambele cu Qwen3-4B.",
+        "use": "Îți dă un argument concret pentru extensia cu LLM agent: dacă agentul ar decide, ar putea face mai mult rău decât bine, deci în teză e mai sigur să-l pui doar să explice alertele și să propună reguli. Merită folosit în capitolul state of the art sau în discuție. În textul complet verifică cum au ales cele 97 de cazuri, cât de mică și dezechilibrată e proba, dacă un model de doar 4B parametri generalizează la concluzia lor și cum e definit cadrul de evaluare beneficii/daune, pe care îl poți adapta la time to detection și false alarms per hour.",
+        "action": "read",
+        "concept": {
+          "name": "Confidence-stratified sampling",
+          "explanation": "Împarți cazurile după cât de sigur e modelul de decizia lui (de exemplu scoruri mari și mici) și alegi exemple din fiecare grup. E ca un profesor care verifică lucrări și din cele sigure, și din cele șovăitoare, nu doar din cele ușoare. Aici contează pentru că cele 97 de cazuri sunt alese intenționat, deci acuratețea de 82,47% nu e comparabilă cu cea de 99,93% de pe tot setul de test. Rezultatul spune cum se poartă agentul pe cazuri dificile, nu pe traficul real obișnuit."
+        },
+        "terms": [
+          {
+            "term": "Agentic AI",
+            "meaning": "Un LLM care poate apela tool-uri externe și își poate folosi rezultatele înainte să dea decizia."
+          },
+          {
+            "term": "XGBoost",
+            "meaning": "Un model supervizat bazat pe arbori de decizie construiți succesiv, fiecare corectând greșelile celor anteriori (gradient boosting)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "2612.16746",
+      "url": "https://arxiv.org/abs/2612.16746",
+      "title": "From Malware Functions to MITRE ATT&CK Tactics: Evaluating the Capability of Large Language Models",
+      "authors": [
+        "Anagha S Nair",
+        "Vignesh Kumar Kembu",
+        "K V Riya",
+        "Antony Samuel",
+        "Antonino Nocera",
+        "Vinod P"
+      ],
+      "published": "2026-12-10",
+      "categories": [
+        "cs.CR",
+        "cs.AI"
+      ],
+      "abstract": "Static malware analysis demands substantial reverse engineering expertise to manually inspect decompiled code and infer adversarial intent. While Large Language Models (LLMs) show promise in automated code comprehension, their capacity to map low-level binary logic to standardized threat frameworks remains largely unquantified. In this work, we evaluate the efficacy of LLM in inferring MITRE ATT&CK tactics directly from decompiled routines of Windows Portable Executable (PE) binaries. Specifically, we statically extract individual functions via Ghidra and assess model performance under zero-shot and few-shot prompting regimes. To evaluate attribution reliability, we quantify inter-model agreement via Jaccard similarity and benchmark predicted tactic sets against ground-truth threat intelligence reports. Our findings characterize the accuracy, consistency, and operational boundaries of LLMs in automated behavioral attribution, offering actionable insights for integrating generative models into static reverse engineering workflows.",
+      "added": "2026-12-12",
+      "seed": false,
+      "tier": "field",
+      "score": 6,
+      "reason": "LLM-based malware reverse engineering mapping decompiled functions to ATT&CK tactics is practitioner-relevant malware analysis, but it is not network traffic detection or evaluation of anomaly detectors, so it fits field rather than thesis.",
+      "card": {
+        "summary": "Autorii testează cât de bine pot LLM-urile să deducă tacticile MITRE ATT&CK direct din funcții decompilate ale unor binare Windows PE. Funcțiile sunt extrase static cu Ghidra, iar modelele sunt evaluate cu prompting zero-shot și few-shot. Rezultatele caracterizează acuratețea, consistența și limitele operaționale ale modelelor, fără cifre precizate în rezumat.",
+        "evaluation": "Acordul dintre modele este măsurat cu similaritatea Jaccard. Seturile de tactici prezise sunt comparate cu rapoarte de threat intelligence folosite ca ground truth. Funcțiile provin din binare Windows PE, decompilate cu Ghidra.",
+        "use": "Nu intră direct în teza ta, fiindcă nu e vorba de trafic de rețea sau de detectoare de anomalii. Merită reținut ca exemplu de evaluare a unui LLM care atribuie tactici ATT&CK, util dacă dezvolți extensia cu agent LLM care explică alerte. În textul complet verifică ce modele au fost folosite, cum e construit ground truth-ul și cât de mare e diferența dintre zero-shot și few-shot.",
+        "action": "note",
+        "concept": {
+          "name": "Similaritatea Jaccard",
+          "explanation": "Măsoară cât se suprapun două mulțimi: câte elemente au în comun, împărțite la câte elemente au în total. Gândește-te la două persoane care aleg etichete pentru aceeași poză: cu cât aleg aceleași etichete, cu atât scorul e mai aproape de 1. Aici arată dacă două LLM-uri atribuie aceleași tactici ATT&CK aceleiași funcții. Un acord mare nu înseamnă automat că răspunsul e corect, ci doar că modelele sunt consecvente între ele."
+        },
+        "terms": [
+          {
+            "term": "few-shot prompting",
+            "meaning": "Îi dai modelului câteva exemple rezolvate în prompt, înainte de întrebarea reală, ca să înțeleagă formatul și sarcina."
+          },
+          {
+            "term": "MITRE ATT&CK tactics",
+            "meaning": "Categoriile de obiective ale atacatorului dintr-un cadru standardizat, de exemplu Persistence sau Exfiltration."
+          }
+        ]
+      }
+    },
+    {
+      "id": "2612.07426",
+      "url": "https://arxiv.org/abs/2612.07426",
+      "title": "Exit Signs: a Deep Dive into the Backhaul Infrastructure of User-Installed Residential Proxies",
+      "authors": [
+        "Etienne Khan",
+        "Martijn Heitkönig",
+        "Jeroen van der Ham-de Vos",
+        "Anna Sperotto",
+        "Roland van Rijswijk-Deij"
+      ],
+      "published": "2026-12-04",
+      "categories": [
+        "cs.NI",
+        "cs.CR"
+      ],
+      "abstract": "Demand for inconspicuous IP addresses has fueled the growth of residential proxy (RESIP) providers, which relay customer traffic through end-user devices (exits). Their addresses enable ad fraud, credential stuffing, large-scale scraping, and other abuse. Prior work studied these providers from the customer side or from the exit side. The backhaul infrastructure, the servers through which exits receive and return customer traffic, has received little attention. This leaves network operators who carry this traffic without practical signals to detect exits. We reverse engineer the user-installed exit software of 17 RESIP providers and identify how exits connect to backhaul infrastructure. We observe different strategies: ten providers assign backhaul servers on request, five of them only to authenticated clients, and ten split their backhaul by region. We mimic the behavior of RESIP clients to enumerate backhaul servers and analyze provider-specific X.509 certificates. Over eight months, we identify 3,900 unique backhaul IP addresses, from which we construct a rolling, provider-specific list for detecting exits from network flow data. Applying this list to flow data from a large National Research and Education Network (NREN) reveals exits at about 80% of connected institutional customers. Moreover, flows follow weekly and term-time rhythms, suggesting exits reside mostly on personal devices on campuses. Together with the NREN, we perform a notification campaign towards educational institutions. Responses from 47 of 72 notified institutions show that a user-installed exit does not imply a knowing user: some exits came bundled with third-party software or spread through synchronized browser profiles. This finding raises serious questions about the \"user-installed\" aspect of RESIP software and casts doubt on claims from providers that they ethically source exits.",
+      "added": "2026-12-12",
+      "seed": false,
+      "tier": "field",
+      "score": 6,
+      "reason": "Measurement study of residential proxy backhaul that yields flow-based detection lists and notification outcomes; practitioner-relevant network defense, but not anomaly detection, DoS, or the thesis datasets.",
+      "card": {
+        "summary": "Autorii au analizat prin reverse engineering software-ul de tip exit a 17 furnizori de residential proxies (RESIP) și au descoperit cum se conectează exiturile la serverele de backhaul. Pe opt luni au identificat 3.900 de adrese IP de backhaul unice și au construit o listă rulantă, per furnizor, pentru detectarea exiturilor în date de tip flow. Aplicată pe o rețea NREN mare, lista găsește exituri la aproximativ 80% dintre instituțiile conectate.",
+        "evaluation": "Lista a fost aplicată pe date de flow dintr-o rețea NREN mare. O campanie de notificare a primit răspunsuri de la 47 din 72 de instituții notificate.",
+        "use": "E un exemplu concret de detecție bazată pe flow-uri, folosind liste de IP-uri și certificate X.509, fără anomaly detection. Nu atinge DoS-ul lent sau seturile tale de date, deci rămâne lectură de context pentru apărare în rețea. Dacă ai nevoie de o idee pentru capitolul de state of the art sau de o extensie cu reguli simple, verifică în textul complet cum se construiește lista și cum se măsoară rata de fals pozitiv.",
+        "action": "note",
+        "concept": {
+          "name": "Residential proxy (RESIP) și backhaul",
+          "explanation": "Un residential proxy trimite traficul clientului prin dispozitivul unei persoane obișnuite, numit exit, astfel încât să pară trafic de acasă. Gândește-te la un curier care livrează coletul tău pe numele unui vecin. Exitul nu vorbește direct cu clientul, ci primește și returnează traficul printr-un server de backhaul al furnizorului. Aceste servere sunt un punct fix, ușor de listat, și de aceea un operator de rețea le poate folosi ca semnal pentru a găsi exiturile din rețeaua lui."
+        },
+        "terms": [
+          {
+            "term": "NREN",
+            "meaning": "National Research and Education Network, o rețea națională care conectează universități și institute de cercetare."
+          },
+          {
+            "term": "X.509 certificate",
+            "meaning": "Certificat digital standard folosit în TLS; aici certificatele specifice fiecărui furnizor ajută la recunoașterea serverelor de backhaul."
+          }
+        ]
+      }
+    },
     {
       "id": "2612.00810",
       "url": "https://arxiv.org/abs/2612.00810",
