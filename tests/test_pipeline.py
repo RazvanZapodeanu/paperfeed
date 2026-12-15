@@ -215,3 +215,64 @@ def test_prune_drops_old_cards_but_keeps_seeds():
     kept = pipeline.prune(feed, seeds=["seed"], cutoff=date(2026, 10, 15))
 
     assert [card["id"] for card in kept] == ["new", "seed"]
+
+
+def test_rescore_rewrites_every_card_and_keeps_the_ones_that_no_longer_fit(monkeypatch):
+    set_papers(monkeypatch, {"a": ("thesis", 9), "b": ("field", 9)})
+    pipeline.update(CFG)
+    move_to_yesterday()
+    calls = set_papers(monkeypatch, {"a": ("thesis", 8), "b": ("skip", 2)})
+
+    pipeline.rescore(CFG)
+
+    cards = pipeline.load("feed.json", None)["cards"]
+    today = datetime.now(UTC).date().isoformat()
+    assert sorted(calls) == ["a", "b"]
+    assert {c["id"]: (c["tier"], c["score"]) for c in cards} == {
+        "a": ("thesis", 8),
+        "b": ("skip", 2),
+    }
+    assert {c["revised"][:10] for c in cards} == {today}
+    assert today not in {c["added"] for c in cards}
+    assert pipeline.load("screened.json", None) == {}
+
+
+def test_rescore_follows_changes_to_the_reading_list(monkeypatch):
+    set_papers(monkeypatch, {"a": ("thesis", 9)})
+    pipeline.update(CFG | {"seeds": ["kept", "dropped"]})
+    calls = set_papers(monkeypatch, {"dropped": ("field", 7)})
+
+    pipeline.rescore(CFG | {"seeds": ["kept", "a"]})
+
+    cards = {c["id"]: c for c in pipeline.load("feed.json", None)["cards"]}
+    assert calls == ["dropped"]
+    assert {i: (c["tier"], c["score"], c["seed"]) for i, c in cards.items()} == {
+        "kept": ("thesis", None, True),
+        "a": ("thesis", None, True),
+        "dropped": ("field", 7, False),
+    }
+    assert cards["a"]["reason"] == pipeline.SEED_REASON
+
+
+def test_after_a_rescore_the_window_is_screened_again(monkeypatch):
+    set_papers(monkeypatch, {"a": ("thesis", 9), "c": ("field", 3)})
+    pipeline.update(CFG)
+    move_to_yesterday()
+    calls = set_papers(monkeypatch, {"a": ("thesis", 9), "c": ("thesis", 9)})
+
+    pipeline.rescore(CFG)
+    pipeline.update(CFG)
+
+    assert calls == ["a", "c"]
+    assert feed_ids() == ["c", "a"]
+
+
+def test_a_card_that_cannot_be_rewritten_stays_as_it_was(monkeypatch):
+    set_papers(monkeypatch, {"a": ("thesis", 9)})
+    pipeline.update(CFG)
+    before = pipeline.load("feed.json", None)["cards"]
+    monkeypatch.setattr(llm, "write_card", lambda *args: None)
+
+    pipeline.rescore(CFG)
+
+    assert pipeline.load("feed.json", None)["cards"] == before

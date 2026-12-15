@@ -2,8 +2,8 @@
 # Syntax: https://info.arxiv.org/help/api/user-manual.html#query_details
 queries = [
     "cat:cs.CR",
-    'cat:cs.NI AND (abs:security OR abs:attack OR abs:attacks OR abs:anomaly OR abs:anomalies OR abs:intrusion OR abs:DDoS OR abs:malicious OR abs:malware)',
-    'cat:cs.LG AND (abs:"anomaly detection" OR abs:"outlier detection" OR abs:"intrusion detection" OR abs:"network traffic")',
+    'cat:cs.NI AND (abs:security OR abs:attack OR abs:attacks OR abs:anomaly OR abs:anomalies OR abs:intrusion OR abs:malicious OR abs:malware OR abs:botnet OR abs:beaconing OR abs:"command and control" OR abs:"encrypted traffic" OR abs:TLS)',
+    'cat:cs.LG AND (abs:"anomaly detection" OR abs:"outlier detection" OR abs:"intrusion detection" OR abs:"network traffic" OR abs:"encrypted traffic" OR abs:botnet OR abs:periodicity)',
 ]
 # A week, plus the few days arXiv can take to announce a paper after it is submitted.
 lookback_days = 10
@@ -18,12 +18,13 @@ language = "Romanian"
 # their titles.
 seeds = [
     "2205.07109", # Unsupervised Abnormal Traffic Detection through Topological Flow Analysis
-    "2503.17867", # Detecting and Mitigating DDoS Attacks with AI: A Survey
     "2404.04064", # Fusing Dictionary Learning and SVMs for Unsupervised Anomaly Detection
-    "1802.09089", # Kitsune: An Ensemble of Autoencoders for Online Network Intrusion Detection
+    "1902.08538", # A Graph-Based Machine Learning Approach for Bot Detection
+    "2008.02003", # MORTON: Detection of Malicious Routines in Large-Scale DNS Traffic
+    "2009.01122", # Flow-based detection and proxy-based evasion of encrypted malware C2 traffic
+    "2611.20812", # The Cybersecurity Dataset Observatory: Which Data for AI in Cybersecurity?
     "1803.03639", # Precision and Recall for Time Series
     "2109.05257", # Towards a Rigorous Evaluation of Time-series Anomaly Detection
-    "2510.13257", # GRIDAI: Generating and Repairing Intrusion Detection Rules
 ]
 
 # Both models get this text. The more concrete it is, the better they judge
@@ -32,16 +33,20 @@ reader = """
 A final-year computer science student heading towards defensive security with
 applied machine learning.
 
-Bachelor thesis: detecting low-rate and slow denial-of-service attacks (such as
-Slowloris) in real network traffic, with unsupervised anomaly detection combined
-with simple rules. Isolation Forest is the baseline, compared with one-class SVM,
-LOF and DL-OCSVM, which is the supervisor's own method (dictionary learning
-combined with a one-class SVM). No deep learning and no LLM as the detector.
-Features are statistics over short time windows, computed from raw packet
-captures. Datasets: CIC-IDS2017 with corrected labels, 2017-SUEE and CTU-SME-11.
-Detectors are judged by time to detection and false alarms per hour rather than
-by a single F1 score. A possible extension is an LLM agent that explains alerts
-and proposes blocking rules.
+Bachelor thesis: finding infected hosts by their command-and-control (C2)
+beaconing, that is by when they call out, how much they send each time and who
+they talk to. It has to work on encrypted traffic, so it uses flow records,
+timing and the communication graph, never the payload. Unsupervised models
+(Isolation Forest, LOF, one-class SVM, and DL-OCSVM, which is the supervisor's
+own method) on flow and graph features are compared with a statistical beacon
+score in the style of RITA. No deep learning and no LLM as the detector.
+Datasets: CTU-13 as the main one, CESNET-CC25, TQH-C2 (encrypted C2 with
+jitter), possibly CTU-SME-11, and synthetic beacons with controlled jitter
+injected into real benign traffic. Detectors are judged by false alarms per day,
+robustness to jitter, time to detect, and by training on one dataset and testing
+on another. Out of scope, useful only as context or limitations: finding the C2
+server, C2 hidden in legitimate services such as Google Drive or Telegram, slow
+DoS and DDoS.
 
 Thesis chapters: introduction, state of the art, methodology, implementation,
 results, conclusions. Machine learning concepts are worth explaining from first
@@ -58,13 +63,16 @@ field = 2
 
 [tiers]
 thesis = """
-Could be cited or used in the thesis: anomaly or intrusion detection in network
-traffic, detection of DoS and of slow or low-rate attacks, unsupervised or
-one-class methods that work on tabular traffic features, graph or topological
-features of traffic, network traffic datasets (such as the ones above) and their
-flaws like label errors and data leakage, how anomaly detectors should be
-evaluated (metrics, protocols, benchmark pitfalls), and LLMs that explain alerts
-or write detection rules."""
+Could be cited or used in the thesis, most important first: detection of C2
+beaconing and of other periodic or automated traffic (intervals, jitter, sizes,
+peers), botnet detection from flows, C2 and malware detection in encrypted traffic
+without decryption (including TLS fingerprints such as JA4 and what Encrypted
+Client Hello hides), C2 techniques that change how beaconing looks on the network,
+and unsupervised anomaly detection on flows or communication graphs. Also network
+traffic datasets (such as the ones above) and their flaws like label errors,
+leakage and capture artefacts, and how detectors should be evaluated (alarm rates,
+time to detect, cross-dataset tests, benchmark pitfalls). Finding the C2 server,
+C2 over legitimate services, slow DoS and DDoS are out of scope: field at most."""
 field = """
 Not for the thesis, but worth knowing for defensive work with machine learning:
 detection engineering, SOC automation, network and web defenses, digital
@@ -74,4 +82,4 @@ skip = """
 Everything else. In particular attacks on AI models and AI safety (jailbreaks,
 prompt injection, unlearning, backdoors), cryptography, blockchain, privacy and
 federated learning theory, wireless and 5G optimization, hardware security, and
-purely offensive work."""
+offensive work that says nothing about how attacks look on the network."""

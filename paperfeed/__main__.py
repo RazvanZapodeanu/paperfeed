@@ -8,10 +8,16 @@ from . import pipeline
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="paperfeed", description="Build the paper feed.")
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
         "--dry-run",
         action="store_true",
         help="screen the new papers and print today's picks, without writing cards or files",
+    )
+    mode.add_argument(
+        "--rescore",
+        action="store_true",
+        help="after a change of topic: screen and rewrite every card in the feed, then update",
     )
     args = parser.parse_args()
 
@@ -21,7 +27,10 @@ def main() -> None:
     logging.basicConfig(format="%(message)s")
     logging.getLogger("paperfeed").setLevel(logging.INFO)
 
-    pipeline.update(pipeline.load_config(), dry_run=args.dry_run)
+    cfg = pipeline.load_config()
+    if args.rescore:
+        pipeline.rescore(cfg)
+    pipeline.update(cfg, dry_run=args.dry_run)
 
 
 if __name__ == "__main__":

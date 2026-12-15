@@ -6,6 +6,10 @@ on:
     # left to do if the first one went through.
     - cron: "37 5,11 * * 6"
   workflow_dispatch:
+    inputs:
+      rescore:
+        description: Screen and rewrite every card first, after a change of topic
+        type: boolean
 
 permissions:
   contents: write
@@ -15,7 +19,7 @@ concurrency: weekly-feed
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
 
@@ -31,7 +35,7 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - run: python -m paperfeed
+      - run: python -m paperfeed ${{ inputs.rescore && '--rescore' || '' }}
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 

@@ -46,13 +46,20 @@ pip install -r requirements-dev.txt
 
 ## Usage
 
-Both commands need an Anthropic API key in `ANTHROPIC_API_KEY`.
+The paperfeed commands need an Anthropic API key in `ANTHROPIC_API_KEY`.
 
 ```
 python -m paperfeed --dry-run    # screen and print today's picks, write nothing
 python -m paperfeed              # write the cards to data/feed.json
+python -m paperfeed --rescore    # after a change of topic, see below
 pytest
 ```
+
+After the topic changes in `config.toml`, run the workflow by hand with *rescore*
+ticked. Every card in the feed is screened and written again for the new topic,
+the screening memory starts over, and then the usual update runs. Cards that no
+longer fit stay in the feed as `skip`: the app hides them from the deck but
+updates the copies already saved, and they leave with the usual pruning.
 
 The scheduled job reads the key from a repository secret with the same name, and
 expects an empty `data` branch to commit to:

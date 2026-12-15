@@ -4,7 +4,7 @@ import { load, save } from "./store.js";
 const FEED_URL = "https://raw.githubusercontent.com/RazvanZapodeanu/paperfeed/data/feed.json";
 const REFRESH_AFTER = 60 * 60 * 1000;
 
-const TIER = { thesis: "Pentru licență", field: "Din domeniu" };
+const TIER = { thesis: "Pentru licență", field: "Din domeniu", skip: "Nu mai e pe tema licenței" };
 const ACTION = { read: "de citit integral", skim: "merită răsfoit", note: "ajunge cardul" };
 
 const main = document.querySelector("main");
@@ -122,7 +122,7 @@ function unread() {
   const saved = new Set(state.saved.map((p) => p.id));
   const rank = (paper) => (paper.tier === "thesis" ? 0 : 1);
   return (state.feed?.cards ?? [])
-    .filter((paper) => !done.has(paper.id) && !saved.has(paper.id))
+    .filter((paper) => paper.tier !== "skip" && !done.has(paper.id) && !saved.has(paper.id))
     .sort((a, b) => rank(a) - rank(b) || a.added.localeCompare(b.added));
 }
 
@@ -422,9 +422,14 @@ async function refresh() {
     if (!Array.isArray(feed.cards)) throw new Error("unexpected feed format");
 
     const changed = feed.updated !== state.feed?.updated;
-    const ids = new Set(feed.cards.map((paper) => paper.id));
+    const latest = new Map(feed.cards.map((paper) => [paper.id, paper]));
     state.feed = feed;
-    state.done = state.done.filter((id) => ids.has(id));
+    state.done = state.done.filter((id) => latest.has(id));
+    // A card rewritten after a change of topic replaces the saved copy, which keeps its date.
+    state.saved = state.saved.map((paper) => {
+      const card = latest.get(paper.id);
+      return card && card.revised !== paper.revised ? { ...card, savedAt: paper.savedAt } : paper;
+    });
     state.fetchedAt = Date.now();
     save(state);
     if (changed || status !== "ok") {

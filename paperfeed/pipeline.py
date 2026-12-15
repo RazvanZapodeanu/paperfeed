@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "config.toml"
 DATA = ROOT / "data"
 TIERS = ("thesis", "field")
+SEED_REASON = "It is on the reader's reading list."
 
 log = logging.getLogger(__name__)
 
@@ -139,10 +140,9 @@ def update(cfg: dict, dry_run: bool = False) -> None:
     for seed in seeds:
         if seed.id in in_feed:
             continue
-        reason = "It is on the reader's reading list."
-        card = llm.write_card(client, seed, "thesis", reason, reading_list, cfg)
+        card = llm.write_card(client, seed, "thesis", SEED_REASON, reading_list, cfg)
         if card:
-            new.append(entry(seed, card, today, tier="thesis", reason=reason, seed=True))
+            new.append(entry(seed, card, today, tier="thesis", reason=SEED_REASON, seed=True))
 
     # A paper whose card fails stays in the queue and is tried again on the next run.
     for tier in TIERS:
@@ -164,3 +164,52 @@ def update(cfg: dict, dry_run: bool = False) -> None:
     if screened != old_screened:
         save("screened.json", screened)
     log.info("%d new cards, %d in the feed", len(new), len(feed))
+
+
+def rescore(cfg: dict) -> None:
+    """Screen every card in the feed again and rewrite it for the current config.
+
+    Meant for a change of topic. A card that no longer makes the cut stays in the feed as
+    `skip`, so the app can still update a copy the reader saved, and leaves with the usual
+    pruning. The screening memory starts over, so the next update screens the whole
+    lookback window again.
+    """
+    client = anthropic.Anthropic(max_retries=5)
+    seeds = set(cfg["seeds"])
+    reading_list = [seed.title for seed in fetch.by_ids(cfg["seeds"])]
+    revised = datetime.now(UTC).isoformat(timespec="seconds")
+
+    def redo(old: dict) -> dict:
+        paper = fetch.Paper(
+            id=old["id"],
+            title=old["title"],
+            abstract=old["abstract"],
+            authors=old["authors"],
+            published=datetime.fromisoformat(old["published"]),
+            categories=old["categories"],
+        )
+        if paper.id in seeds:
+            tier, score, reason = "thesis", None, SEED_REASON
+        else:
+            verdict = llm.screen(client, paper, reading_list, cfg)
+            if verdict is None:
+                return old
+            tier, score, reason = verdict.tier, verdict.score, verdict.reason
+            if tier not in TIERS or score < cfg["min_score"]:
+                tier = "skip"
+        card = llm.write_card(client, paper, tier, reason, reading_list, cfg)
+        if card is None:
+            return old
+        added = date.fromisoformat(old["added"])
+        new = entry(
+            paper, card, added, tier=tier, reason=reason, score=score, seed=paper.id in seeds
+        )
+        return new | {"revised": revised}
+
+    cards = load("feed.json", {"cards": []})["cards"]
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        cards = list(pool.map(redo, cards))
+    save("feed.json", {"updated": datetime.now(UTC).isoformat(timespec="seconds"), "cards": cards})
+    save("screened.json", {})
+    dropped = sum(card["tier"] == "skip" for card in cards)
+    log.info("rescored %d cards, %d no longer make the cut", len(cards), dropped)
