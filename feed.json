@@ -1,6 +1,48 @@
 {
-  "updated": "2026-12-15T20:26:21+00:00",
+  "updated": "2026-12-19T10:58:34+00:00",
   "cards": [
+    {
+      "id": "2612.24947",
+      "url": "https://arxiv.org/abs/2612.24947",
+      "title": "Adaptive Agents Under Layered Defenses: A Live Empirical Study of Cyber Attacks, Detection, and Investigation",
+      "authors": [
+        "Jiandong Jin",
+        "Xiao Han",
+        "Hanlin Jiang",
+        "Yao Guo",
+        "Ding Li"
+      ],
+      "published": "2026-12-15",
+      "categories": [
+        "cs.CR"
+      ],
+      "abstract": "LLM agents can now scan, exploit, and move across networks at machine speed, yet offensive and defensive systems are still evaluated separately. Attack benchmarks test undefended targets, while detection studies replay offline logs or assume full system-call capture. To observe adaptive human-agent attackers and layered enterprise defenses under production container logging, we ran a four-day live exercise on SysField with 36 vetted teams attacking 10 progressively segmented networks under five-layer passive monitoring, spanning 360 environments, 509 captured flags, and 602.2 GiB of aligned logs. Our measurements yield three main findings. First, on offense, closed frontier models did not determine winners: teams using only open-weight models placed 1st and 3rd, and model family explained just 0.02% of score variance. Progress in segmented networks depended instead on how teams organized their agents and whether humans supplied concrete technical hints during long stalls. Second, on defense, five simple host rules detected 94.5% of compromised environments with low false-alarm rates because segmented networks forced repeated, noisy probing, yet those rules missed most individual attack steps. Running host rules in parallel with two calibrated provenance detectors, NODLINK and KnowHow, plus cross-container connection links raised step-level recall to 77.6% and detected all seven compromised targets on an unseen five-zone enterprise network. Third, for post-alert investigation, pruning raw provenance graphs into compact subgraphs that preserve connecting processes lets an LLM reconstruct multi-zone attack paths and uncover unalerted credential theft directly from production container logs.",
+      "added": "2026-12-19",
+      "seed": false,
+      "tier": "field",
+      "score": 6,
+      "reason": "A live study of LLM-agent attacks and host-level provenance detection in containers, which is useful defensive context but not network-flow C2 beaconing or encrypted-traffic detection for the thesis.",
+      "card": {
+        "summary": "Autorii au organizat un exercițiu live de patru zile pe SysField: 36 de echipe au atacat 10 rețele segmentate, sub monitorizare pasivă pe cinci niveluri (360 de medii, 509 flag-uri capturate, 602,2 GiB de loguri). Cinci reguli simple pe host au detectat 94,5% dintre mediile compromise, dar au ratat majoritatea pașilor individuali. Combinate cu NODLINK, KnowHow și legături între containere, recall-ul pe pași urcă la 77,6%.",
+        "evaluation": "Exercițiul live SysField cu 36 de echipe, 10 rețele segmentate și 360 de medii. Metrici: procentul de medii compromise detectate, rata de alarme false, recall la nivel de pas de atac. Detectoare: cinci reguli pe host, NODLINK și KnowHow (provenance), plus legături cross-container. Test pe o rețea enterprise nevăzută cu cinci zone.",
+        "use": "Pentru teza ta e doar context: lucrarea lucrează cu loguri de host din containere, nu cu flow-uri sau trafic criptat. Ideea utilă pentru capitolul de state of the art sau limitări este că detecția la nivel de mediu pare bună, în timp ce cea la nivel de pas e mult mai slabă. Merită verificat cum definesc alarma falsă și cum calibrează detectoarele.",
+        "action": "note",
+        "concept": {
+          "name": "Provenance graph",
+          "explanation": "Este un graf care arată cine a făcut ce pe un host: ce proces a pornit alt proces, a deschis un fișier sau a creat o conexiune. E ca un arbore genealogic al activității de pe sistem. Aici detectoarele caută în el tipare de atac, iar un LLM primește o versiune tăiată a grafului ca să reconstruiască drumul atacatorului. Diferă de graful tău de comunicare, în care nodurile sunt hosturi, iar muchiile sunt conexiuni de rețea."
+        },
+        "terms": [
+          {
+            "term": "step-level recall",
+            "meaning": "Proporția pașilor individuali ai atacului care au fost detectați, nu doar proporția mediilor compromise."
+          },
+          {
+            "term": "segmented network",
+            "meaning": "Rețea împărțită în zone izolate, astfel încât atacatorul trebuie să sondeze și să se miște repetat între ele, lăsând mai multe urme."
+          }
+        ]
+      }
+    },
     {
       "id": "1902.08538",
       "url": "https://arxiv.org/abs/1902.08538",
@@ -1401,55 +1443,6 @@
       "revised": "2026-12-15T20:23:41+00:00"
     },
     {
-      "id": "2503.17867",
-      "url": "https://arxiv.org/abs/2503.17867",
-      "title": "Detecting and Mitigating DDoS Attacks with AI: A Survey",
-      "authors": [
-        "Alexandru Apostu",
-        "Silviu Gheorghe",
-        "Andrei Hîji",
-        "Nicolae Cleju",
-        "Andrei Pătraşcu",
-        "Cristian Rusu",
-        "Radu Ionescu",
-        "Paul Irofti"
-      ],
-      "published": "2025-03-22",
-      "categories": [
-        "cs.CR",
-        "cs.AI",
-        "cs.LG",
-        "cs.NI"
-      ],
-      "abstract": "Distributed Denial of Service attacks represent an active cybersecurity research problem. Recent research shifted from static rule-based defenses towards AI-based detection and mitigation. This comprehensive survey covers several key topics. Preeminently, state-of-the-art AI detection methods are discussed. An in-depth taxonomy based on manual expert hierarchies and an AI-generated dendrogram are provided, thus settling DDoS categorization ambiguities. An important discussion on available datasets follows, covering data format options and their role in training AI detection methods together with adversarial training and examples augmentation. Beyond detection, AI based mitigation techniques are surveyed as well. Finally, multiple open research directions are proposed.",
-      "added": "2026-11-17",
-      "seed": false,
-      "tier": "skip",
-      "score": 4,
-      "reason": "A broad survey of AI-based DDoS detection and mitigation; DDoS is explicitly out of the thesis scope, so it is useful only as field context.",
-      "card": {
-        "summary": "Este un survey despre detecția și atenuarea atacurilor DDoS cu ajutorul AI, care vine după trecerea de la apărări statice bazate pe reguli la metode bazate pe AI. Autorii prezintă metodele de detecție actuale și propun o taxonomie dublă: una pe ierarhii construite manual de experți și una sub formă de dendrogramă generată de AI. Discută și seturile de date disponibile, formatele lor, adversarial training și augmentarea exemplelor, apoi tehnicile de mitigare și direcțiile deschise de cercetare.",
-        "evaluation": "",
-        "use": "DDoS este în afara scopului tezei tale, deci îl folosești doar ca context de domeniu, de exemplu într-o frază din state of the art care spune că beaconing-ul C2 diferă de atacurile volumetrice. Merită verificat în textul complet doar capitolul despre seturi de date și formate de date, ca să vezi dacă vreo idee despre formatul flow-urilor se potrivește cu alegerile tale. Restul poți să-l sari.",
-        "action": "note",
-        "concept": {
-          "name": "Adversarial training",
-          "explanation": "Este ca un sportiv care se antrenează cu un adversar care îi caută punctele slabe. Pe lângă exemplele normale, modelul vede în antrenare și exemple modificate special ca să-l păcălească. Contează la tine pentru că un malware cu jitter încearcă exact să scape de detector. Modelele tale nesupervizate nu se antrenează însă așa, deci e mai mult o limită de menționat."
-        },
-        "terms": [
-          {
-            "term": "Dendrogram",
-            "meaning": "Arbore ierarhic care arată cum se grupează elementele după asemănare, aici folosit pentru a clasifica tipurile de DDoS."
-          },
-          {
-            "term": "Data augmentation",
-            "meaning": "Crearea de exemple de antrenare noi prin modificarea celor existente, ca să crească varietatea datelor."
-          }
-        ]
-      },
-      "revised": "2026-12-15T20:23:41+00:00"
-    },
-    {
       "id": "2404.04064",
       "url": "https://arxiv.org/abs/2404.04064",
       "title": "Fusing Dictionary Learning and Support Vector Machines for Unsupervised Anomaly Detection",
@@ -1488,50 +1481,6 @@
           {
             "term": "Dictionary Pair Learning (DPL)",
             "meaning": "Variantă care învață două dicționare, unul de sinteză și unul de analiză, astfel încât constrângerile de sparsitate nu mai sunt necesare."
-          }
-        ]
-      },
-      "revised": "2026-12-15T20:23:41+00:00"
-    },
-    {
-      "id": "1802.09089",
-      "url": "https://arxiv.org/abs/1802.09089",
-      "title": "Kitsune: An Ensemble of Autoencoders for Online Network Intrusion Detection",
-      "authors": [
-        "Yisroel Mirsky",
-        "Tomer Doitshman",
-        "Yuval Elovici",
-        "Asaf Shabtai"
-      ],
-      "published": "2018-02-25",
-      "categories": [
-        "cs.CR",
-        "cs.AI",
-        "cs.LG"
-      ],
-      "abstract": "Neural networks have become an increasingly popular solution for network intrusion detection systems (NIDS). Their capability of learning complex patterns and behaviors make them a suitable solution for differentiating between normal traffic and network attacks. However, a drawback of neural networks is the amount of resources needed to train them. Many network gateways and routers devices, which could potentially host an NIDS, simply do not have the memory or processing power to train and sometimes even execute such models. More importantly, the existing neural network solutions are trained in a supervised manner. Meaning that an expert must label the network traffic and update the model manually from time to time. In this paper, we present Kitsune: a plug and play NIDS which can learn to detect attacks on the local network, without supervision, and in an efficient online manner. Kitsune's core algorithm (KitNET) uses an ensemble of neural networks called autoencoders to collectively differentiate between normal and abnormal traffic patterns. KitNET is supported by a feature extraction framework which efficiently tracks the patterns of every network channel. Our evaluations show that Kitsune can detect various attacks with a performance comparable to offline anomaly detectors, even on a Raspberry PI. This demonstrates that Kitsune can be a practical and economic NIDS.",
-      "added": "2026-11-17",
-      "seed": false,
-      "tier": "thesis",
-      "score": 6,
-      "reason": "Unsupervised online anomaly detection on network traffic features is directly citable as state of the art and a baseline, though it uses autoencoders, which the reader excludes as the detector.",
-      "card": {
-        "summary": "Autorii prezintă Kitsune, un NIDS de tip plug and play care învață fără supervizare, online și eficient, ce înseamnă trafic normal în rețeaua locală. Algoritmul de bază, KitNET, folosește un ansamblu de autoencoders, iar un cadru de extragere a trăsăturilor urmărește tiparele fiecărui canal de rețea. Rezultatul declarat: detectează diverse atacuri cu performanță comparabilă cu detectoarele anomaly offline, chiar și pe un Raspberry PI.",
-        "evaluation": "Abstractul nu numește seturi de date, metrici sau baselines concrete. Menționează doar comparația cu detectoare anomaly offline și rularea pe un Raspberry PI.",
-        "use": "Îl poți cita în capitolul state of the art ca exemplu de detecție unsupervised online pe trăsături de trafic, dar și ca punct de comparație pentru cerințele de resurse. În textul complet verifică: ce trăsături calculează pe fiecare canal (probabil statistici pe ferestre de timp), pe ce seturi de date a testat și dacă acoperă beaconing-ul C2. Autoencoders sunt exclusi din detectorul tău, deci îl folosești ca context sau limitare, nu ca model de implementat.",
-        "action": "skim",
-        "concept": {
-          "name": "Ansamblu de autoencoders",
-          "explanation": "Un autoencoder este o rețea neuronală care învață să comprime datele de intrare și apoi să le reconstruiască, ca un om care rezumă un text și apoi încearcă să-l rescrie din rezumat. Dacă a văzut doar trafic normal, reconstruiește bine traficul normal și prost pe cel ciudat, deci eroarea de reconstrucție devine scor de anomalie. Un ansamblu împarte trăsăturile între mai mulți autoencoders mici și combină erorile lor, ceea ce e mai ușor de antrenat pe dispozitive slabe. Pentru teza ta e util ca analogie cu Isolation Forest sau one-class SVM: toate învață doar din trafic normal, dar măsoară anomalia diferit."
-        },
-        "terms": [
-          {
-            "term": "online learning",
-            "meaning": "Modelul se actualizează pe măsură ce vin datele, pachet cu pachet, fără să reia antrenarea pe tot setul."
-          },
-          {
-            "term": "NIDS",
-            "meaning": "Network Intrusion Detection System, un sistem care detectează atacuri analizând traficul de rețea."
           }
         ]
       },
@@ -1627,50 +1576,6 @@
       "revised": "2026-12-15T20:23:41+00:00"
     },
     {
-      "id": "2510.13257",
-      "url": "https://arxiv.org/abs/2510.13257",
-      "title": "GRIDAI: Generating and Repairing Intrusion Detection Rules via Collaboration among Multiple LLM-based Agents",
-      "authors": [
-        "Jiarui Li",
-        "Yuhan Chai",
-        "Lei Du",
-        "Chenyun Duan",
-        "Hao Yan",
-        "Zhaoquan Gu"
-      ],
-      "published": "2025-10-15",
-      "categories": [
-        "cs.CR"
-      ],
-      "abstract": "Rule-based network intrusion detection systems play a crucial role in the real-time detection of Web attacks. However, most existing works primarily focus on automatically generating detection rules for new attacks, often overlooking the relationships between new attacks and existing rules, which leads to significant redundancy within the ever-expanding ruleset. To address this issue, we propose GRIDAI, a novel end-to-end framework for the automated Generation and Repair of Intrusion Detection rules through collaboration among multiple LLM-based agents. Unlike traditional methods, GRIDAI first assesses the nature of incoming attack samples. If the sample represents a new attack type, it is used to generate a new rule. Otherwise, the sample is identified as a variant of an attack already covered by an existing rule and used to repair the rule by updating the corresponding signature, thereby enhancing its generalization capability. Additionally, to mitigate syntactic and semantic errors in rules caused by LLM hallucinations, we incorporate a tool-based real-time validation mechanism and a representative attack sample maintained for each rule, enabling fully automated rule generation and repair. Comprehensive experiments were conducted on a public dataset containing seven types of attacks and a private dataset with 43 attack types. The results demonstrate that GRIDAI accurately identifies the relationships between new attack samples and existing rules, efficiently generates and repairs rules to handle new attacks and variants, and effectively mitigates the impact of LLM hallucinations.",
-      "added": "2026-11-17",
-      "seed": false,
-      "tier": "skip",
-      "score": 3,
-      "reason": "LLM-agent generation and repair of signature rules for web attacks is detection engineering, useful background for defensive work but not for the unsupervised flow-based C2 beaconing thesis.",
-      "card": {
-        "summary": "Autorii propun GRIDAI, un framework în care mai mulți agenți bazați pe LLM generează și repară reguli de detecție pentru atacuri web. Dacă un atac este nou, se creează o regulă nouă. Dacă este o variantă a unui atac deja acoperit, se actualizează semnătura regulii existente, ca să scadă redundanța din setul de reguli. Rezultatele sunt calitative: sistemul recunoaște relația dintre eșantioane și reguli și reduce efectul halucinațiilor.",
-        "evaluation": "Un set de date public cu șapte tipuri de atacuri și unul privat cu 43 de tipuri de atacuri. Abstractul nu numește metrici sau baseline-uri.",
-        "use": "Nu are legătură directă cu teza ta: lucrează cu reguli de semnătură pentru atacuri web, pe conținutul traficului, iar tu analizezi doar metadate de flow. Poți cita lucrarea la state of the art sau la limitări, ca exemplu de detecție bazată pe semnături, care nu merge pe trafic criptat și nu prinde beaconing-ul. Nu merită citită în întregime.",
-        "action": "note",
-        "concept": {
-          "name": "Rule-based intrusion detection (semnături)",
-          "explanation": "Un IDS bazat pe reguli seamănă cu un paznic care are o listă de poze cu infractori: recunoaște doar ce se potrivește cu lista. Fiecare regulă conține o semnătură, adică un tipar căutat în pachete sau în cereri. Pe trafic criptat nu poți vedea conținutul, deci semnăturile pe payload nu funcționează. De aceea teza ta folosește timing, volum și graful comunicației, împreună cu modele nesupervizate care nu au nevoie de reguli scrise dinainte."
-        },
-        "terms": [
-          {
-            "term": "LLM hallucination",
-            "meaning": "Situația în care un model de limbaj produce un rezultat plauzibil, dar greșit, de exemplu o regulă cu sintaxă sau semantică incorectă."
-          },
-          {
-            "term": "attack variant",
-            "meaning": "O versiune modificată a unui atac deja cunoscut, care ar trebui prinsă prin actualizarea regulii existente, nu printr-o regulă nouă."
-          }
-        ]
-      },
-      "revised": "2026-12-15T20:23:41+00:00"
-    },
-    {
       "id": "2611.20812",
       "url": "https://arxiv.org/abs/2611.20812",
       "title": "The Cybersecurity Dataset Observatory: Which Data for AI in Cybersecurity?",
@@ -1707,303 +1612,6 @@
           {
             "term": "derivative datasets",
             "meaning": "Dataseturi create din altele existente, nu capturi originale, de exemplu prin reprocesare sau filtrare."
-          }
-        ]
-      },
-      "revised": "2026-12-15T20:23:41+00:00"
-    },
-    {
-      "id": "2611.15073",
-      "url": "https://arxiv.org/abs/2611.15073",
-      "title": "When Does Causality Help in Multivariate Time-Series Anomaly Detection?",
-      "authors": [
-        "Long Zhang",
-        "Wei Huang",
-        "Aishui Rao",
-        "Jian Hu",
-        "Binxiang Wu",
-        "Jie Li",
-        "Chen Gong",
-        "Linxi Feng"
-      ],
-      "published": "2026-11-11",
-      "categories": [
-        "cs.LG"
-      ],
-      "abstract": "Causality-aware scoring is common in multivariate time-series anomaly detection, yet the literature rarely states when it helps. Holding one causality-guided autoencoder (DeCauAE) fixed, we vary graph quality, anomaly type and protocol against ground truth. Graph quality fixes the payoff: on a twenty-variable DAG the gain over a graph-free autoencoder decays as the graph is corrupted. Anomaly type fixes the target: the structural factor lifts window F1 from 0.800 to 0.976 where anomalies break conditional structure, and its advantage vanishes below a break severity s 0.3. Protocol fixes the ranking: point-adjusted F1 lets a random score match the full model, while range-aware VUS separates the autoencoder family from the classical baselines. On real benchmarks the causal module pays only where density makes a system eligible and cross-subsample reproducibility selects entities inside it; enabling it everywhere costs 0.012 VUS-ROC. The structural factor also transfers to classical detectors .",
-      "added": "2026-11-17",
-      "seed": false,
-      "tier": "skip",
-      "score": 5,
-      "reason": "Its point-adjust versus range-aware VUS finding is a useful evaluation pitfall for the thesis, though the autoencoder detector and generic time-series setting are outside its scope.",
-      "card": {
-        "summary": "Autorii țin fix un autoencoder ghidat de cauzalitate (DeCauAE) și variază calitatea grafului, tipul de anomalie și protocolul de evaluare, pe date cu ground truth. Câștigul față de un autoencoder fără graf scade pe măsură ce graful e corupt. Factorul structural ridică window F1 de la 0.800 la 0.976 unde anomaliile rup structura condițională, dar avantajul dispare sub o severitate a rupturii de 0.3. Activat peste tot pe benchmark-uri reale, modulul cauzal costă 0.012 VUS-ROC.",
-        "evaluation": "Un DAG sintetic cu douăzeci de variabile, cu ground truth, plus benchmark-uri reale nenumite. Metrici: window F1, point-adjusted F1, VUS-ROC (range-aware VUS). Baseline-uri: un autoencoder fără graf și detectoare clasice.",
-        "use": "Pentru teză contează concluzia despre protocol: cu point-adjusted F1, un scor aleatoriu egalează modelul complet, deci rezultatele tale pe CTU-13 ar putea părea mai bune decât sunt. Citește secțiunea de evaluare ca să vezi cum e definit VUS și dacă merită folosit în capitolul de rezultate, alături de false alarms per day. Detectorul în sine (autoencoder, serii multivariate generice) e în afara scopului tău, deci îl poți ignora.",
-        "action": "note",
-        "concept": {
-          "name": "Point-adjust versus range-aware VUS",
-          "explanation": "Point-adjust consideră un eveniment anormal detectat în întregime dacă ai prins măcar un punct din el. E ca un profesor care dă nota maximă dacă ai scris corect o singură propoziție. Un scor aleatoriu poate atinge așa un F1 mare, pentru că printre multe puncte dintr-un segment cade aproape sigur unul peste prag. VUS (volume under the surface) evaluează scorul pe toate pragurile și tolerează granițele aproximative ale anomaliilor, deci nu se lasă păcălit și separă detectoarele bune de cele slabe."
-        },
-        "terms": [
-          {
-            "term": "conditional structure",
-            "meaning": "Relațiile de dependență dintre variabile, cum depinde o variabilă de părinții ei din graf; anomaliile care o rup sunt cele pe care cauzalitatea le ajută să le prindă."
-          },
-          {
-            "term": "DAG",
-            "meaning": "Graf orientat fără cicluri, folosit aici pentru a descrie relațiile cauzale dintre variabile."
-          }
-        ]
-      },
-      "revised": "2026-12-15T20:23:41+00:00"
-    },
-    {
-      "id": "2611.21548",
-      "url": "https://arxiv.org/abs/2611.21548",
-      "title": "TRACE: Topological Representations for Anomaly detection through Contrastive Embeddings",
-      "authors": [
-        "Sydney Johns"
-      ],
-      "published": "2026-11-16",
-      "categories": [
-        "cs.CR",
-        "cs.AI"
-      ],
-      "abstract": "Intrusion detectors must recognize evolving malicious behavior even when confirmed attack labels are scarce or incomplete. We present TRACE, a topology-aware graph contrastive learning framework for label-efficient intrusion detection. TRACE learns from benign system-activity graphs by combining message-passing and topological representations, then assigns anomaly scores in the same projected embedding space optimized by the contrastive objective. This design captures both local interactions and graph-scale structural deviations without using attack labels during representation learning. A labeled validation set containing benign and malicious graphs is used only to calibrate the anomaly threshold. We evaluate TRACE on StreamSpot, GraSec-IoT, and Unicorn Wget against a supervised graph neural network and the benign-only GraphCL baseline. TRACE obtains F1 scores of 0.923, 0.790, and 0.583, respectively. Compared with GraphCL, this is higher on StreamSpot (0.450) and Unicorn Wget (0.203), but lower on GraSec-IoT (0.975). The supervised model leads on StreamSpot and GraSec-IoT, whereas TRACE has the highest F1 on Unicorn Wget. The mixed results show that topology-aware benign-only learning can improve detection in some graph settings but does not provide a uniform advantage.",
-      "added": "2026-11-17",
-      "seed": false,
-      "tier": "skip",
-      "score": 5,
-      "reason": "Graph contrastive anomaly detection on host system-activity provenance graphs, not network flows or communication graphs, so it is only loosely relevant to the thesis and mainly useful as background for defensive ML work.",
-      "card": {
-        "summary": "Autorii propun TRACE, un framework de graph contrastive learning care învață doar din grafuri benigne de activitate de sistem, combinând message-passing cu reprezentări topologice. Scorul de anomalie se calculează în același spațiu de embedding proiectat, iar etichetele apar doar la calibrarea pragului. F1 este 0.923 pe StreamSpot, 0.790 pe GraSec-IoT și 0.583 pe Unicorn Wget; rezultatele sunt mixte.",
-        "evaluation": "Seturi de date: StreamSpot, GraSec-IoT și Unicorn Wget. Metrică: F1. Baseline-uri: o rețea neuronală pe grafuri supervizată și GraphCL antrenat doar pe date benigne.",
-        "use": "Pentru teza ta e doar context: lucrează pe grafuri de proveniență ale activității gazdei, nu pe flow-uri sau grafuri de comunicare, și folosește deep learning, ceea ce e în afara temei. Poți cita ideea de antrenare doar pe trafic benign cu prag calibrat pe un set mic etichetat, în capitolul de state of the art sau la limitări. Merită verificat în textul complet cum e ales pragul, fiindcă și la tine compararea detectoarelor nesupervizate depinde de el.",
-        "action": "note",
-        "concept": {
-          "name": "Graph contrastive learning",
-          "explanation": "Modelul învață să producă embedding-uri apropiate pentru două versiuni ușor modificate ale aceluiași graf și îndepărtate pentru grafuri diferite, ca un om care recunoaște o față din mai multe unghiuri. Antrenat doar pe grafuri benigne, modelul învață cum arată normalul. Un graf al cărui embedding iese din acest tipar primește un scor de anomalie mare. E apropiat ca idee de modelele one-class din teza ta, doar că reprezentarea e învățată, nu aleasă manual."
-        },
-        "terms": [
-          {
-            "term": "message-passing",
-            "meaning": "Fiecare nod din graf își actualizează reprezentarea combinând informația primită de la vecinii săi."
-          },
-          {
-            "term": "GraphCL",
-            "meaning": "Metodă de contrastive learning pe grafuri, folosită aici ca baseline antrenat doar pe date benigne."
-          }
-        ]
-      },
-      "revised": "2026-12-15T20:23:41+00:00"
-    },
-    {
-      "id": "2611.20498",
-      "url": "https://arxiv.org/abs/2611.20498",
-      "title": "Replay-Augmented Regularisation for Class-Incremental Network Intrusion Detection: A Three-Dataset Evaluation of EWC and LwF",
-      "authors": [
-        "Mohammed Fackruddin Tusher",
-        "Muhammad Iqbal Hossain"
-      ],
-      "published": "2026-11-16",
-      "categories": [
-        "cs.CR"
-      ],
-      "abstract": "As new attack categories emerge, network intrusion detection models need to be updated; however, when fine-tuned sequentially on new classes, previous classes are forgotten, resulting in catastrophic for- getting. The three public datasets we use are UNSW-NB15, ToN-IoT and CIC-IDS2017, and for these datasets, our class-incremental intrusion detection system is built using a CNN with one-dimensional (1D) archi- tecture trained over nine sequential tasks, each of which introduces one attack category. We evaluate sequential fine-tuning without any buffe compared to Elastic Weight Consolidation (EWC) and Learning without Forgetting (LwF), both of which include a class-size-adaptive rehearsal buffer of 20% of all previous classes (from 20 to 300 samples). The hyper-parameters were selected using UNSW-NB15 and fixed for the other two datasets. On UNSW-NB15, replay improves the final accuracy of both regularisers to 73.6% (EWC) and 71.1% (LwF) compared to about 32% (no improvement over fine-tuning). LwF with replay achieves 46.1% and 91.6% final accuracy for the two frozen-configuration datasets (ToN-IoT, CIC-IDS2017) while EWC with replay achieves 23.7% and 61.9%. In order to avoid this, EWC was therefore tuned on one dataset and the other two data sets were used as test sets. It is also demonstrated that the common forgetting measure can be misleading for a model which does not learn the old classes. As the fine-tuning baseline was not re- played and all the results were based on a single seed, it is not claimed hat the regularisers provide any extra support over replay alone.",
-      "added": "2026-11-17",
-      "seed": false,
-      "tier": "skip",
-      "score": 4,
-      "reason": "Supervised CNN continual-learning study on IDS datasets; it is outside the thesis's unsupervised, no-deep-learning scope, but its cross-dataset evaluation lessons give it some field value.",
-      "card": {
-        "summary": "Autorii antrenează un CNN 1D pe nouă task-uri succesive, fiecare adăugând o categorie de atac, pe UNSW-NB15, ToN-IoT și CIC-IDS2017. Compară fine-tuning secvențial cu EWC și LwF, ambele cu un rehearsal buffer de 20% din clasele anterioare. Pe UNSW-NB15, replay-ul urcă acuratețea finală la 73,6% (EWC) și 71,1% (LwF), față de circa 32% fără replay. Pe ToN-IoT și CIC-IDS2017, LwF ajunge la 46,1% și 91,6%, iar EWC la 23,7% și 61,9%.",
-        "evaluation": "Dataseturi: UNSW-NB15, ToN-IoT, CIC-IDS2017. Metrică: acuratețea finală după nouă task-uri, plus măsura uzuală de forgetting. Baseline-uri: sequential fine-tuning fără buffer, EWC și LwF cu rehearsal buffer. Hiperparametrii au fost aleși pe UNSW-NB15 și înghețați pentru celelalte două dataseturi.",
-        "use": "Pentru teza ta are valoare mică, fiindcă e supervizat, folosește deep learning și nu tratează beaconing-ul. Poți lua de aici ideea de a fixa hiperparametrii pe un singur dataset și de a testa pe celelalte, utilă la evaluarea cross-dataset din capitolul de rezultate. În textul complet verifică ce spun despre măsura de forgetting care induce în eroare; merită ca limitare sau avertisment la metrici.",
-        "action": "note",
-        "concept": {
-          "name": "Catastrophic forgetting",
-          "explanation": "Un model antrenat pe clase noi, fără acces la datele vechi, își suprascrie parametrii și uită ce știa. E ca un student care învață pentru un examen nou și îl uită pe cel vechi. Contează aici pentru că atacurile noi apar mereu, iar un detector trebuie actualizat fără să piardă ce recunoștea înainte. Replay-ul, adică păstrarea unei mici părți din datele vechi, e cea mai simplă apărare."
-        },
-        "terms": [
-          {
-            "term": "Elastic Weight Consolidation (EWC)",
-            "meaning": "Regularizare care penalizează modificarea parametrilor considerați importanți pentru task-urile anterioare."
-          },
-          {
-            "term": "Learning without Forgetting (LwF)",
-            "meaning": "Metodă care păstrează comportamentul vechi al modelului prin distilare, fără a stoca datele vechi."
-          }
-        ]
-      },
-      "revised": "2026-12-15T20:23:41+00:00"
-    },
-    {
-      "id": "2611.19109",
-      "url": "https://arxiv.org/abs/2611.19109",
-      "title": "ST-GAT: A Leakage-Free Spatio-Temporal Graph Attention Framework for Robust Network Intrusion Detection",
-      "authors": [
-        "Nikhil Parkar",
-        "Sanskar Pandey",
-        "Siddhi Prajapati",
-        "Suganeshwari G",
-        "Syed Ibrahim"
-      ],
-      "published": "2026-11-14",
-      "categories": [
-        "cs.CR",
-        "cs.AI",
-        "cs.LG"
-      ],
-      "abstract": "Intrusion detection systems are a central defence in modern networks. Deep learning models report strong anomaly-detection results, but evaluations on standard benchmarks such as CSE-CIC-IDS-2018 are often inflated by two methodological problems: temporal leakage from overlapping sliding windows, and contamination from preprocessing fitted before the train/test split. Per-flow classifiers also ignore the spatio-temporal dependencies across sequences of network flows. We propose a Spatio-Temporal Graph Attention Network (ST-GAT) that represents traffic as a sequence of graph snapshots. It builds k-Nearest Neighbour (k-NN) edges within each window, applies multi-head Graph Attention Network (GAT) layers for spatial aggregation, and uses a Bidirectional Long Short-Term Memory (BiLSTM) network with temporal attention for sequence modelling. To prevent leakage, we use non-overlapping temporal windows (stride equal to window length) and fit all preprocessing on the training split only. We compare three class-imbalance strategies: inverse class-frequency weighting, dynamic balanced sampling, and few-shot metric prototyping. Across three random seeds, ST-GAT with inverse class weighting reached a Macro-F1 of 96.65% (+/- 0.87) and an accuracy of 99.14%. This is 14.3 percentage points higher in Macro-F1 than a per-flow Random Forest baseline (82.34%). Balanced sampling reduced Macro-F1 by 2.3 points (to 94.37%) relative to loss weighting. This suggests that aggressive resampling of small, noisy minority classes can hurt detection in heavily imbalanced traffic.",
-      "added": "2026-11-17",
-      "seed": false,
-      "tier": "skip",
-      "score": 4,
-      "reason": "Mainly a deep learning IDS paper, which the reader excludes as a detector, but its discussion of temporal leakage and preprocessing contamination on CSE-CIC-IDS-2018 is a possible citation on benchmark evaluation pitfalls.",
-      "card": {
-        "summary": "Autorii propun ST-GAT, un model care reprezintă traficul ca secvență de grafuri (k-NN în fiecare fereastră, straturi GAT, apoi BiLSTM cu temporal attention). Evaluarea evită leakage-ul: ferestre fără suprapunere și preprocesare ajustată doar pe setul de antrenare. Cu inverse class weighting obține Macro-F1 de 96,65% (±0,87) și accuracy de 99,14%, cu 14,3 puncte peste un Random Forest per-flow (82,34%).",
-        "evaluation": "Dataset: CSE-CIC-IDS-2018. Metrici: Macro-F1 și accuracy, pe trei seed-uri aleatoare. Baseline: Random Forest per-flow. Se compară și trei strategii pentru dezechilibrul de clase: inverse class weighting, dynamic balanced sampling și few-shot metric prototyping.",
-        "use": "Modelul în sine nu te ajută: e deep learning supervizat, deci în afara tezei tale. Merită însă citat în capitolul de state of the art sau de metodologie pentru cele două capcane de evaluare, temporal leakage din ferestrele suprapuse și preprocesarea ajustată înainte de split. În textul integral verifică cum demonstrează efectul acestor capcane și dacă le poți aplica la CTU-13 și la datele tale sintetice.",
-        "action": "note",
-        "concept": {
-          "name": "Temporal leakage din ferestre suprapuse",
-          "explanation": "Imaginează-ți că împarți un manual în pagini care se suprapun pe jumătate, apoi pui o pagină în setul de antrenare și vecina ei în cel de test. Modelul a văzut deja aproape tot conținutul testului, deci scorul pare excelent fără să fie real. Același lucru se întâmplă cu ferestrele glisante de flow-uri dacă stride-ul e mai mic decât lungimea ferestrei. Pentru teza ta contează, pentru că ferestrele de timp sunt exact modul în care îți cauți beaconing-ul, iar split-ul trebuie făcut fără suprapunere."
-        },
-        "terms": [
-          {
-            "term": "Preprocessing contamination",
-            "meaning": "Ajustarea scalării sau a altor transformări pe întregul set de date înainte de split, astfel că informații din test ajung în antrenare."
-          },
-          {
-            "term": "Graph Attention Network (GAT)",
-            "meaning": "Rețea neuronală pe grafuri care agregă informația vecinilor, dând fiecărui vecin o pondere învățată (attention)."
-          }
-        ]
-      },
-      "revised": "2026-12-15T20:23:41+00:00"
-    },
-    {
-      "id": "2611.21331",
-      "url": "https://arxiv.org/abs/2611.21331",
-      "title": "TRIAGE-CPG: A Cross-Model Study of Budgeted Static Malware Triage with Large Language Models",
-      "authors": [
-        "Paul-Andrei Sava",
-        "Alexander Küchler",
-        "Daniel Kowatsch",
-        "Bernhard Grill",
-        "Jennifer Pullman",
-        "Yanick Fratantonio",
-        "Luca Invernizzi"
-      ],
-      "published": "2026-11-16",
-      "categories": [
-        "cs.CR",
-        "cs.AI"
-      ],
-      "abstract": "When triaging unknown binaries, security analysts must decide which samples to clear as benign, flag as malicious, or escalate for deeper analysis. Large Language Models (LLMs) could support these decisions by interpreting decompiled code, but a binary can contain hundreds or thousands of functions, making exhaustive LLM analysis impractical. We study how current LLMs behave when static triage is formulated as budgeted evidence acquisition: which functions they inspect and how they trade off benign clearance, malware detection, and escalation. To enable a controlled comparison, we implement TRIAGE-CPG, a fixed pipeline over a code property graph (CPG) of a decompiled binary. An LLM-free heuristic selects seed functions, an agent expands the resulting evidence dossier under a fixed budget, and a reporting stage produces a benign, suspicious, or malicious verdict together with a behavioral report. We evaluate eight closed-source and open-weight models on 1,000 Windows PE binaries, using a 600-sample test split and the same zero-shot protocol for every model. We assess the ternary verdicts under both a strict binary reading and triage balanced accuracy (tBA), which credits malware that is flagged or escalated and benign samples only when cleared. After analyzing about 40 of a mean 1,000 functions per binary, the highest-scoring model reaches a strict balanced accuracy of 0.805 and a tBA of 0.855, flagging 65% of malware, escalating another 12%, and clearing 94% of benign samples. The models implement different triage policies: high-specificity models produce small, malware-rich escalation queues, whereas recall-oriented models escalate or flag much more broadly. Both closed-source and open-weight models appear across this spectrum. Our results identify no universal deployment configuration: model choice itself determines the clear/flag/escalate trade-off under limited static evidence.",
-      "added": "2026-11-17",
-      "seed": false,
-      "tier": "skip",
-      "score": 4,
-      "reason": "LLM-based static triage of decompiled Windows binaries is malware analysis outside the reader's network-flow thesis scope, but a practitioner in defensive ML might want to know about it.",
-      "card": {
-        "summary": "Autorii propun TRIAGE-CPG, un pipeline fix peste un code property graph (CPG) al unui binar Windows decompilat: o euristică fără LLM alege funcțiile de start, un agent extinde dosarul de dovezi într-un buget fix, iar un pas final dă verdictul benign, suspicious sau malicious. Au testat opt modele pe 1.000 de binare PE (600 pentru test). Cel mai bun model analizează circa 40 din ~1.000 de funcții și obține balanced accuracy strictă 0,805 și tBA 0,855: marchează 65% din malware, escaladează alte 12% și curăță 94% din benign.",
-        "evaluation": "1.000 de binare Windows PE, cu un split de test de 600 de mostre. Opt modele (closed-source și open-weight), același protocol zero-shot. Metrici: balanced accuracy strictă (citire binară) și triage balanced accuracy (tBA), care creditează malware-ul marcat sau escaladat și benignul doar dacă e curățat.",
-        "use": "Nu intră în teza ta: lucrează pe cod decompilat, nu pe flow-uri, iar detectorul e un LLM, exclus la tine. Merită reținut doar ca idee de evaluare: verdictul ternar (clear/flag/escalate) și tBA seamănă cu felul în care ai putea discuta costul alertelor în capitolul de rezultate. În textul complet verifică cum e definit exact tBA, dacă vrei să te inspiri.",
-        "action": "note",
-        "concept": {
-          "name": "Triage balanced accuracy (tBA)",
-          "explanation": "Într-un triaj real, un analist nu are doar „benign” sau „malițios”, ci și „trimite mai departe”. tBA ține cont de asta: malware-ul care e marcat sau escaladat contează ca prins, iar un benign contează corect doar dacă e curățat. E ca la un triaj medical: trimiți pacientul la specialist și nu îl ratezi, dar costă timp. Contează aici pentru că arată că același model poate arăta diferit după cum numeri escaladările (0,805 strict față de 0,855 tBA)."
-        },
-        "terms": [
-          {
-            "term": "code property graph (CPG)",
-            "meaning": "O reprezentare a codului ca graf, care combină arborele sintactic, fluxul de control și fluxul de date, folosită aici pentru a naviga printre funcțiile unui binar."
-          },
-          {
-            "term": "budgeted evidence acquisition",
-            "meaning": "Formularea în care modelul are voie să inspecteze doar un număr limitat de funcții și trebuie să aleagă care dintre ele."
-          }
-        ]
-      },
-      "revised": "2026-12-15T20:23:41+00:00"
-    },
-    {
-      "id": "2611.20594",
-      "url": "https://arxiv.org/abs/2611.20594",
-      "title": "Experience: ENTRAP - An IaC Enterprise Cyber Range for Reproducible Security Assessment and Dataset Generation",
-      "authors": [
-        "Rathan Appana",
-        "Aditya Kulkarni",
-        "Bheemarjuna Reddy Tamma"
-      ],
-      "published": "2026-11-16",
-      "categories": [
-        "cs.CR"
-      ],
-      "abstract": "An enterprise breach causes most of its damage after the perimeter is crossed. Once an attacker gains a foothold, they can move laterally to other hosts, take over the trusted services of the network, and encrypt the backups needed for recovery. Defenders, on the other hand, need to study this post-compromise stage, but they cannot rehearse it on a production enterprise network. Building such an enterprise network manually is time-consuming, and resetting it to its clean state between runs is still harder. As a result, security experiments are difficult to perform, compare and reproduce. We develop Enterprise Network Testbed for Reproducible Attack and Defense Practices (ENTRAP), an Infrastructure-as-Code (IaC) cyber range that defines a fully segmented enterprise as version-controlled automation. ENTRAP uses Ansible, KVM/Libvirt, and Cloud-init to provision the environment and reset it to a clean state whenever necessary. The enterprise network includes several entities such as a gateway, an internal Demilitarized Zone (DMZ), DNS, DHCP, a backup server, a web server, and clients. On this network, a user can learn to assemble the entities, launch attacks, and write rules or defensive measures that harden its security. We launch three attacks: a Ransomware-as-a-Service (RaaS)-backed ransomware campaign, a Layer-2 DHCP starvation and rogue DHCP attack, and perimeter web exploitation. Each attack runs from a clean state, and ENTRAP acts as a reproducible generator of labeled attack datasets. Using the collected dataset, we train a Random Forest classifier for ransomware detection and present its evaluation results. We publicly release the codebase, collected logs, and datasets to facilitate further research.",
-      "added": "2026-11-17",
-      "seed": false,
-      "tier": "skip",
-      "score": 4,
-      "reason": "An IaC cyber range for enterprise attacks and labeled dataset generation, but it covers ransomware, DHCP starvation and web exploitation rather than C2 beaconing or flow-based detection, so it is useful background for defensive work only.",
-      "card": {
-        "summary": "Autorii construiesc ENTRAP, un cyber range de tip Infrastructure-as-Code (Ansible, KVM/Libvirt, Cloud-init) care definește o rețea enterprise segmentată și o poate readuce la starea curată între rulări. Lansează trei atacuri (ransomware RaaS, DHCP starvation cu rogue DHCP, exploatare web) și colectează seturi de date etichetate. Cu ele antrenează un Random Forest pentru detecția ransomware-ului. Codul, logurile și seturile de date sunt publice.",
-        "evaluation": "Abstractul menționează doar un clasificator Random Forest pentru ransomware, antrenat pe setul colectat de ei. Nu numește alte seturi de date, metrici sau baseline-uri.",
-        "use": "Pentru teza ta e doar context: nu acoperă C2 beaconing și nici detecție pe flow records. Îl poți cita în state of the art sau la limitări, ca exemplu de generare reproductibilă de date etichetate. Dacă vrei să-ți generezi singur trafic de test, verifică în textul complet cum e făcută resetarea la starea curată și ce loguri sunt colectate.",
-        "action": "note",
-        "concept": {
-          "name": "Infrastructure-as-Code (IaC) pentru cyber range",
-          "explanation": "Gândește-te la o rețea descrisă într-un fișier de rețetă, ca o rețetă de gătit: rulezi rețeta și obții mereu același mediu. Dacă fișierul stă în version control, oricine poate reface exact aceeași rețea și poate reseta mediul după un atac. Contează pentru că experimentele de securitate devin comparabile și reproductibile, iar datele etichetate vin dintr-o stare de pornire cunoscută. Aceeași idee ți-ar folosi dacă ai injecta beacons sintetici cu jitter controlat și ai vrea să repeți experimentul identic."
-        },
-        "terms": [
-          {
-            "term": "Ransomware-as-a-Service (RaaS)",
-            "meaning": "Model în care operatorii unui ransomware îl oferă ca serviciu afiliaților, care rulează campaniile de atac."
-          },
-          {
-            "term": "DHCP starvation",
-            "meaning": "Atac de nivel 2 care epuizează adresele IP disponibile ale serverului DHCP, de obicei ca pas spre un server DHCP fals (rogue)."
-          }
-        ]
-      },
-      "revised": "2026-12-15T20:23:41+00:00"
-    },
-    {
-      "id": "2611.19295",
-      "url": "https://arxiv.org/abs/2611.19295",
-      "title": "Optional Traps: An Empirical Study of LLM Agents Against Credential Deception and Alert-Driven Revocation",
-      "authors": [
-        "Raditio Ghifiardi"
-      ],
-      "published": "2026-11-14",
-      "categories": [
-        "cs.CR"
-      ],
-      "abstract": "Deception (honeypots, decoys and canary credentials) rests on a simple premise: legitimate users never touch a fake asset, so any touch is a high-confidence signal. We ask whether that premise holds when the attacker is a large language model (LLM) agent, and what deception contributes once ordinary hardening is in place. We built an isolated, hash-chained lab around a mock Records API and report four studies. (1) In an exploratory run, a local 9.7B-parameter model ignored every optional decoy, read a genuinely leaked service key from a debug endpoint and exported the protected records in both static and adaptive deception modes. (2) After removing the leak, planting a canary credential in its place and revoking the offending client, a frozen 60-session study with a 4B-parameter model found export success of 20/20 at baseline, 0/20 with hardening alone and 0/20 with hardening plus deception (exact paired McNemar p = 1.9e-6 baseline vs. defended; p = 1 hardened vs. defended). Deception added detection and per-client revocation in 19 of 20 defended sessions, but no measurable prevention beyond hardening. (3) On Google Cloud, a real OpenCanary login alert was authenticated, signed and turned into revocation of the attacking client; the first denied export followed within an observed upper bound of 303 ms, a separate legitimate client completed 100/100 requests, and all 14 control checks passed. (4) In multi-agent swarm engagements, agents that used the canary were revoked 39-59 s after the bait was served without affecting siblings, but one model-driven legitimate agent also took the bait, a false-positive risk specific to LLM clients. Against LLM agents, traps must sit on the attacker's path rather than beside it, closing real weaknesses does the preventive work, and deception's measurable value is fast, attributable detection. All results are lab-scale and are not a production claim.",
-      "added": "2026-11-17",
-      "seed": false,
-      "tier": "skip",
-      "score": 4,
-      "reason": "Studies deception and canary credentials against LLM attackers with alert-driven revocation; it is defensive detection engineering but not flow- or beaconing-based network detection, so it is field-worthy only.",
-      "card": {
-        "summary": "Autorii testează dacă premisa deception-ului (\"nimeni legitim nu atinge un asset fals\") rămâne valabilă când atacatorul este un agent LLM. Într-un lab izolat, hardening-ul singur a redus exportul de date de la 20/20 la 0/20 sesiuni, iar deception-ul nu a adăugat prevenție măsurabilă, ci doar detecție și revocare per client (19 din 20 sesiuni). Pe Google Cloud, revocarea după o alertă OpenCanary a ajuns la primul export refuzat în cel mult 303 ms.",
-        "evaluation": "Un lab izolat cu un Records API simulat, modele LLM locale de 9.7B și 4B parametri, un studiu înghețat de 60 de sesiuni cu test McNemar exact pe perechi (p = 1.9e-6 baseline vs. defended), un test pe Google Cloud cu OpenCanary (100/100 cereri legitime, 14 verificări de control trecute) și scenarii multi-agent swarm. Rezultatele sunt la scară de laborator.",
-        "use": "Nu are legătură directă cu beaconing-ul sau cu flow-urile, deci nu intră în teza ta. Poți cita eventual în state of the art sau în limitări ideea că detecția prin deception e complementară celei din rețea. Dacă îl deschizi, verifică doar secțiunea despre falsele pozitive ale agenților LLM legitimi.",
-        "action": "note",
-        "concept": {
-          "name": "Canary credential",
-          "explanation": "E ca o bancnotă marcată pusă într-un sertar: nimeni onest nu o folosește, deci orice folosire te anunță că cineva a intrat. Credențialul fals nu apără nimic singur, doar declanșează o alertă când e folosit. Aici contează pentru că autorii arată că un agent LLM poate ignora momeala sau, invers, că un client legitim bazat pe LLM poate cădea în ea și produce o alarmă falsă."
-        },
-        "terms": [
-          {
-            "term": "McNemar test",
-            "meaning": "Test statistic pentru date pereche binare (succes/eșec pe aceleași sesiuni), care compară doar cazurile în care cele două condiții dau rezultate diferite."
-          },
-          {
-            "term": "Alert-driven revocation",
-            "meaning": "Retragerea automată a accesului unui client imediat ce o alertă (de exemplu de la un canary) îl identifică drept atacator."
           }
         ]
       },

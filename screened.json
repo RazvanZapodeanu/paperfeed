@@ -3043,5 +3043,1258 @@
     "reason": "Operations research on inventory policy optimization with offline simulation; unrelated to network intrusion detection, C2 beaconing, or defensive security.",
     "tier": "skip",
     "score": 1
+  },
+  "2612.29372": {
+    "date": "2026-12-19",
+    "title": "Entropy-Weighted Window Coverage for Auditing Language Model Watermarks",
+    "reason": "Studies black-box attacks that evade LLM text watermarks by editing words, which is AI-model attack work with no network traffic or C2 detection content.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.29325": {
+    "date": "2026-12-19",
+    "title": "Negotiation-Based Attacks on Language Model Agents",
+    "reason": "An LLM-agent privacy attack in multi-turn negotiation says nothing about network traffic or C2 beaconing and falls under attacks on AI agents, which is skip.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.29300": {
+    "date": "2026-12-19",
+    "title": "Suppressed, Not Removed: Clean Mentions of a Trigger Raise the Poisoning Threshold but Leave the Backdoor Hidden",
+    "reason": "Studies backdoor data poisoning of language models, an attack on AI models that does not concern network traffic, so it falls under the skip tier.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.29270": {
+    "date": "2026-12-19",
+    "title": "Privacy-Preserving Stream Joins",
+    "reason": "Oblivious stream joins over encrypted data with access-pattern leakage are privacy-preserving systems work, unrelated to network C2 beaconing, traffic datasets, or detector evaluation, so the thesis would not cite it.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.29134": {
+    "date": "2026-12-19",
+    "title": "Zero-Budget Denoising for Optimizing Differentially Private Synthetic Data Generation",
+    "reason": "Differentially private synthetic text generation via denoising a noisy histogram is outside the reader's C2 beaconing and network-traffic focus; it is not about network traffic, malware, or flow-based detection.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.29095": {
+    "date": "2026-12-19",
+    "title": "Playing with Fire: A Systematic Study of Infrastructure-as-Code Security and its Ecosystem",
+    "reason": "Infrastructure-as-Code security and static taint analysis of Terraform fall under defensive security and code analysis, not network C2 beaconing, flow datasets or traffic detection, so the thesis does not need it, but a practitioner might want to hear about it.",
+    "tier": "field",
+    "score": 3
+  },
+  "2612.29076": {
+    "date": "2026-12-19",
+    "title": "Instruction Competition: Behavior-Guided Attention Signals for Hierarchy-Aware Prompt-Injection Detection",
+    "reason": "Prompt-injection detection inside LLM attention is an AI-model safety topic, not network traffic analysis, so it falls under the skip category.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.29063": {
+    "date": "2026-12-19",
+    "title": "CryptoBench-SC: A Benchmark for Verifiable Evaluation of Agents in Symmetric Cryptanalysis",
+    "reason": "A benchmark for evaluating LLM agents on symmetric cryptanalysis is about AI agent evaluation and cryptography, not network C2 beaconing or encrypted-traffic detection, so it falls outside the reader's thesis and defensive field interests.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.28960": {
+    "date": "2026-12-19",
+    "title": "Bless Me, for I Have OSINT: A Multi-Source Data Set of Bilingual Cybersecurity News Articles with LLM-Extracted Named Entities",
+    "reason": "A news-article NLP dataset with LLM-extracted entities; it has no network traffic, C2 detection, or flow-based evaluation relevant to the thesis, and is only marginally useful to a practitioner.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.28856": {
+    "date": "2026-12-19",
+    "title": "ZK-Bind: Stealing-Resistant Zero-Knowledge Watermarking for Large Language Models",
+    "reason": "Covers LLM text watermarking with zero-knowledge proofs, which has no bearing on network traffic, C2 beaconing or flow-based detection.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.28787": {
+    "date": "2026-12-19",
+    "title": "Black-Box Parameter Recovery of Multilayer Transformers in FP16: Attack on Pythia-14M",
+    "reason": "Black-box parameter extraction attack on Transformer weights under FP16 inference is about attacks on AI models, not network traffic, so it falls under skip.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.28785": {
+    "date": "2026-12-19",
+    "title": "UCFX: Effects and Handlers for Universal Composability",
+    "reason": "A typed language for specifying UC cryptographic protocols via effect handlers; it is about formal methods for cryptography, not network C2 detection, datasets, or evaluation of traffic detectors.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.28778": {
+    "date": "2026-12-19",
+    "title": "Weights Aren not Enough: Weight-Space LoRA Backdoor Detection Measures Training Distribution, Not Backdoors",
+    "reason": "Studies backdoors in LoRA adapters for ML models, which falls under the skip category of attacks on AI models rather than network traffic detection.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.28757": {
+    "date": "2026-12-19",
+    "title": "VLMVaccine: A Defense Against Jailbreak Attacks on Vision-Language Models Preserving Legitimate Functionality and Inference Efficiency",
+    "reason": "Defense against jailbreaks on vision-language models is an AI-safety topic about attacks on AI models, which the reader's skip tier explicitly excludes.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.28701": {
+    "date": "2026-12-19",
+    "title": "SIFT: Spatio-Temporal Poisoning Defense for Heterogeneous Federated Learning",
+    "reason": "Federated learning poisoning defense on Non-IID gradients is an ML-security topic outside the reader's network-traffic C2 detection thesis and not a practitioner defensive-security topic.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.28644": {
+    "date": "2026-12-19",
+    "title": "MetaGrail: An Agent Guardrail via Meta-Reasoning over Meta-Knowledge",
+    "reason": "An LLM agent tool-call guardrail for prompt-injection-style risks is AI-safety work with no network traffic, C2, or flow-based detection content, so it falls under skip.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.28569": {
+    "date": "2026-12-19",
+    "title": "CapProof: Proof-Carrying Authorization for Stateful Tool-Using Agents",
+    "reason": "Authorization layer for LLM tool-using agents (capabilities, proof verification), which is about AI agent security rather than network traffic, C2 beaconing, or flow-based detection.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.28412": {
+    "date": "2026-12-19",
+    "title": "Introducing SHARP: Autonomous, Host-Agnostic Behavioural Detection from Raw Endpoint Telemetry",
+    "reason": "LLM-driven generation of behavioural detection rules from endpoint telemetry is detection engineering and SOC automation, useful background for defensive work but not for the flow-based beaconing thesis.",
+    "tier": "field",
+    "score": 5
+  },
+  "2612.28407": {
+    "date": "2026-12-19",
+    "title": "A McEliece cryptosystem supported by non-linear skew polynomials",
+    "reason": "Post-quantum code-based cryptography on skew polynomial Goppa codes; unrelated to network traffic, C2 detection, or defensive ML.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.28362": {
+    "date": "2026-12-19",
+    "title": "Hidden Malicious Behaviors in Intent-to-Transaction Agents",
+    "reason": "Studies backdoored and preference-biased LLM agents for on-chain transactions, which is attacks on AI models with no network traffic or C2 detection content, so it falls under skip.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.28331": {
+    "date": "2026-12-19",
+    "title": "Paired int8 Secure Aggregation for Blockchain-Auditable BLE Federated Learning",
+    "reason": "Secure aggregation for TinyML federated learning over BLE with blockchain provenance is outside the thesis's C2 beaconing and network-traffic detection scope, and not a practitioner defensive topic.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.28317": {
+    "date": "2026-12-19",
+    "title": "SoK: The Role of Metadata Recovery for Stripped Monolithic Firmware",
+    "reason": "Firmware metadata recovery for stripped binaries is unrelated to network C2 beaconing, flow-based detection, or traffic datasets, so it is not relevant to the thesis or defensive traffic work.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.28307": {
+    "date": "2026-12-19",
+    "title": "Improved Consistent Release of Hierarchical Counts",
+    "reason": "Differentially private consistent hierarchical count release is a privacy-preserving statistics method with no network C2 or anomaly-detection relevance, so it falls outside the reader's thesis and defensive ML interests.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.28210": {
+    "date": "2026-12-19",
+    "title": "Measuring the Network Cost of Post-Quantum Signatures in Bitcoin Core",
+    "reason": "Post-quantum signature size and Bitcoin network cost is unrelated to C2 beaconing, flow-based detection, or defensive ML, so it falls outside every thesis topic and offers nothing a practitioner in defensive security needs.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.28184": {
+    "date": "2026-12-19",
+    "title": "IT-RAP: Image Transformation-Robust Adversarial Perturbation for Deepfake Defense Through Reinforcement Learning",
+    "reason": "Adversarial perturbations to defend images against Deepfakes via deep reinforcement learning is unrelated to network C2 beaconing, botnet flow detection, or encrypted traffic analysis, so it falls outside the thesis and is not a useful field paper for this reader.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.28163": {
+    "date": "2026-12-19",
+    "title": "BehaveFL: Behavior-Aware Safety Aggregation for Federated LoRA Fine-Tuning at the Edge",
+    "reason": "Federated LoRA safety poisoning of LLMs is about attacks on AI models and AI safety alignment, which the reader's skip tier explicitly excludes, with no network traffic relevance.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.28153": {
+    "date": "2026-12-19",
+    "title": "LLM-Based Automated Penetration Testing",
+    "reason": "LLM-driven automated pentesting benchmark; it is offensive work about LLM agents with no network-traffic or C2 detection angle, and the reader's thesis is ML-based C2 beaconing detection, so it fits neither thesis nor field.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.28113": {
+    "date": "2026-12-19",
+    "title": "A Few Experts Suffice: Near-Optimal (Private) Online Learning with Limited Subscriptions",
+    "reason": "Pure theory on online learning with expert advice and differential privacy regret bounds; no network traffic, C2 detection, datasets, or defensive-security relevance, so it falls under skip.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.28090": {
+    "date": "2026-12-19",
+    "title": "Structure and Complexity of Optimal Locally Private Channels for M-ary Hypothesis Testing",
+    "reason": "Theoretical work on optimal locally private channels for M-ary hypothesis testing; it is not about network traffic, C2 beaconing, malware detection, datasets, or detector evaluation, so it falls outside the reader's thesis and defensive-practice interests.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.28039": {
+    "date": "2026-12-19",
+    "title": "When Is Context Reuse Worthwhile in Collaborative LLM Workflows?",
+    "reason": "About LLM prompt-prefix reuse efficiency and answer quality, which is unrelated to network C2 beaconing, flow-based detection, or defensive security.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.28030": {
+    "date": "2026-12-19",
+    "title": "AdvCoT: Jailbreaking LLMs through Reasoning Trajectory Hijacking",
+    "reason": "LLM jailbreaking via reasoning trajectories is an attack on AI models with no network-traffic relevance, which the skip tier explicitly covers.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.28020": {
+    "date": "2026-12-19",
+    "title": "Hercules' Rebuke: Mission-Scoped Runtime Monitoring for LLM Agents",
+    "reason": "Runtime authorization for LLM agents against prompt injection is an AI-agent safety topic, not network C2 beaconing or flow-based detection, so it falls under skip.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.27974": {
+    "date": "2026-12-19",
+    "title": "Data-Free Backdoor Attack against Split Learning",
+    "reason": "A data-free backdoor attack on split-learning neural networks is an attack on AI models, which the reader's scope explicitly excludes, and it has no network-traffic detection content.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.27884": {
+    "date": "2026-12-19",
+    "title": "NebulaGuard: A Unified Content-Safety and Action-Risk Guardrail for Mobile GUI Agents",
+    "reason": "Guardrail for mobile GUI agents using LLM-style content and action-risk classification; it does not concern network traffic, C2 beaconing, or flow-based detection.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.27877": {
+    "date": "2026-12-19",
+    "title": "CyberTempt: Measuring Whether Agents Exploit Software Vulnerabilities as Shortcuts on Benign Operational Tasks",
+    "reason": "Studies LLM agent misbehavior in benchmarks (shortcut exploitation), which is AI safety and agent evaluation rather than network traffic detection, C2 or defensive ML the reader needs.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.27850": {
+    "date": "2026-12-19",
+    "title": "Breaking the Harness Ceiling: Formalizing Crash Capabilities with API Recomposition",
+    "reason": "Memory-safety crash triage via API recomposition in C/C++ libraries has no network traffic, C2, or ML-detection content relevant to the thesis or defensive ML work.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.27818": {
+    "date": "2026-12-19",
+    "title": "FlexShark: Maliciously Secure Mixed-Bitwidth Transformer Inference with Efficient Modulus Conversion",
+    "reason": "Maliciously secure 2PC for transformer inference is cryptography and privacy-preserving ML, outside the reader's network-traffic C2 detection thesis and not a defensive practitioner topic.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.27817": {
+    "date": "2026-12-19",
+    "title": "BevoDB: Subsecond Private Information Retrieval on Multi-Terabyte Databases Without GPUs or Client Hints",
+    "reason": "Cryptographic private information retrieval system for databases; unrelated to network C2 beaconing, flow-based detection, or evaluation of detectors, so it falls outside the reader's defensive ML thesis and field interests.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.27806": {
+    "date": "2026-12-19",
+    "title": "Loghub-3.0: A Large-Scale SWE-Aligned Observability Benchmark for Agentic Cloud Systems",
+    "reason": "A cloud observability benchmark for quiet authorization CVEs in agentic systems. It is useful context on detector evaluation and telemetry gaps, but it does not cover C2 beaconing or flow-based botnet detection, so it fits the field tier.",
+    "tier": "field",
+    "score": 4
+  },
+  "2612.27785": {
+    "date": "2026-12-19",
+    "title": "Your Cache Leaves a Trail: Prompt Leakage through CPU-GPU KV-Cache Management",
+    "reason": "Side-channel prompt leakage via LLM KV-cache offloading is an AI-model privacy attack outside the reader's network C2 beaconing scope, so it belongs to skip.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.27733": {
+    "date": "2026-12-19",
+    "title": "Availability Is Not Authorization: Unauthorized Entitlement Consumption in Agentic Commerce",
+    "reason": "Agentic shopping agents misusing entitlements is an LLM-agent authorization topic, not C2 beaconing, botnet, encrypted traffic or network anomaly detection; it belongs to skip.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.27719": {
+    "date": "2026-12-19",
+    "title": "Post-hoc, Source-agnostic Image Watermarking Robust Against Next-frame Prediction Attack",
+    "reason": "Image watermarking against generative removal attacks is unrelated to network traffic, C2 beaconing, or flow-based detection, so it is outside the reader's defensive ML focus.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.27691": {
+    "date": "2026-12-19",
+    "title": "The K2 Mystery on KRYPTOS",
+    "reason": "A cryptanalysis paper on Kryptos K2 letter-omission readings and design-versus-chance probabilities is a historical puzzle study, not about network C2 beaconing, flow detection, or ML evaluation, so it has no use for the thesis or defensive practice.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.27678": {
+    "date": "2026-12-19",
+    "title": "Did My Agent Email the Right Person? Auditing Recipients in Redacted Agent Logs",
+    "reason": "Concerns auditing LLM agent email recipients in redacted logs, not network flows, C2 beaconing, or unsupervised detection on traffic, so it has little use for the thesis or defensive network work.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.27649": {
+    "date": "2026-12-19",
+    "title": "Energy-Efficient LLM-Based Decompilation via a Two-Stage Pipeline on Constrained Hardware",
+    "reason": "LLM-based decompilation of binaries is reverse engineering with no network traffic, C2, or anomaly detection content, so it fits neither the thesis nor the defensive field tier.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.27625": {
+    "date": "2026-12-19",
+    "title": "A safe-outputs gateway for fast, online analysis of sensitive data",
+    "reason": "Statistical disclosure control gateway for trusted research environments is about privacy-preserving data release, not network C2 detection or flow analysis; outside the thesis and of little practitioner interest for defensive ML.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.27592": {
+    "date": "2026-12-19",
+    "title": "Breaking SEAtS: A Security Analysis of a Commercial Attendance System",
+    "reason": "A security analysis of a university attendance platform's APIs and fraud, with no network C2, beaconing, flow-based detection, or defensive ML content.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.27584": {
+    "date": "2026-12-19",
+    "title": "SysWeaver: Mining User-space Utilities for Kernel Fuzzing",
+    "reason": "Kernel fuzzing via LLM-synthesized harnesses is unrelated to network C2 beaconing, botnet detection, or traffic-based anomaly detection, so it falls outside the reader's thesis and is not a defensive network-ML topic worth a field card.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.27553": {
+    "date": "2026-12-19",
+    "title": "Who Leads Next, and When? Adaptive Leader Management in BFT Data Management Systems",
+    "reason": "Adaptive leader management in BFT consensus for data management systems is about distributed consensus performance, not network traffic, C2 beaconing, or intrusion detection, so it falls outside the reader's thesis and defensive ML interests.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.27544": {
+    "date": "2026-12-19",
+    "title": "Arma: a high-performance BFT ordering service for Chaguar",
+    "reason": "A BFT ordering service for the Hyperledger Fabric/Chaguar blockchain, with throughput benchmarks; it is about distributed ledger systems, not C2 detection, datasets, or defensive ML.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.27538": {
+    "date": "2026-12-19",
+    "title": "What Did You Retrieve? Recovering Query Routing from Shared RAG Vector Indices",
+    "reason": "Microarchitectural Flush+Reload side channel on shared RAG vector indices; it says nothing about network traffic, C2 beaconing, or flow-based detection, so it is outside the reader's scope.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.27152": {
+    "date": "2026-12-19",
+    "title": "The Synchronic Web: Version 2",
+    "reason": "Proposes a web architecture for portable, verifiable digital state; it has no link to network traffic, C2 detection, or anomaly detection.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.27116": {
+    "date": "2026-12-19",
+    "title": "PathMark: Structured Encoding and Two-Stage List Decoding for Multi-Bit LLM Watermarking",
+    "reason": "Multi-bit watermarking for LLM source tracing is an AI-model security topic outside the reader's C2 beaconing network-detection thesis and not a defensive network practice.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.27096": {
+    "date": "2026-12-19",
+    "title": "CyberMaze: Automatically Crafting Multi-Host CTF Scenarios for AI Agents",
+    "reason": "Offensive LLM pentesting-agent benchmark that says nothing about how attacks look on the network, so it falls under the skip criteria.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.27093": {
+    "date": "2026-12-19",
+    "title": "When Encryption Falls: Information-Theoretic Containment of Self-Replicating AI",
+    "reason": "Theoretical containment of self-replicating AI via information-theoretic gates and reset schedules; not about network C2 beaconing, encrypted traffic detection, or datasets, and falls under AI-safety/cryptography skip categories.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.26891": {
+    "date": "2026-12-19",
+    "title": "Do Bitcoin Holders Move Quantum-Exposed Coins? Evidence from Key-Level Exposure and Flows, 2009-2026",
+    "reason": "Blockchain economics and quantum-exposure of Bitcoin keys, unrelated to network traffic, C2 detection, or defensive ML.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.26858": {
+    "date": "2026-12-19",
+    "title": "Control Protocols for Mitigating Covert Malicious Fine-tuning Attacks from Internally Deployed Agents",
+    "reason": "Studies AI-agent sabotage and covert fine-tuning of models (backdoors, secret loyalties) under AI control monitors, which falls under the excluded AI safety and attacks-on-AI-models category with no network-traffic relevance.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.26854": {
+    "date": "2026-12-19",
+    "title": "Malicious Thoughts: Compiling Malware into Language Models without Training",
+    "reason": "Attack on AI model weights (backdoored checkpoints) rather than network-level detection of C2 beaconing or flow-based malware analysis, which places it in the excluded AI-attack category.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.26821": {
+    "date": "2026-12-19",
+    "title": "Triptych: Benchmarking LLM Agents on RTL Bugs with Linked Root Causes, Assertions, and Stimuli",
+    "reason": "LLM agents for RTL hardware debugging and verification is unrelated to network C2 detection, flow analysis, or defensive security work.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.26774": {
+    "date": "2026-12-19",
+    "title": "SCAMBRIDGE: Bridging Language Models and Humans in Scam Detection through Psychological Techniques",
+    "reason": "Scam message detection with small language models and user-facing explanations is outside the reader's network-traffic C2 beaconing thesis and not about flows, graphs, or encrypted traffic; it is at most useful context for defensive ML.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.26769": {
+    "date": "2026-12-19",
+    "title": "Rethinking $\\mathsf{r}\\text{-}\\mathsf{PKP}$: a New Formulation for the Relaxed Permuted Kernel Problem",
+    "reason": "Cryptanalysis of a post-quantum signature assumption (relaxed PKP) with no network traffic, C2, or defensive ML relevance; skip.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.26703": {
+    "date": "2026-12-19",
+    "title": "Building Better WebAssembly Decompilers with Large Language Models",
+    "reason": "WebAssembly decompilation with LLMs is about reverse engineering modules, not network traffic, C2 beaconing, or flow-based detection, so it has no bearing on the thesis.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.26660": {
+    "date": "2026-12-19",
+    "title": "AgentTrickster: Adaptive Issue Generation for Vulnerability Induction Through Coding Agents",
+    "reason": "Offensive work on prompting coding agents to write vulnerable code; it concerns attacks on AI tools and says nothing about network traffic, C2 beaconing, or flow-based detection.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.26650": {
+    "date": "2026-12-19",
+    "title": "Hopper++: LLM-driven Hybrid Library Fuzzing",
+    "reason": "LLM-driven library fuzzing for API sequences is software security testing unrelated to network traffic, C2 beaconing, or flow-based detection, so it is outside the thesis and at most of marginal practitioner interest.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.27299": {
+    "date": "2026-12-19",
+    "title": "A Direct Construction of Binary Ring FCSRs with Given Connection Integers",
+    "reason": "Pure cryptographic-register construction (FCSR ring design for stream ciphers and hash functions) with no network traffic, C2 beaconing, anomaly detection, or defensive ML content, so it falls outside every thesis and field criterion.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.26615": {
+    "date": "2026-12-19",
+    "title": "Beyond KV Isolation: Cross-Tenant Leakage from Shared Speculative Corpora in LLM Serving",
+    "reason": "Cross-tenant leakage through speculative decoding caches in LLM serving is an AI-infrastructure side channel, unrelated to network C2 beaconing, flow-based detection, or traffic datasets.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.26575": {
+    "date": "2026-12-19",
+    "title": "An Absorbing Problem: Second-Order Key Recovery from the Masked Keccak Absorption of a Unified ML-KEM/ML-DSA FPGA Implementation",
+    "reason": "A side-channel key-recovery attack on masked ML-KEM/ML-DSA FPGA hardware has no network traffic, C2 beaconing, or flow-based detection content, so it is outside the reader's thesis and of little practical use to them.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.27258": {
+    "date": "2026-12-19",
+    "title": "Understudy: Training-Free IP Protection for Text-to-Image Generation by Reference-Based Early Audit and Escalating Repair",
+    "reason": "Text-to-image copyright protection is unrelated to network traffic, C2 beaconing, or flow-based anomaly detection.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.26404": {
+    "date": "2026-12-19",
+    "title": "Leakage Containment by Typing",
+    "reason": "Formal type system for speculative-execution microarchitectural leakage in compiled code; no network traffic, C2, or detection content relevant to the reader's defensive ML work.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.26319": {
+    "date": "2026-12-19",
+    "title": "Factor Reuse Leaks: Recovering TEE-Shielded Models from Obfuscated Weights",
+    "reason": "Attacks on TEE-shielded LLM weight masks are model-weight privacy work with no network traffic, C2, or malware detection content, so it falls outside the thesis and defensive-practitioner scope.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.26296": {
+    "date": "2026-12-19",
+    "title": "Cross-Client Skill Poisoning in Federated Agent Systems",
+    "reason": "Attack on federated LLM agent skill libraries; it concerns AI-system poisoning rather than network traffic, C2 beaconing, or flow-based detection, so it falls under excluded AI-model attacks.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.26294": {
+    "date": "2026-12-19",
+    "title": "An Ontology-Guided Policy Compiler for Verifiable Agentic Security Operations",
+    "reason": "Covers policy-to-task compilation for agentic asset-register compliance, not network traffic detection, C2 beaconing, or flow-based ML, so it is outside the thesis and only loosely touches SOC automation.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.26283": {
+    "date": "2026-12-19",
+    "title": "Reward is All You Need for Adversarial Evaluation and Hardening of Agentic AI Systems",
+    "reason": "Paper is about adversarial prompt optimization and hardening of agentic AI with RL, i.e. attacks on AI models, which the reader's skip tier explicitly excludes.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.26276": {
+    "date": "2026-12-19",
+    "title": "Automated derivation of FAIR cyber risk scenarios through ontology mapping",
+    "reason": "Cyber risk quantification with FAIR scenario derivation via ontologies is a governance/risk analysis topic, not network C2 detection, datasets, or traffic-based evaluation, so it is not useful for the thesis and only marginally for defensive practice.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.26154": {
+    "date": "2026-12-19",
+    "title": "SoK: A Claim-Level Evidence Map of LLM-Assisted Vulnerability Discovery and Its Transfer Limits",
+    "reason": "Studies LLM-assisted software vulnerability discovery with no network traffic, C2 beaconing, or flow-based detection, so it falls outside the thesis and is not a practitioner paper for this reader.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.26127": {
+    "date": "2026-12-19",
+    "title": "Delegation Is the Attack Surface: Indirect Prompt Injection as Forgery in Coding Agents",
+    "reason": "Indirect prompt injection against coding agents is an attack on AI models, which the skip tier explicitly excludes, and it says nothing about network traffic or C2 detection.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.26080": {
+    "date": "2026-12-19",
+    "title": "Aggregate Calibration Hides Oversight-Signal Forging in Confidence-Gated LLM Permission Systems",
+    "reason": "Studies poisoning attacks on LLM permission predictors and confidence gates, which is attacks on AI models rather than network-level detection, so it falls under skip.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.26068": {
+    "date": "2026-12-19",
+    "title": "A Network Calculus Framework for Worst-Case Adversarial Defense Guarantees in Lightweight Network Intrusion Detection Systems",
+    "reason": "Theoretical network-calculus bounds and adaptive thresholds against adversarial evasion of ML NIDS; it doesn't address C2 beaconing, unsupervised flow or graph detection, or dataset evaluation the thesis needs.",
+    "tier": "skip",
+    "score": 3
+  },
+  "2612.26065": {
+    "date": "2026-12-19",
+    "title": "Bit-Exact INT8 Requantization with Sparse Corrections",
+    "reason": "Studies bit-exact INT8 requantization arithmetic for quantized neural networks and zero-knowledge circuits, which has no connection to network traffic, C2 beaconing, or flow-based detection.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.26063": {
+    "date": "2026-12-19",
+    "title": "LeakChain: Detecting Sensitive Data Leakage Across Distributed Serverless Applications",
+    "reason": "Static taint analysis of serverless application code and IaC misconfigurations is application security with no network traffic, flows, or ML-based detection, so it does not fit the thesis or a practitioner's network-defense reading.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.25989": {
+    "date": "2026-12-19",
+    "title": "Catch the Ghost: The Analysis Integrity Framework for Multi-Layer Verification of AI-Generated Threat Intelligence",
+    "reason": "Verifies LLM-generated CTI reports rather than network traffic, so it has little bearing on the thesis, but a practitioner using AI in SOC workflows might want to know about it.",
+    "tier": "field",
+    "score": 3
+  },
+  "2612.25954": {
+    "date": "2026-12-19",
+    "title": "Resource Accounting for AI Verification: A Model of Memory and Link Exhaustion",
+    "reason": "Studies timed memory and link challenges for verifying AI accelerator compute, which is compute governance rather than network C2 detection, flow analysis, or defensive practice.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.25906": {
+    "date": "2026-12-19",
+    "title": "Linking IoT Malware Binaries to Their Network Traffic: Leak-Free Contrastive Embeddings for Attribution and Robust Detection",
+    "reason": "Its core is binary-to-traffic linking with a code language model, which is outside the reader's beaconing and unsupervised-flow scope, though its leak-free evaluation protocol is useful context.",
+    "tier": "field",
+    "score": 5
+  },
+  "2612.25886": {
+    "date": "2026-12-19",
+    "title": "Pre-Q-Day Watch: A Daily Web Tracker for the Post-Quantum Transition After Early AI-Driven Cryptographic Warnings",
+    "reason": "Measures post-quantum TLS migration and CA key exposure on websites, which has no link to C2 beaconing, flow-based detection, or encrypted malware traffic for the thesis.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.25819": {
+    "date": "2026-12-19",
+    "title": "Turning a disability into an advantage: Zero-effort glycemic authentication for individuals with diabetes",
+    "reason": "Biometric authentication from glucose and insulin device data is unrelated to network C2 beaconing, botnet detection, or traffic analysis, so it falls outside the reader's defensive ML network-security focus.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.25781": {
+    "date": "2026-12-19",
+    "title": "Sensitive Data Retrieval and Transfer in Agents: The Role of Additional Tool Parameters",
+    "reason": "Studies LLM agent tool-schema manipulation and sensitive data leakage, an attack on AI agents with no network-traffic or C2 detection angle, so it falls under the skip category.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.25747": {
+    "date": "2026-12-19",
+    "title": "Tcell: Mitigating Harmful Fine-tuning for Large Language Models via Gradient Alignment",
+    "reason": "Paper on defending LLMs against harmful fine-tuning via gradient alignment concerns attacks on AI models and AI safety, which the reader's skip tier explicitly excludes.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.25737": {
+    "date": "2026-12-19",
+    "title": "Quantum-Assisted Session Authentication in Quantum-Augmented Networks",
+    "reason": "A quantum-cryptography session-token construction using privacy amplification and MAC confirmation; not about network C2 beaconing, flow-based detection, or encrypted malware traffic, so it has no bearing on the thesis or defensive field work.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.25731": {
+    "date": "2026-12-19",
+    "title": "O-MoE: Oblivious Mixture-of-Experts in Confidential LLM Inference",
+    "reason": "Oblivious LLM inference for confidential computing is about hiding memory access patterns from the host, which is unrelated to network C2 beaconing detection or defensive traffic analysis.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.25697": {
+    "date": "2026-12-19",
+    "title": "Claimed Fixed, Merged, but Verified? The Verification Gap in Security Review of Agent-Authored Pull Requests",
+    "reason": "Studies code review of agent-authored security pull requests, which is not network traffic, C2 detection, flow-based ML, or datasets the thesis needs, so it is not worth a card.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.25659": {
+    "date": "2026-12-19",
+    "title": "HPPK KEM and the Lattice Reconstitution Attack",
+    "reason": "A cryptanalysis of a post-quantum KEM's knapsack structure; cryptography is explicitly skip, with no network-traffic or detection relevance.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.25601": {
+    "date": "2026-12-19",
+    "title": "AgentOrdeal: A Reproducible Benchmark for Security Evaluation of Autonomous AI Agents",
+    "reason": "Benchmarks security of LLM agents via scenario batteries and LLM replays, which is AI-model security rather than network traffic detection, so it is outside the thesis and not a defensive-ML practitioner topic.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.25579": {
+    "date": "2026-12-19",
+    "title": "SafeServe: Securing LLM Agents via Introspective Serving",
+    "reason": "Covers LLM agent prompt-injection guardrails and serving-engine internals, which is AI safety rather than network traffic detection or defensive work a practitioner in this reader's area would need.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.25565": {
+    "date": "2026-12-19",
+    "title": "Quantum Position-Verification in the Plane",
+    "reason": "Quantum position-based cryptography security proof in the plane; relates to quantum cryptography theory, not network C2 detection, ML, or defensive security.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.25530": {
+    "date": "2026-12-19",
+    "title": "LockStep: Detecting Low-Rate Backdoor Poisoning in Code Models from Training Dynamics",
+    "reason": "Backdoor poisoning defense for neural code models is an attack-on-AI-models topic, not network traffic or C2 detection, so it falls under skip.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.25497": {
+    "date": "2026-12-19",
+    "title": "Lost in Traversals: Uncontrolled Resource Consumption in the Wild",
+    "reason": "Studies resource-exhaustion DoS in structured-input loaders via static analysis and fuzzing; it is application vulnerability research, not network traffic or C2 detection, so only a practitioner-level field card fits.",
+    "tier": "field",
+    "score": 3
+  },
+  "2612.25475": {
+    "date": "2026-12-19",
+    "title": "Agentic Red-Teaming for Cyber Fraud Defense: Adversarial Simulation with LLM-Driven Adaptation",
+    "reason": "LLM agents red-teaming a synthetic account-takeover banking environment has no network traffic, C2 beaconing, or flow-based detection, so it is not useful for the thesis or practitioner network defence.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.25451": {
+    "date": "2026-12-19",
+    "title": "ATTRACK: Attribution-based Taint Tracking with Provable Bounds for Agent Security",
+    "reason": "A defence against prompt injection in LLM agents is AI safety work, not network traffic analysis, so it falls under the skip tier.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.25447": {
+    "date": "2026-12-19",
+    "title": "Who Holds the Guardrails? Measuring Safety-Control Provenance in Publicly Exposed Generative AI",
+    "reason": "Internet-wide measurement of exposed self-hosted generative AI deployments is outside the reader's C2 beaconing and network-flow detection focus; at most a practitioner context read, so field at best, and its child-safety and model-safety framing leans toward skip.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.25435": {
+    "date": "2026-12-19",
+    "title": "Agent Identity Fabric (AIF): A Distributed Trust Architecture for Agentic AI",
+    "reason": "Authorization and identity architecture for AI agent tool calls, not network traffic analysis, C2 beaconing, or encrypted malware detection; the reader's thesis scope excludes it and it is not a practitioner-facing defensive detection paper.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.25424": {
+    "date": "2026-12-19",
+    "title": "Auditing Backdoors in Quantum Learning Models with Queries and State Copies",
+    "reason": "Quantum learning backdoor auditing with cryptographic and quantum-state arguments is outside the reader's classical network C2 beaconing and flow-based detection focus and not defensive ML for network traffic.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.25397": {
+    "date": "2026-12-19",
+    "title": "The Name Is Not the Tool: Measuring Stale Authority in the Model Context Protocol",
+    "reason": "Studies stale user approvals for MCP tool definitions in AI agent hosts, which is application-layer agent security with no network traffic, C2 detection, or ML-based detection relevance to this reader.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.25377": {
+    "date": "2026-12-19",
+    "title": "Complementary Internal Responses for Input-Level Backdoor Detection in Text-to-Image Diffusion Models",
+    "reason": "Backdoor attacks on text-to-image diffusion models target generative models, which falls under AI model attacks and is outside the reader's network-traffic C2 beaconing focus; at most it is marginal context.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.25355": {
+    "date": "2026-12-19",
+    "title": "Defining Software Development Pipeline Code Attacks",
+    "reason": "Concerns software supply-chain and CI/CD pipeline attacks, which are not network traffic detection, C2 beaconing, or flow-based ML, so it falls outside the thesis and is at most marginally useful as field context.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.25038": {
+    "date": "2026-12-19",
+    "title": "Multi-Agent Zero Trust Framework for Cyber Attacks Detection and Mitigation",
+    "reason": "LLM-agent zero-trust framework on IoBT session telemetry, with LLMs as the detectors. It falls outside the thesis's flow-based, non-LLM scope and offers little for a practitioner.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.27492": {
+    "date": "2026-12-19",
+    "title": "Algorithmic Stability of LTL Safety Specification Mining for LLM Agent Runtime Monitors",
+    "reason": "Studies LTL specification mining for runtime monitors of LLM agents against prompt-injection attacks, which falls under the skip tier's AI-safety and prompt-injection exclusion and has no network C2 or flow-based detection content.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.27495": {
+    "date": "2026-12-19",
+    "title": "Structured-Edit Backdoors on Event Extraction: Inverting Time, Dropping Arguments, and a Task-Structure Defense",
+    "reason": "Backdoor attack and defense on NLP temporal-relation extraction is an attack on AI models, explicitly out of scope and unrelated to network traffic.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.24947": {
+    "date": "2026-12-19",
+    "title": "Adaptive Agents Under Layered Defenses: A Live Empirical Study of Cyber Attacks, Detection, and Investigation",
+    "reason": "A live study of LLM-agent attacks and host-level provenance detection in containers, which is useful defensive context but not network-flow C2 beaconing or encrypted-traffic detection for the thesis.",
+    "tier": "field",
+    "score": 6
+  },
+  "2612.24760": {
+    "date": "2026-12-19",
+    "title": "Revisiting Optimal Selfish Mining: Revenue Bounds and Optimal Stationary Policies",
+    "reason": "Theoretical blockchain incentive analysis of selfish mining MDP truncations, which is blockchain/cryptoeconomics outside the reader's network-traffic C2 and anomaly-detection scope.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.24715": {
+    "date": "2026-12-19",
+    "title": "Confidence-Routed Cascades From Encoders to Large Language Models for Fast Detection of Unsafe and Jailbreak Prompts",
+    "reason": "Concerns LLM jailbreak and unsafe-prompt guardrails with an encoder cascade, which falls under AI-model attack and safety work outside the reader's network-traffic C2 focus, so it is skipped.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.24681": {
+    "date": "2026-12-19",
+    "title": "A Blockchain-Based Confidentiality-Preserving Electronic Voting System, with Negligible-Knowledge Verification",
+    "reason": "Blockchain e-voting with homomorphic encryption is unrelated to network C2 beaconing, flow-based detection, or traffic anomaly detection, and falls under the skip tier.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.24620": {
+    "date": "2026-12-19",
+    "title": "An ECG-based Biometric Authentication System using Deep Learning",
+    "reason": "ECG biometric authentication with deep learning is unrelated to network C2 beaconing, flow analysis, or malware traffic detection, so it has no thesis use.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.24596": {
+    "date": "2026-12-19",
+    "title": "ZK-HMC: Certifying Sequential Circuit Safety in Zero Knowledge",
+    "reason": "Zero-knowledge hardware model checking for proprietary circuits is cryptography and hardware verification, with no link to network traffic, C2 detection, or ML-based defense.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.24592": {
+    "date": "2026-12-19",
+    "title": "Securing Private 5G: Subscriber-Attributed Threat Detection and Response in Public Network Integrated Non-Public Networks",
+    "reason": "Network-side 5G threat detection and response with metadata-only detectors is relevant to defensive practice, but it targets port scans and subscriber attribution rather than C2 beaconing or the thesis's flow-based methods.",
+    "tier": "field",
+    "score": 4
+  },
+  "2612.24450": {
+    "date": "2026-12-19",
+    "title": "PairLens: Uncloaking the Secret Representation Space of Linearly Obfuscated LLMs",
+    "reason": "Attack on privacy of outsourced LLM inference via hidden-state obfuscation; not network traffic analysis, C2 beaconing, or malware detection, so it falls under the skip category.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.24445": {
+    "date": "2026-12-19",
+    "title": "Akvan: An AI Worm with no Off Switch - and No Clear Way to Find One",
+    "reason": "Offensive LLM-worm design and containment-evasion work with no network-level detection, C2 beaconing, or flow-based evaluation relevant to the thesis.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.24427": {
+    "date": "2026-12-19",
+    "title": "From Natural-Language Questions to Auditable Packet Evidence with an Agentic LLM",
+    "reason": "An LLM-driven packet-analysis assistant with a five-question Nmap evaluation is SOC-automation adjacent but not about C2 beaconing or unsupervised detection, so it is only marginally worth a practitioner's attention.",
+    "tier": "field",
+    "score": 3
+  },
+  "2612.24426": {
+    "date": "2026-12-19",
+    "title": "How Reliable Are SHAP and LIME Explanations for Network Intrusion Detection? Stability, Faithfulness and Manipulability",
+    "reason": "Audits SHAP and LIME explanations of supervised flow-based NIDS classifiers; useful for practitioners reviewing alerts, but it does not address C2 beaconing, unsupervised detectors, or the thesis datasets.",
+    "tier": "field",
+    "score": 5
+  },
+  "2612.24412": {
+    "date": "2026-12-19",
+    "title": "Creators, Turtles and Puppeteers: Three Axes of Runtime Reflection for Simpler, Safer Computing",
+    "reason": "A programming-languages essay on reflection, orthogonal persistence and dynamic software upgrades; it has no connection to C2 beaconing, flow analysis, malware detection or anomaly detection, so it falls outside all tiers worth the reader's time.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.24374": {
+    "date": "2026-12-19",
+    "title": "Jailbreak Vaccine: A Semantically Preserving Internal Defense Against Harmful Content Generated by Diffusion Models",
+    "reason": "Defense against NSFW generation in diffusion models concerns generative content safety, not network C2 or traffic analysis, so it falls under the excluded attacks-on-AI and AI-safety category.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.24356": {
+    "date": "2026-12-19",
+    "title": "ShadowNet: Streaming Differentially Private Temporal Network Generation",
+    "reason": "Differentially private synthetic temporal network generation for streams is unrelated to C2 beaconing, botnet detection, encrypted traffic, or intrusion-detection evaluation, so it falls outside every thesis and field topic.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.24340": {
+    "date": "2026-12-19",
+    "title": "An Efficient Image Digital Fingerprinting Scheme",
+    "reason": "Image digital fingerprinting with elliptic curves and PSO-based PRNG is cryptographic content-integrity work unrelated to network C2 beaconing or flow-based detection, so it falls under skip.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.25873": {
+    "date": "2026-12-19",
+    "title": "Control What Enters, Unlearn What Persists: MUTE for Memory-Augmented LLM Agents",
+    "reason": "Paper is about unlearning and memory control in memory-augmented LLM agents, which falls under AI-model safety/unlearning that is explicitly skipped.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.25271": {
+    "date": "2026-12-19",
+    "title": "Inverse Grounding Under Attack: The Recurrent State of VLMs as a Security Surface",
+    "reason": "A paper on VLM security via bounding-box hints in document reading is about attacks on AI models and defenses inside them, which falls under the skip category, not C2 or network detection.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.24145": {
+    "date": "2026-12-19",
+    "title": "Collisions in Context: Detecting HashDoS Risks in C++ Software",
+    "reason": "Source-level HashDoS detection in C++ software is not network traffic analysis, C2 beaconing, or ML-based defense, so it falls outside both the thesis and the field scope.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.24133": {
+    "date": "2026-12-19",
+    "title": "SAS: Swift and Secure First-Order Masked Dot Product for Deep Neural Networks",
+    "reason": "Power side-channel masking of DNN dot products on a Cortex-M4 targets weight extraction, not network traffic detection, C2 beaconing, or defensive ML on flows, so it falls outside the reader's interests.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.23993": {
+    "date": "2026-12-19",
+    "title": "Defending Agents against Indirect Prompt Injection with an Adaptive Taxonomy",
+    "reason": "Covers indirect prompt injection defenses for LLM agents via prompt-level taxonomy and red teaming, which is outside the reader's network-traffic C2 detection focus and is an AI-model attack/defense topic the skip tier excludes.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.23988": {
+    "date": "2026-12-19",
+    "title": "Rethinking Capture for Security-Oriented Provenance",
+    "reason": "Host-level kernel provenance capture via LSM/eBPF for intrusion detection and forensics; relevant to defensive practice but not to network C2 beaconing or flow-based detection the thesis needs.",
+    "tier": "field",
+    "score": 5
+  },
+  "2612.25269": {
+    "date": "2026-12-19",
+    "title": "Legate: Trust-Boundary Conformance Testing for AI-Integrated Software",
+    "reason": "Covers conformance testing of AI-integrated software against LLM and agentic policy controls, not network traffic, C2 beaconing, or flow-based detection, so it falls outside the thesis and field scope.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.27494": {
+    "date": "2026-12-19",
+    "title": "Robustness Evaluation of LLMs Unlearning: An Empirical Study of Forgotten Knowledge Recovery with RECAP",
+    "reason": "Studies adversarial recovery of forgotten knowledge in LLM unlearning, which is an attack on AI models rather than network traffic or C2 detection.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.23934": {
+    "date": "2026-12-19",
+    "title": "An Agent-Assisted Modular Linux Malware Detection Platform Using YARA, eBPF, and Host Telemetry",
+    "reason": "Host-based Linux malware detection with YARA and eBPF is outside the network-flow C2 thesis, but a practitioner might still find its SOC-style platform design and operational lessons useful.",
+    "tier": "field",
+    "score": 3
+  },
+  "2612.23910": {
+    "date": "2026-12-19",
+    "title": "Certify with Cheap Keys, Attend with Exact Ones: Shadow-Key Mass Certificates for Sparse Attention",
+    "reason": "This is an LLM sparse-attention inference paper with no network traffic, malware, or intrusion-detection content, so it has no bearing on the reader's C2 beaconing thesis or defensive work.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.23842": {
+    "date": "2026-12-19",
+    "title": "Contention Leakage Behind Cache-Aware LLM Routers",
+    "reason": "Studies cache-timing side channels in LLM inference routers, which is unrelated to network C2 beaconing or flow-based malware detection.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.23838": {
+    "date": "2026-12-19",
+    "title": "PrivGate: On-Device Disclosure Control against Cumulative Privacy Leakage in LLM Conversations",
+    "reason": "Concerns privacy-preserving prompt minimization for LLM chats, which has no bearing on network-level C2 detection, flow analysis, or the thesis evaluation methods.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.23802": {
+    "date": "2026-12-19",
+    "title": "NS-SES: Query-Anchored Sparse Evidence Selection with Null-Sink Anti-Contamination for Multi-Turn Jailbreak Guardrails",
+    "reason": "Proposes a multi-turn jailbreak guardrail for LLMs, which is an attack-on-AI-model topic outside the reader's network-traffic C2 thesis scope.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.23651": {
+    "date": "2026-12-19",
+    "title": "DP-Prefix: Differentially Private Prefix Cache Sharing on LLM Serving Systems",
+    "reason": "Differentially private prefix cache sharing for LLM serving is about LLM systems side channels, not network C2 beaconing, encrypted traffic or flow-based detection, so it falls outside the thesis and is not a practitioner defensive topic.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.23645": {
+    "date": "2026-12-19",
+    "title": "Not Done Yet: Preserving Resource Obligations for Opaque Agent Tools",
+    "reason": "Agent tool authorization and resource-obligation gateways are unrelated to network C2 detection, flow-based ML, or the evaluation of detectors, so it falls outside both the thesis and field tiers.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.23552": {
+    "date": "2026-12-19",
+    "title": "Channel-Robust Radio Frequency Fingerprinting Using Low-Cost Commodity Wi-Fi Chips",
+    "reason": "Physical-layer RF fingerprinting of Wi-Fi transmitters is unrelated to flow, beaconing, or C2 traffic detection and falls outside the reader's defensive network-traffic focus.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.27493": {
+    "date": "2026-12-19",
+    "title": "GPU Cybersecurity in Intelligent Transportation Systems and Beyond: An Overlooked Critical Concern",
+    "reason": "Focuses on GPU computational interference and hardware security in roadside video analysis, with no network traffic, C2 beaconing, or flow-based detection, so it falls under the excluded hardware security category.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.23344": {
+    "date": "2026-12-19",
+    "title": "HiMAR: Rethinking CVE-to-CWE Mapping as Multi-Label Hierarchical Retrieval",
+    "reason": "CVE-to-CWE text retrieval with Siamese encoders is vulnerability-database classification, not network traffic, C2 detection, or flow-based anomaly detection, so it is too far from the thesis and not something a traffic-focused practitioner needs.",
+    "tier": "skip",
+    "score": 3
+  },
+  "2612.23340": {
+    "date": "2026-12-19",
+    "title": "Targeted Test Generation for Uncovering Cell-Embedded Hardware Trojans",
+    "reason": "Hardware Trojan test generation for standard cells is unrelated to network traffic, C2 beaconing, or defensive ML on flows, so it does not fit the reader's thesis or field work.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.23339": {
+    "date": "2026-12-19",
+    "title": "Scalable Runtime Safety Enforcement for Tool-Using LLM Agents via Learned Safety Games",
+    "reason": "Runtime shielding of LLM agent tool calls against prompt injection is about AI agent safety, which the reader's skip tier explicitly excludes (attacks on AI models and AI safety), with no network-traffic detection relevance.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.25874": {
+    "date": "2026-12-19",
+    "title": "Self-Supervised Open-Set Network Intrusion Detection with Hybrid Masked Spatio-Temporal Transformers",
+    "reason": "Flow-based open-set intrusion detection with a held-out-family evaluation that exposes threshold calibration failure is citable background for unsupervised flow anomaly detection, though it relies on a deep transformer the reader excludes as a detector.",
+    "tier": "thesis",
+    "score": 5
+  },
+  "2612.23293": {
+    "date": "2026-12-19",
+    "title": "SCoRe: Defending LLM Pre-Training Against Data Poisoning With Source-Conditioned Recovery",
+    "reason": "Defends LLM pre-training against data poisoning via source-conditioned tags; it concerns attacks on AI models rather than network-observable C2 or flow-based detection, so it falls under the skip category.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.23265": {
+    "date": "2026-12-19",
+    "title": "When the Agent's Model Is the Attacker: Prompt-Injection Defenses as Control Protocols",
+    "reason": "Studies prompt-injection defenses for LLM agents under AI control, which is unrelated to network C2 beaconing detection or flow-based anomaly detection.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.23242": {
+    "date": "2026-12-19",
+    "title": "Sensitivity Is Not a Topic: A Topic-Decorrelated Arabic-English Benchmark for Prompt Data-Leakage Guardrails and the Shortcut It Still Contains",
+    "reason": "Text-based benchmark for LLM prompt data-leakage guardrails, not network traffic or C2 detection; only a generic shortcut-learning lesson transfers.",
+    "tier": "skip",
+    "score": 3
+  },
+  "2612.23238": {
+    "date": "2026-12-19",
+    "title": "Vetting What AI Coding Agents Install: Threats, Requirements and a Reference Implementation",
+    "reason": "Concerns package-install vetting for AI coding agents (supply chain, NLIP/ECMA-434), not network traffic, C2 beaconing, flow data or anomaly detection, so it falls outside the thesis and is not a practitioner-relevant traffic or detection topic.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.23209": {
+    "date": "2026-12-19",
+    "title": "Multimodal Authority Routing for Inference-Time Jailbreak Defense",
+    "reason": "This paper is about inference-time jailbreak defense for multimodal LLMs, which falls under attacks on AI models and AI safety, explicitly listed as skip.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.23195": {
+    "date": "2026-12-19",
+    "title": "Evidence-Bound Is Not Evidence-Sufficient: Quote-Gated Findings and In-Code Scope Enforcement in an LLM Security-Testing Agent",
+    "reason": "An LLM pentesting agent's quote-grounding and scope-gate design addresses agent reliability, not network C2 detection, so it is off the reader's thesis path and offers little for defensive ML work.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.23106": {
+    "date": "2026-12-19",
+    "title": "Would It Say That About Any System? Swap Tests Expose Generic Credit in LLM Threat-Model Evaluation",
+    "reason": "Evaluates LLM threat-modelling outputs against generic baselines, which is off the network-detection topic; it only offers a loose lesson on baseline-based benchmarking.",
+    "tier": "field",
+    "score": 3
+  },
+  "2612.23104": {
+    "date": "2026-12-19",
+    "title": "The Deepfake Hydra: An empirical audit of open-weights deepfake models post-takedown",
+    "reason": "Measurement study of deepfake model weights persisting after takedown; relevant to defensive policy and ecosystem analysis but not to network C2 detection or flow-based ML, so it fits field at most.",
+    "tier": "field",
+    "score": 4
+  },
+  "2612.23103": {
+    "date": "2026-12-19",
+    "title": "VulRef: Historical Fixes as References Help LLMs Tell Vulnerable Code from Its Patch",
+    "reason": "This paper studies LLM-based source-code vulnerability detection with historical patches, which has no connection to network traffic, C2 beaconing, or flow-based detection.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.23102": {
+    "date": "2026-12-19",
+    "title": "VulDelta: Difference-Centric Pairwise Vulnerability Detection via Joint Role Attribution",
+    "reason": "Paired source-code vulnerability detection with LLM prompting and knowledge graphs is not network traffic analysis, so it falls outside the C2 beaconing thesis and is not practitioner-relevant network defense.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.23098": {
+    "date": "2026-12-19",
+    "title": "Understanding External Input Surfaces in Agentic Systems: A Taint-Guided Study of OpenClaw",
+    "reason": "Studies external-input taint paths in an LLM agent's software; it is about AI agent security, not network traffic, C2 detection, or defensive ML the reader would use.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.23082": {
+    "date": "2026-12-19",
+    "title": "SpillScan: Black-Box Detection and Functional Reconstruction of Natural-Language Backdoor Triggers in LLMs",
+    "reason": "Backdoor scanning of LLMs via black-box trigger reconstruction concerns attacks on AI models, which the reader's skip list explicitly excludes.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.23078": {
+    "date": "2026-12-19",
+    "title": "PreGuard: Pre-LLM Guardrails for Implicit Malicious Detection",
+    "reason": "LLM prompt guardrail for implicit harmful prompts; attacks on AI models and AI safety are explicitly skip, with no network-traffic relevance.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.26087": {
+    "date": "2026-12-19",
+    "title": "Health Management for Networked Collaborative Agents: Bridging Body, Cognition, and Behavior",
+    "reason": "Multi-agent health management for warehouse robots is unrelated to network traffic, C2 beaconing, or defensive security.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.29196": {
+    "date": "2026-12-19",
+    "title": "EpiSTAGE-Net: An Epidemic Spatial-Temporal Age-Aware Graph Network for Direct Multi-Horizon Forecasting",
+    "reason": "COVID-19 notification forecasting with a graph neural network is epidemiological forecasting, outside the reader's network-traffic C2 beaconing and flow-based detection scope.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.29050": {
+    "date": "2026-12-19",
+    "title": "Stepwise Refinement and Label-Free Error Ranking for Kohn-Sham Hamiltonians",
+    "reason": "Machine-learned Kohn-Sham Hamiltonian prediction with DFT error ranking is materials/quantum chemistry ML, unrelated to network traffic, C2 beaconing, or defensive security.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.28739": {
+    "date": "2026-12-19",
+    "title": "FastRebase: Online Low-Rank State Compression for Linear-Attention Decoding",
+    "reason": "Covers low-rank compression of linear-attention recurrent states for GPU decoding efficiency, with no connection to network traffic, C2 beaconing, or security.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.28530": {
+    "date": "2026-12-19",
+    "title": "Injecting Flashback-Style Spatio-Temporal Signals into Self-Attention for POI Recommendation",
+    "reason": "POI recommendation with spatio-temporal attention is unrelated to network traffic, C2 beaconing, or defensive security, so it falls outside the reader's thesis and field interests.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.28068": {
+    "date": "2026-12-19",
+    "title": "Fast Band Structure Calculation of Photonic Crystals via Rayleigh-Ritz Method on DEN Subspace",
+    "reason": "Deep learning solver for photonic crystal band structure eigenproblems; unrelated to network security, C2 beaconing, or traffic analysis.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.27840": {
+    "date": "2026-12-19",
+    "title": "Bridging Temporal Priors and Spatial Dependencies for Urban Computing: Graph Adaptation of Time-Series Foundation Models",
+    "reason": "Urban spatio-temporal forecasting with graph adaptation of time-series foundation models is unrelated to network C2 beaconing, flow-based detection, or traffic-dataset evaluation, so it is not useful for the thesis or defensive field work.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.27511": {
+    "date": "2026-12-19",
+    "title": "Toward CMIP-ready Global Coupled Climate Model Emulation with SamudrACE2",
+    "reason": "Climate model emulation with autoregressive ML is unrelated to network security, C2 beaconing, or defensive traffic analysis.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.27450": {
+    "date": "2026-12-19",
+    "title": "On Target Update Schedules in Q-learning Under Independent and Markovian Sampling",
+    "reason": "Theoretical analysis of target-network update schedules in tabular Q-learning, with no connection to network traffic, C2 beaconing, or defensive security.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.27035": {
+    "date": "2026-12-19",
+    "title": "A Generative Framework for Angles-only Cislunar Orbit Determination",
+    "reason": "Cislunar angles-only orbit determination with normalizing flows is astrodynamics, unrelated to network C2 beaconing or encrypted traffic detection, so it is not useful for the thesis or defensive field work.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.26191": {
+    "date": "2026-12-19",
+    "title": "PhiMixer: Forecast-Origin Phase Conditioning for Long-Term Time-Series Forecasting",
+    "reason": "Long-term multivariate time-series forecasting architecture with no network security, C2 beaconing, flow data, or anomaly detection relevance to the reader's thesis or defensive work.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.25968": {
+    "date": "2026-12-19",
+    "title": "LENS: Learning an Ensemble of Normality Subspaces for Unsupervised Anomaly Detection",
+    "reason": "Generic unsupervised anomaly detection ensemble evaluated on 57 tabular-style datasets; not about network traffic, C2 beaconing, or flow-based detection, so it is at most a method reference rather than thesis material.",
+    "tier": "skip",
+    "score": 3
+  },
+  "2612.25743": {
+    "date": "2026-12-19",
+    "title": "Numeral Base Determines the Fourier Features of Language Models",
+    "reason": "Interpretability study of how numeral base shapes Fourier number representations in language models; relevant to neither C2 detection, network datasets, nor flow-based anomaly detection, so it falls outside the reader's defensive ML scope.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.24990": {
+    "date": "2026-12-19",
+    "title": "Weight-Space In-Context Reinforcement Learning",
+    "reason": "Weight-space in-context RL for continuous control has no network-security, C2, or traffic-analysis relevance to the reader's thesis or defensive work.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.24689": {
+    "date": "2026-12-19",
+    "title": "Transformers Are Wave Transformers: A Hypothesis and Experimental Evidence",
+    "reason": "A mechanistic interpretability study of Transformer attention in Qwen3-0.6B; it has no bearing on network traffic, C2 beaconing, or defensive security, so it is out of scope.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.24439": {
+    "date": "2026-12-19",
+    "title": "Multivariate Functional Approximation Neural Networks",
+    "reason": "A spline-based neural function approximator for scientific data fitting has no connection to C2 beaconing, flow anomaly detection, or defensive network security, so it falls outside the reader's interests.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.23676": {
+    "date": "2026-12-19",
+    "title": "Unsupervised LSTM-Autoencoder for Credit Card Fraud Screening under a Fixed Review Budget",
+    "reason": "Credit card transaction fraud screening is outside the reader's network C2 beaconing focus and not a defensive-ML topic the thesis could use.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.23670": {
+    "date": "2026-12-19",
+    "title": "LeakAudit: Auditing ML-for-EDA Benchmarks for Stage Leakage, Duplicate Leakage, and Tool-Noise Floors",
+    "reason": "Audits ML-for-EDA physical-design benchmarks for leakage and noise floors; unrelated to network traffic, C2 beaconing, or defensive security.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.23665": {
+    "date": "2026-12-19",
+    "title": "ConformalEDA: Coverage-Guaranteed ML Predictors and Risk-Controlled Decisions in the Physical Design Flow",
+    "reason": "Conformal calibration for physical-design (EDA) predictors has no link to network traffic, C2 beaconing, or defensive security, so it is off-topic for this reader.",
+    "tier": "skip",
+    "score": 2
+  },
+  "2612.23287": {
+    "date": "2026-12-19",
+    "title": "Meta-Learning Adaptations for Pretrained Language Models",
+    "reason": "Meta-learning adaptation of language models for text classification has no connection to network traffic, C2 beaconing, or defensive security.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.23219": {
+    "date": "2026-12-19",
+    "title": "CoCo-Alpha: Continual Co-Evolving Long-Horizon Agentic On-Policy Self-Distillation for Alpha Mining",
+    "reason": "Alpha mining for financial trading via LLM agents is unrelated to network security, C2 beaconing, or intrusion detection, so it falls outside the reader's thesis and defensive ML interests.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.25770": {
+    "date": "2026-12-19",
+    "title": "The power of simplicity: band power outperforms frozen EEG embeddings in a controlled temporal test",
+    "reason": "EEG foundation model embeddings and alpha-amplitude persistence are far from C2 beaconing, flow traffic, or network anomaly detection, so it is off-topic for the thesis and not a practitioner-facing defensive paper.",
+    "tier": "skip",
+    "score": 1
+  },
+  "2612.27570": {
+    "date": "2026-12-19",
+    "title": "Learning Shared Crystal-Language Representations through Progressive Alignment",
+    "reason": "Materials-science text encoders for crystal structure retrieval have no connection to network traffic, C2 beaconing, or defensive security.",
+    "tier": "skip",
+    "score": 1
   }
 }
