@@ -1,6 +1,128 @@
 {
-  "updated": "2026-12-19T10:58:34+00:00",
+  "updated": "2026-12-26T11:55:12+00:00",
   "cards": [
+    {
+      "id": "2612.39747",
+      "url": "https://arxiv.org/abs/2612.39747",
+      "title": "Timestamp Leakage in Flow-Based Intrusion Detection Datasets: Root Cause, Prevalence, and Impact",
+      "authors": [
+        "Kamrul Hasan"
+      ],
+      "published": "2026-12-23",
+      "categories": [
+        "cs.CR",
+        "cs.LG"
+      ],
+      "abstract": "Flow-based intrusion detection datasets are usually cleaned by dropping identifiers and the timestamp column. We show that this does not remove capture time, and measure what the remaining time does to detection results. We define five channels through which time reaches flow features and audit six public releases. The four audited releases from one provider (BCCC) all carry a fault of the NTLFlowLyzer flow meter, also reported in concurrent work: when a flow direction holds a single packet, its inter-arrival-time statistics contain that packet's absolute Unix time. This affects 38-75% of flows. Re-extracting a day of CIC-IDS2017 from packets reproduces the leak, and patching only this fault removes it. On identical splits with leaky and fixed features, the leak distorts results in both directions. At a 1% false-positive rate, XGBoost's detection of unseen attacks rises from 13.7% to 58.6% on one release and falls from 93.7% to 23.6% on another. The sign depends on when the held-out attacks were captured, and one release is almost unaffected, so leaky results cannot be corrected afterwards. On our main testbed, tree ensembles exploit the leak under every input transform we tried, and neural models only under a quantile transform. Fixing the leak does not remove the capture schedule: benign traffic recorded during attacks remains distinguishable in four of the six releases, and detectors exploit this in two. We contribute a leak checker, a reporting checklist and a leak-free unseen-attack baseline for the testbed.",
+      "added": "2026-12-26",
+      "seed": false,
+      "tier": "thesis",
+      "score": 9,
+      "reason": "Documents capture-time leakage and feature-extraction artefacts in flow-based IDS datasets and shows how they distort detector evaluation, directly matching the thesis's dataset-flaw and evaluation-pitfall topics.",
+      "card": {
+        "summary": "Autorii arată că eliminarea coloanei de timestamp din dataset-urile de flow-uri nu elimină timpul de captură. Definesc cinci canale prin care timpul ajunge în features și auditează șase release-uri publice. Cele patru release-uri BCCC au un defect al NTLFlowLyzer: când o direcție a flow-ului are un singur pachet, statisticile de inter-arrival time conțin timpul Unix absolut, în 38-75% din flow-uri.",
+        "evaluation": "Șase release-uri publice auditate, patru de la BCCC, plus re-extragerea dintr-o zi de CIC-IDS2017. Detectorii sunt comparați pe split-uri identice, cu features cu leak și corectate, la 1% false-positive rate, cu XGBoost și modele neurale. Rezultat: detecția atacurilor nevăzute urcă de la 13,7% la 58,6% pe un release și scade de la 93,7% la 23,6% pe altul.",
+        "use": "Se potrivește direct în capitolul de state of the art și în cel de metodologie: justifică de ce trebuie să verifici dacă features-urile de timp din CTU-13, CESNET-CC25 sau TQH-C2 conțin timp absolut. Verifică în textul complet cele cinci canale, leak checker-ul și checklist-ul de raportare, ca să le aplici pe flow features-urile tale. Merită citit și pentru discuția despre benign traffic capturat în timpul atacurilor, care poate fi distins chiar după repararea leak-ului.",
+        "action": "read",
+        "concept": {
+          "name": "Timestamp leakage (scurgere de timp de captură)",
+          "explanation": "Un feature poate conține indirect momentul capturii, de exemplu un timp absolut ascuns într-o statistică de inter-arrival time. Dacă atacurile au fost capturate în alte zile decât traficul benign, modelul învață ora, nu comportamentul. E ca un elev care recunoaște răspunsul corect după pagina pe care se află, nu după conținut. Pentru teza ta contează pentru că un detector de beaconing poate părea bun doar fiindcă ghicește când a fost capturat traficul."
+        },
+        "terms": [
+          {
+            "term": "inter-arrival time (IAT)",
+            "meaning": "Intervalul de timp dintre pachete sau flow-uri consecutive, folosit des pentru a descrie periodicitatea beaconing-ului."
+          },
+          {
+            "term": "flow meter",
+            "meaning": "Instrument care transformă pachetele brute în înregistrări de flow cu features statistice, de exemplu NTLFlowLyzer sau CICFlowMeter."
+          }
+        ]
+      }
+    },
+    {
+      "id": "2612.39344",
+      "url": "https://arxiv.org/abs/2612.39344",
+      "title": "Beyond the Handshake: Unsupervised C2 Detection in TLS 1.3",
+      "authors": [
+        "Elia Ziviani",
+        "Salvatore Manfredi",
+        "Riccardo Germenia",
+        "Roberto Doriguzzi-Corin"
+      ],
+      "published": "2026-12-23",
+      "categories": [
+        "cs.CR"
+      ],
+      "abstract": "The increasing adoption of TLS 1.3 severely limits the plaintext information available for network inspection, making the detection of Command and Control (C2) communications particularly challenging. C2 denotes the encrypted channels through which an adversary maintains remote control over an already compromised host, issuing commands to it and collecting data in return. Existing approaches either rely on handshake fields that are progressively encrypted (fingerprinting), require active interaction with the target server (active probing), or depend on brittle side-channel features that an adversary can manipulate through protocol-compliant obfuscation (anomaly detection). Although some state-of-the-art flow-based classifiers approach the detection of fully encrypted traffic, they are not designed to be robust to protocol-compliant obfuscation, and degrade sharply when facing obfuscated communications. We propose ARTS (AML-Robust TLS Sentinel), an unsupervised framework for detecting C2 traffic in TLS 1.3 flows using only behavioural flow metadata. It uses contrastive learning to compare original and obfuscated versions of the same flow, learning behavioural patterns that persist under protocol-compliant obfuscation. ARTS learns a profile of benign behaviour from unlabelled flows and flags deviations from this profile as potential C2 traffic. In experiments on over 815,000 TLS 1.3 flows, ARTS achieves a mean F1-score above 0.97, with a variation of only 0.31 percentage points across the seven evaluation scenarios. This robustness, combined with the ability to train and recalibrate the detector without manual labelling or decryption, makes ARTS practical to deploy and maintain in operational networks.",
+      "added": "2026-12-26",
+      "seed": false,
+      "tier": "thesis",
+      "score": 8,
+      "reason": "Unsupervised C2 detection in encrypted TLS 1.3 flows using only flow metadata, with robustness evaluation, is directly citable for the thesis even though its contrastive-learning detector is outside the reader's chosen methods.",
+      "card": {
+        "summary": "Autorii propun ARTS (AML-Robust TLS Sentinel), un framework nesupervizat care detectează trafic C2 în fluxuri TLS 1.3 folosind doar metadate comportamentale ale fluxului. Folosește contrastive learning: compară versiunea originală a unui flux cu una obfuscată, ca să învețe tipare care rămân valabile sub obfuscare conformă cu protocolul. Pe peste 815.000 de fluxuri TLS 1.3, ARTS obține un F1 mediu peste 0,97, cu o variație de doar 0,31 puncte procentuale între cele șapte scenarii de evaluare.",
+        "evaluation": "Peste 815.000 de fluxuri TLS 1.3, șapte scenarii de evaluare, metrică F1 (medie și variație între scenarii). Abstractul nu numește seturi de date sau baseline-uri concrete.",
+        "use": "În capitolul state of the art poți cita lucrarea ca exemplu de detecție C2 nesupervizată pe trafic criptat, doar din metadate de flux, cu accent pe robustețea la obfuscare. Se leagă direct de testele tale de jitter: verifică în textul complet ce fel de obfuscare aplică (timing, dimensiuni de pachete?) și cum construiesc cele șapte scenarii. Detectorul lor e deep learning, deci nu intră în metodele tale; folosește-l ca punct de comparație sau ca limitare discutată.",
+        "action": "read",
+        "concept": {
+          "name": "Contrastive learning",
+          "explanation": "Modelul învață comparând perechi de exemple: le apropie pe cele care ar trebui să fie la fel și le depărtează pe cele diferite. E ca și cum ai învăța să recunoști o persoană în poze cu și fără ochelari, păstrând ce rămâne constant. Aici perechea este fluxul original și versiunea lui obfuscată, deci modelul reține comportamentul care supraviețuiește obfuscării. Contează pentru că un adversar care schimbă timingul sau dimensiunile nu ar trebui să păcălească detectorul."
+        },
+        "terms": [
+          {
+            "term": "protocol-compliant obfuscation",
+            "meaning": "Modificarea comportamentului traficului (de exemplu timing sau dimensiuni) fără a încălca regulile protocolului, ca să semene cu trafic legitim."
+          },
+          {
+            "term": "active probing",
+            "meaning": "Detecție prin contactarea directă a serverului suspect pentru a-i verifica răspunsurile, în loc de a analiza doar traficul observat pasiv."
+          }
+        ]
+      }
+    },
+    {
+      "id": "2612.33675",
+      "url": "https://arxiv.org/abs/2612.33675",
+      "title": "When a Network Intrusion Detector Calibrates Its Threshold on Its Own Non-Alerts",
+      "authors": [
+        "Lakhdar Kachna",
+        "Noureddine Chaib",
+        "Sahraoui Dhelim"
+      ],
+      "published": "2026-12-20",
+      "categories": [
+        "cs.NI",
+        "cs.CR",
+        "cs.LG"
+      ],
+      "abstract": "A network monitor can retain a full reference buffer while its scores grow stale. We study a quantile threshold that admits only non-alerts to a finite first-in, first-out buffer. We prove that the implemented threshold cannot rise on any score path. With independent, identically distributed continuous negative scores in exact arithmetic, we bound its population quantile after each full replacement. Starting from a 2% population false-positive rate (FPR), we derive a sharp lower bound of 3.9029% on the probability of alerting on the next negative after 720 admissions. This bound is attained when updates begin at admission 720. Under the implemented rank schedule with updates beginning at admission 120, we derive a closed-form expression yielding 6.9854%. We compare threshold rules on 34,560 previously examined UGR'16 minutes, all carrying the BLACKLIST tag. Empirical FPR measures the alert fraction among 33,892 minutes outside the four target attack classes. The archive does not establish that these minutes were benign. Within the non-alert admission grid, validation selected a fixed threshold for each scorer. For the autoencoder this was a fallback. On the Isolation Forest, a matched 720-entry window yielded 1.962% FPR with all scores admitted and 47.226% with only non-alerts admitted. For the autoencoder, selective updating added 6,593 alerted minutes. Contiguous runs rose from 1,796 to 3,362, yet groups bridging up to five quiet minutes fell from 619 to 413. Monitoring reference age and added alert minutes alongside group counts exposes both effects.",
+      "added": "2026-12-26",
+      "seed": false,
+      "tier": "thesis",
+      "score": 6,
+      "reason": "Analyses how an unsupervised detector's alert threshold drifts when calibrated only on its own non-alerts, which bears directly on false-alarm rates and evaluation pitfalls for flow-based anomaly detection.",
+      "card": {
+        "summary": "Autorii analizează un prag de tip quantile calibrat pe un buffer FIFO finit în care intră doar scorurile care nu au declanșat alertă. Demonstrează că pragul nu poate crește pe nicio traiectorie de scoruri. Pornind de la un FPR de 2%, obțin o limită inferioară de 3,9029% pentru alertarea următorului negativ după 720 de admiteri, iar în schema de rang implementată (actualizări de la admiterea 120) 6,9854%. Pe UGR'16, cu Isolation Forest și o fereastră de 720, FPR urcă de la 1,962% (toate scorurile admise) la 47,226% (doar non-alertele).",
+        "evaluation": "Date: 34.560 de minute din UGR'16, toate cu tag-ul BLACKLIST, dintre care 33.892 în afara celor patru clase de atac țintă. Metrici: FPR empiric (fracția de alerte printre aceste minute), numărul de minute alertate, runs contigue și grupuri care unesc până la cinci minute liniștite. Scorere: Isolation Forest și un autoencoder, cu praguri comparate între reguli de actualizare.",
+        "use": "Este direct relevant pentru capitolul de metodologie și pentru evaluarea false alarms per day: dacă adaptezi pragul pe propriile non-alerte, FPR poate crește mult fără să observi. Verifică în textul complet cum e definită schema de rang și dacă ipotezele (scoruri i.i.d., continue) se potrivesc cu fluxurile tale. Reține și avertismentul că minutele din UGR'16 nu sunt dovedit benigne, deci FPR e doar relativ la acea etichetare.",
+        "action": "read",
+        "concept": {
+          "name": "Prag quantile pe buffer care admite doar non-alerte",
+          "explanation": "Imaginează-ți că stabilești ce e „prea ciudat” uitându-te doar la lucrurile pe care deja le-ai găsit normale. Fiecare scor admis în buffer este sub prag, deci buffer-ul conține doar valori mici, iar quantile-ul următor devine și mai mic. Pragul scade treptat, iar detectorul alertează tot mai des pe trafic normal. Pentru thesis contează pentru că ți-ar putea umfla false alarms per day dacă adaptezi pragul astfel.)"
+        },
+        "terms": [
+          {
+            "term": "FIFO buffer",
+            "meaning": "Memorie de dimensiune fixă în care intrările noi o înlocuiesc pe cele mai vechi, în ordinea sosirii."
+          },
+          {
+            "term": "reference age",
+            "meaning": "Cât de vechi sunt scorurile din buffer-ul pe baza căruia se calculează pragul."
+          }
+        ]
+      }
+    },
     {
       "id": "2612.24947",
       "url": "https://arxiv.org/abs/2612.24947",
@@ -1087,314 +1209,6 @@
           {
             "term": "oversampling (ROSE)",
             "meaning": "Echilibrezi clasele prin crearea de exemple suplimentare din clasa rară; ROSE le generează adăugând zgomot gaussian în jurul exemplelor existente."
-          }
-        ]
-      },
-      "revised": "2026-12-15T20:23:41+00:00"
-    },
-    {
-      "id": "2611.17534",
-      "url": "https://arxiv.org/abs/2611.17534",
-      "title": "I2C-GRPO: Insight Importance Checklist for Reinforcement Learning in a Multi-Agent DDoS Alert Triage Workflow",
-      "authors": [
-        "Eyal Zloof",
-        "Shaun Shuster",
-        "Aviram Zilberman",
-        "Chen Frydman",
-        "Inderjeet Singh",
-        "Andrés Murilo",
-        "Asaf Shabtai",
-        "Yuval Elovici",
-        "Rami Puzis"
-      ],
-      "published": "2026-11-12",
-      "categories": [
-        "cs.CR"
-      ],
-      "abstract": "Large language model (LLM) agents are increasingly used for investigative tasks over incomplete evidence, such as cybersecurity alert triage, but reinforcement learning (RL) for such tasks is difficult: intermediate steps have no verifiable labels, rollouts are costly, and outcome rewards are sparse. We propose Insight Importance Checklist (I2C)-GRPO, a checklist reward for intermediate investigation steps. For each decision point, a panel of expert LLMs proposes investigative actions, their atomic forensic insights are extracted, and a separate three-model ranker panel orders the insights by importance. A reward model checks which ranked insights a candidate action targets and returns their consensus-weighted coverage. Because actions are scored without being executed, the reward is a proxy for expected investigative value, and training reduces to a one-step contextual bandit over fixed investigation prefixes. From a soft-computing perspective, the reward is an additive fuzzy measure whose rank-exponent weights act as an ordered weighted averaging (OWA)-type operator; one exponent sets its orness, i.e., how strongly the reward concentrates on the top of the judges' consensus. We train an open-weight Qwen3-4B Triage Agent within a fixed multi-agent Distributed Denial of Service (DDoS) alert-triage workflow on DARPA 2000 LLDOS 1.0 and test it on an independent CSE-CIC-IDS2018 DDoS trace. Across three training seeds, the agent reaches a mean F1-score of 0.869, 5.9 and 9.7 points above uniform insight weights and DIVA, and a false-positive rate of 4.9% versus 16.4% for GPT-5-mini. Within the weighting family, false positives fall only at the highest-orness weighting evaluated. All claims are limited to DDoS alert triage; the code, task contexts, and ranked insight dataset will be released.",
-      "added": "2026-11-21",
-      "seed": false,
-      "tier": "skip",
-      "score": 2,
-      "reason": "LLM reinforcement-learning method for SOC alert triage; DDoS is out of scope, the detector is an LLM (which the reader excludes), and it offers little for flow-based beaconing detection or practitioner knowledge.",
-      "card": {
-        "summary": "Autorii propun I2C-GRPO, o recompensă de tip checklist pentru pașii intermediari ai unui agent LLM care face triajul alertelor DDoS. Un panel de LLM-uri propune acțiuni, extrage „insights” criminalistice și le ordonează după importanță, iar un reward model măsoară cât acoperă o acțiune din ele. Un Qwen3-4B antrenat pe DARPA 2000 LLDOS 1.0 și testat pe CSE-CIC-IDS2018 ajunge la F1 mediu 0,869 și la 4,9% false positives, față de 16,4% pentru GPT-5-mini.",
-        "evaluation": "Antrenare pe DARPA 2000 LLDOS 1.0, test pe un trace DDoS independent din CSE-CIC-IDS2018. Metrici: F1-score și false-positive rate, pe trei seed-uri de antrenare. Baseline-uri: ponderi uniforme pentru insights, DIVA și GPT-5-mini.",
-        "use": "Pentru teza ta nu ajută direct: detectorul este un LLM, iar DDoS este în afara scopului. Cel mult o poți cita în state of the art ca exemplu de triaj cu LLM, de reținut ca direcție exclusă. Merită doar o privire la cum raportează false positives, ca idee pentru metrica ta de alarme false pe zi.",
-        "action": "note",
-        "concept": {
-          "name": "Contextual bandit cu o singură decizie",
-          "explanation": "Gândește-te la un aparat de jocuri cu mai multe manete: vezi o situație (contextul), alegi o singură acțiune și primești imediat un scor, fără să planifici pași următori. Aici, fiecare punct de decizie din investigație este tratat așa: agentul alege o acțiune, iar reward-ul o evaluează fără să o execute. Asta simplifică antrenarea RL, pentru că nu mai ai nevoie de secvențe lungi cu recompense rare. Prețul este că reward-ul devine doar un proxy al valorii reale a investigației."
-        },
-        "terms": [
-          {
-            "term": "GRPO",
-            "meaning": "Metodă de reinforcement learning care compară între ele mai multe răspunsuri generate pentru același context, fără un model separat de valoare (critic)."
-          },
-          {
-            "term": "OWA (ordered weighted averaging)",
-            "meaning": "Operator de agregare care ponderează valorile după rangul lor, iar „orness” arată cât de mult contează cele de la vârful clasamentului."
-          }
-        ]
-      },
-      "revised": "2026-12-15T20:23:41+00:00"
-    },
-    {
-      "id": "2611.21473",
-      "url": "https://arxiv.org/abs/2611.21473",
-      "title": "Network Intrusion Detection Adaptability under Spurious Labels: A Noise-Aware Few-Shot Class-Incremental Learning Framework",
-      "authors": [
-        "Zijian Zhao",
-        "Davide Di Monda",
-        "Domenico Ciuonzo",
-        "Yipeng Wang",
-        "Antonio Pescapè"
-      ],
-      "published": "2026-11-16",
-      "categories": [
-        "cs.NI",
-        "cs.AI",
-        "cs.LG"
-      ],
-      "abstract": "Network Intrusion Detection Systems (NIDSs) must incrementally adapt to emerging attacks, even when only a limited amount of labeled network traffic is available. Consequently, Few-Shot Class-Incremental Learning (FSCIL)-based NIDSs have gained growing attention. However, existing FSCIL-based NIDSs are highly vulnerable to label noise in newly-observed attack classes. To address this limitation, we propose NAFN, a noise-aware FSCIL-based NIDS framework that reduces the impact of mislabeled data during incremental adaptation. NAFN consists of two components: (i) Noise Detection, which identifies and removes mislabeled biflows using noise-detection algorithms, and (ii) Feature Sampling, which estimates class-conditional embeddings from clean biflows, calibrates them with base-class statistics, and resamples synthetic features to recover the original biflow count. The framework follows the Rethink Few-Shot (RFS) teacher-student paradigm with lightweight nearest-neighbor or logistic regression classifiers, and various pretraining & memory selection strategies. Experiments on CSE-CIC-IDS2018, Edge-IIoT, and IoT-NID datasets show that NAFN effectively preserves prior knowledge and maintains strong incremental performance even under 50% label noise, consistently improving new-class F1-scores over non-denoised baselines, up to +52%, while being time-efficient and robust in cross-network and high-noise incremental settings. The implementation is publicly available to foster reproducibility.",
-      "added": "2026-11-21",
-      "seed": false,
-      "tier": "skip",
-      "score": 4,
-      "reason": "Supervised few-shot class-incremental NIDS on flows with label-noise handling; relevant context for defensive ML but not beaconing, unsupervised, or C2-specific, and it relies on a teacher-student deep pipeline.",
-      "card": {
-        "summary": "Autorii propun NAFN, un framework pentru NIDS cu Few-Shot Class-Incremental Learning (FSCIL) care rezistă la etichete greșite în clasele noi de atacuri. Mai întâi detectează și elimină biflow-urile cu etichete eronate, apoi estimează embedding-uri per clasă din datele curate și re-generează features sintetice. Chiar și cu 50% zgomot de etichete, F1 pe clasele noi crește cu până la +52% față de variantele fără denoising.",
-        "evaluation": "Seturi de date: CSE-CIC-IDS2018, Edge-IIoT și IoT-NID. Metrică: F1 pe clasele noi, plus timpul de rulare și robustețea în setări cross-network și cu mult zgomot. Baseline-uri: variante fără denoising (non-denoised baselines).",
-        "use": "Nu se potrivește direct în teza ta: e supervizat, nu vizează beaconing-ul sau C2 și nu e nesupervizat. Poate fi citat cel mult în state of the art sau la limitări, ca exemplu de adaptare la atacuri noi cu puține etichete și de zgomot în etichete. Dacă îl citezi, verifică în textul complet cum e simulat zgomotul de etichete.",
-        "action": "note",
-        "concept": {
-          "name": "Few-Shot Class-Incremental Learning (FSCIL)",
-          "explanation": "Gândește-te la un paznic care învață să recunoască tipuri noi de intruși din doar câteva fotografii, fără să uite cei pe care îi știa deja. Modelul primește pe rând clase noi, fiecare cu foarte puține exemple etichetate. Provocarea e să le învețe fără catastrophic forgetting, adică fără să strice ce știa despre clasele vechi. Aici contează pentru că atacurile apar mereu și etichetele sunt scumpe, iar câteva etichete greșite pot strica o clasă nouă."
-        },
-        "terms": [
-          {
-            "term": "label noise",
-            "meaning": "Etichete greșite în datele de antrenare, de exemplu trafic benign marcat drept atac."
-          },
-          {
-            "term": "biflow",
-            "meaning": "Înregistrare de flux bidirecțional, care adună traficul dintre două capete în ambele sensuri."
-          }
-        ]
-      },
-      "revised": "2026-12-15T20:23:41+00:00"
-    },
-    {
-      "id": "2611.25832",
-      "url": "https://arxiv.org/abs/2611.25832",
-      "title": "RAVEN: A Self-RAG Based Agent for Threat Classification and Response",
-      "authors": [
-        "Pironti Francesco Aurelio",
-        "Arena Luigi",
-        "Blefari Francesco",
-        "Lupinacci Matteo",
-        "Romeo Francesco",
-        "Furfaro Angelo"
-      ],
-      "published": "2026-11-19",
-      "categories": [
-        "cs.CR"
-      ],
-      "abstract": "Security event analysis in large enterprises can be overwhelming, as each alert typically requires manual in- spection by human operators. This process is time-consuming and prone to inconsistencies, especially in high-volume Secu- rity Operations Center (SOC) environments. In this work- in-progress paper, we present RAVEN: Retrieval-Augmented Vulnerability & Event aNalysis, an agentic framework designed to support SOC analysts by automating the initial stages of alert investigation. The proposed system leverages a Self- Reflective Retrieval-Augmented Generation-based approach to provide an initial classification of security events and enables interactive refinement through analyst-in-the-loop queries. Un- like traditional approaches that rely on generic mitigation strategies, RAVEN generates context-aware remediation sug- gestions by incorporating knowledge of the target enterprise infrastructure. We implement an early-stage prototype and report preliminary results on three balanced test sets of 400 curated web payloads each (SQLi, XSS, SSTI) and a qualitative case study of mitigation generation; an evaluation on IDS- generated alerts and a user study are ongoing and outlined as remaining work.",
-      "added": "2026-11-21",
-      "seed": false,
-      "tier": "skip",
-      "score": 3,
-      "reason": "An in-progress LLM-based RAG agent for SOC alert triage on web payloads (SQLi, XSS, SSTI), not network flow or C2 beaconing, so it only matters as general SOC automation context.",
-      "card": {
-        "summary": "Autorii prezintă RAVEN, un agent bazat pe Self-RAG (Retrieval-Augmented Generation cu auto-reflecție) care face o primă clasificare a alertelor de securitate pentru analiștii SOC. Analistul poate rafina rezultatul prin întrebări interactive, iar sistemul propune remedieri adaptate infrastructurii companiei. Este un prototip timpuriu, testat pe trei seturi echilibrate de câte 400 de payload-uri web (SQLi, XSS, SSTI), plus un studiu de caz calitativ.",
-        "evaluation": "Trei seturi de test echilibrate, fiecare cu 400 de payload-uri web curate (SQLi, XSS, SSTI), și un studiu de caz calitativ despre generarea de remedieri. Evaluarea pe alerte generate de IDS și studiul cu utilizatori sunt în desfășurare.",
-        "use": "Nu intră în teza ta: lucrează pe payload-uri web, nu pe flow-uri sau beaconing C2, iar detectorul este un LLM, exclus din lucrarea ta. Îl poți cita cel mult în introducere sau în limitări, ca exemplu de automatizare a triajului în SOC, unde alertele multe dau oboseală și inconsecvențe. Dacă îl citezi, verifică în textul complet ce rezultate dau cele trei seturi, dar fiind lucru în desfășurare, nu te baza pe cifre.",
-        "action": "note",
-        "concept": {
-          "name": "Self-RAG (Self-Reflective Retrieval-Augmented Generation)",
-          "explanation": "Un model de limbaj nu răspunde doar din memoria lui, ci mai întâi caută documente relevante într-o bază de cunoștințe și apoi le folosește la răspuns. Varianta „self-reflective” adaugă un pas în care modelul își verifică singur dacă informația găsită e utilă și dacă răspunsul se sprijină pe ea, ca un student care își recitește sursele înainte să predea lucrarea. Aici contează pentru că o clasificare de alertă trebuie să fie justificată, iar remedierile trebuie să țină cont de infrastructura reală a companiei."
-        },
-        "terms": [
-          {
-            "term": "analyst-in-the-loop",
-            "meaning": "Un om (analistul SOC) intervine în proces, pune întrebări și corectează sau rafinează rezultatul sistemului automat."
-          },
-          {
-            "term": "SSTI (Server-Side Template Injection)",
-            "meaning": "Atac în care atacatorul injectează cod în șabloanele (template-urile) procesate pe server, ceea ce poate duce la execuție de cod."
-          }
-        ]
-      },
-      "revised": "2026-12-15T20:23:41+00:00"
-    },
-    {
-      "id": "2611.23669",
-      "url": "https://arxiv.org/abs/2611.23669",
-      "title": "FlowSH: Detecting Web Attacks by Correlating Anomalous Network Flows and Endpoint Logs",
-      "authors": [
-        "Nuno Durão",
-        "Rodrigo Branco",
-        "Vinicius V. Cogo",
-        "Ibéria Medeiros"
-      ],
-      "published": "2026-11-18",
-      "categories": [
-        "cs.CR"
-      ],
-      "abstract": "Web applications compose the core of internet services, rendering them prominent targets for audacious attackers. Among web attacks, SQL injection (SQLi) remains a persistent, damaging web applications connected to databases. The widespread adoption of HTTPS has been a critical advancement for online security, ensuring the confidentiality and integrity of communications by encrypting network payloads. However, it also renders traditional Network Intrusion Detection Systems (NIDS) less effective, as these typically rely on packet inspection of plaintext traffic. To access encrypted payloads, some NIDS resort to TLS-interception proxies, which leads to data leaks and security risks. This paper presents FlowSH, a system for detecting web attacks that is agnostic to whether the traffic is encrypted (HTTPS) or not (HTTP). Rather than decrypting packets in transit, FlowSH correlates flow-level metadata (NetFlows) with endpoint logs, which inherently contain decrypted payloads after reaching the web server. The system combines unsupervised machine learning to flag anomalous NetFlows and similarity search over server-side logs using Locality Sensitive Hashing (LSH) to confirm attacks. We implemented and evaluated FlowSH in a testbed with multiple web scanners and demonstrated its detection effectiveness, detecting 70% of SQLi attacks missed by ModSecurity, a leading web application firewall.",
-      "added": "2026-11-21",
-      "seed": false,
-      "tier": "skip",
-      "score": 5,
-      "reason": "Uses unsupervised anomaly detection on NetFlow records without decryption, which overlaps the thesis method class, though the target is SQLi rather than C2 beaconing.",
-      "card": {
-        "summary": "Autorii propun FlowSH, un sistem care detectează atacuri web (în special SQLi) fără să decripteze traficul HTTPS. Sistemul folosește unsupervised machine learning pe NetFlow pentru a marca fluxurile anormale, apoi confirmă atacul prin căutare de similaritate (LSH) în log-urile serverului. În testbed detectează 70% dintre atacurile SQLi ratate de ModSecurity.",
-        "evaluation": "Un testbed cu mai multe web scanners. Baseline: ModSecurity, un web application firewall. Metrica menționată: procentul de atacuri SQLi detectate dintre cele ratate de ModSecurity (70%).",
-        "use": "Pentru teză, merită doar ca exemplu în capitolul de state of the art: arată că modele unsupervised pe NetFlow funcționează fără decriptare, deci aceeași clasă de metode ca a ta. Ținta este însă SQLi, nu C2 beaconing, iar confirmarea depinde de log-urile serverului, pe care tu nu le ai. Verifică în textul complet ce model unsupervised și ce features de flow folosesc, dacă vrei o comparație.",
-        "action": "note",
-        "concept": {
-          "name": "Locality Sensitive Hashing (LSH)",
-          "explanation": "LSH este o tehnică de hashing făcută invers față de hashing-ul obișnuit: elementele asemănătoare ajung, cu probabilitate mare, în același bucket. Gândește-te la un fișier în care pui fișele similare în același sertar, ca să nu le compari pe toate între ele. Aici permite căutarea rapidă a intrărilor de log asemănătoare cu un atac, fără scanarea întregului log. Pentru tine e util ca idee de căutare aproximativă a vecinilor, apropiată de logica LOF, care folosește vecinătăți."
-        },
-        "terms": [
-          {
-            "term": "NetFlow",
-            "meaning": "Înregistrare de metadate despre o conexiune (adrese, porturi, volum, durată), fără conținutul pachetelor."
-          },
-          {
-            "term": "TLS-interception proxy",
-            "meaning": "Proxy care decriptează traficul TLS ca să-l inspecteze, dar creează riscuri de securitate și scurgeri de date."
-          }
-        ]
-      },
-      "revised": "2026-12-15T20:23:41+00:00"
-    },
-    {
-      "id": "2611.23761",
-      "url": "https://arxiv.org/abs/2611.23761",
-      "title": "When Normal-Only Updates Are Not Enough: Test-Time Adaptation in Reconstruction-Based Time-Series Anomaly Detection",
-      "authors": [
-        "Jianhuan Mao",
-        "Mengxiao Zhu",
-        "Yue Pei",
-        "Lei Li",
-        "Haogang Zhu"
-      ],
-      "published": "2026-11-18",
-      "categories": [
-        "cs.LG"
-      ],
-      "abstract": "Normal operating conditions can evolve after deployment, motivating test-time adaptation (TTA) of time-series anomaly detectors using incoming data. Yet the same stream may contain anomalies, so TTA with online updates must decide which test samples should be used for adaptation. This leaves a more basic question: even if updates are restricted to samples labeled as normal in the benchmark, does TTA reliably improve anomaly detection? We study this question with a controlled intervention that replaces the practical update selector with a rule that uses only samples labeled as normal in the benchmark, while keeping the rest of the online adaptation procedure unchanged. Across nine benchmark families, four optimizer configurations, and five random seeds, we obtain three main findings: (1) using only samples labeled as normal in the benchmark does not reliably improve detection; (2) practical TTA failures exhibit two distinct responses to this intervention, with 63 of 180 settings recovering a clear detection gain while 90 still show no clear detection gain; and (3) the updates reduce their immediate reconstruction objective across the evaluated settings, yet these reductions do not consistently lead to better anomaly ranking. Both failure patterns persist across alternative practical adaptation variants and modest perturbations of the benchmark labels. Together, these findings show that improving sample selection alone is not a complete solution to reconstruction-based TSAD TTA.",
-      "added": "2026-11-21",
-      "seed": false,
-      "tier": "skip",
-      "score": 4,
-      "reason": "Studies whether test-time adaptation of reconstruction-based time-series anomaly detectors actually helps, with a benchmark-label intervention. This touches on evaluation pitfalls for unsupervised detectors, but it is not about network flows or C2 traffic.",
-      "card": {
-        "summary": "Autorii testează dacă test-time adaptation (TTA) îmbunătățește detectoarele de anomalii pe serii de timp bazate pe reconstrucție, chiar și când actualizările folosesc doar eșantioane etichetate normale în benchmark. Pe nouă familii de benchmark-uri, patru configurații de optimizer și cinci seed-uri, doar 63 din 180 de setări recuperează un câștig clar, iar 90 nu arată niciun câștig clar. Actualizările scad obiectivul de reconstrucție, dar asta nu îmbunătățește consecvent ordonarea anomaliilor.",
-        "evaluation": "Nouă familii de benchmark-uri pentru anomalii în serii de timp, patru configurații de optimizer, cinci seed-uri (180 de setări). Abstractul nu numește seturile de date sau metricile exacte.",
-        "use": "Nu se potrivește direct în teza ta, fiindcă nu tratează flow-uri sau C2. Rămâne o lecție utilă pentru capitolul de rezultate sau limitări: o pierdere de antrenare mai mică nu garantează detecție mai bună, deci verifică separat ordonarea anomaliilor. Nu e nevoie să îl citești în întregime.",
-        "action": "note",
-        "concept": {
-          "name": "Test-time adaptation (TTA)",
-          "explanation": "TTA înseamnă că modelul își ajustează parametrii pe datele primite după ce a fost pus în funcțiune, în loc să rămână înghețat. Gândește-te la un paznic care își schimbă ideea despre «normal» pe măsură ce vede mai multe nopți. Riscul este că fluxul conține și anomalii, iar modelul poate învăța să le considere normale. Aici contează pentru că autorii arată că nici selecția perfectă a eșantioanelor normale nu rezolvă problema."
-        },
-        "terms": [
-          {
-            "term": "reconstruction-based anomaly detection",
-            "meaning": "Un model învață să reconstruiască datele normale, iar eroarea mare de reconstrucție indică o anomalie."
-          },
-          {
-            "term": "controlled intervention",
-            "meaning": "O modificare făcută într-un singur punct al procedurii, cu restul păstrat identic, pentru a izola efectul acelui punct."
-          }
-        ]
-      },
-      "revised": "2026-12-15T20:23:41+00:00"
-    },
-    {
-      "id": "2611.26601",
-      "url": "https://arxiv.org/abs/2611.26601",
-      "title": "SoK: Assessing the Evolution of LLM Capability in Software Vulnerability Research",
-      "authors": [
-        "Amine Lbath",
-        "Manan Suri",
-        "Aurelien Delaitre",
-        "Vadim Okun",
-        "Massih-Reza Amini",
-        "Dinesh Manocha"
-      ],
-      "published": "2026-11-19",
-      "categories": [
-        "cs.CR",
-        "cs.AI",
-        "cs.SE"
-      ],
-      "abstract": "LLM-based agents are becoming increasingly capable at discovering, validating and patching vulnerabilities in real software, and vendors and researchers report that this is already changing how vulnerabilities are found and fixed. These claims, however, are scattered across papers, vendor reports and disclosures and are rarely comparable. We introduce a framework that rates these capabilities on an autonomy scale modeled on the levels of driving automation, and qualifies each claim by its correctness, its availability and the strength of its evidence. We use this framework to systematize the published evidence on LLM capability in vulnerability research. We find that agents discovered, validated, and patched vulnerabilities in real-world software without human intervention before the restricted frontier models of 2026, and that open-weight models subsequently attained comparable autonomy for discovery and validation. We then measure the consequences of evolving LLM security capabilities in a decade of public vulnerability records, advisories and exploitation data. In 2026 the number of disclosed vulnerabilities more than doubled, with an increasing share rated critical or high, and severe bugs that had survived a decade or more in widely used code were reported several times more often than before. Yet the time between the stages of a vulnerability's life, from report to fix and from disclosure to attack, has not shifted noticeably so far. We grade the mitigations proposed in the literature with an explicit rubric and draw guidance for each group of stakeholders from the best-supported ones.",
-      "added": "2026-11-21",
-      "seed": false,
-      "tier": "skip",
-      "score": 4,
-      "reason": "An SoK on LLM agents in vulnerability research and disclosure trends; not about network C2 detection, but a defensive practitioner may want the context.",
-      "card": {
-        "summary": "Autorii propun un framework care evaluează capabilitățile agenților LLM în cercetarea vulnerabilităților pe o scară de autonomie inspirată de nivelurile de conducere autonomă. Fiecare afirmație este calificată după corectitudine, disponibilitate și puterea dovezilor. Concluzii: agenții descopereau, validau și reparau vulnerabilități fără intervenție umană înainte de modelele de frontieră restricționate din 2026, iar modelele open-weight au ajuns apoi la autonomie comparabilă. În 2026 numărul vulnerabilităților divulgate s-a mai mult decât dublat, dar timpii dintre etapele vieții unei vulnerabilități nu s-au schimbat vizibil.",
-        "evaluation": "",
-        "use": "Nu intră în teza ta despre detecția beaconing-ului C2, deci nu e nevoie să îl citești. Poți păstra ideea pentru capitolul de introducere sau pentru limitări: atacatorii și apărătorii folosesc tot mai mult LLM-uri, iar volumul de vulnerabilități crește. Dacă vrei să-l citești, verifică cum sunt măsurate datele despre divulgări și cât de solide sunt dovezile pentru creșterea din 2026.",
-        "action": "note",
-        "concept": {
-          "name": "Scală de autonomie (după nivelurile de conducere autonomă)",
-          "explanation": "Gândește-te la nivelurile mașinilor autonome: de la un șofer asistat până la o mașină care conduce singură. Aici aceeași idee se aplică agenților LLM: la nivelul de jos omul face aproape tot, la nivelul de sus agentul găsește, validează și repară vulnerabilitatea singur. Scala face comparabile afirmații din lucrări, rapoarte de la vendori și divulgări, care altfel sunt scrise în stiluri diferite și greu de pus alături."
-        },
-        "terms": [
-          {
-            "term": "open-weight models",
-            "meaning": "Modele ale căror parametri (weights) sunt publici, deci pot fi descărcați și rulați local, spre deosebire de modelele accesibile doar prin API."
-          },
-          {
-            "term": "SoK (Systematization of Knowledge)",
-            "meaning": "Tip de lucrare care nu propune o metodă nouă, ci strânge și organizează dovezile publicate despre un subiect."
-          }
-        ]
-      },
-      "revised": "2026-12-15T20:23:41+00:00"
-    },
-    {
-      "id": "2611.23660",
-      "url": "https://arxiv.org/abs/2611.23660",
-      "title": "Protecting Web Applications using a Multimodal AI-based System for Classifying Web Injection Attacks",
-      "authors": [
-        "Rodrigo Branco",
-        "Vinicius Cogo",
-        "Ibéria Medeiros"
-      ],
-      "published": "2026-11-18",
-      "categories": [
-        "cs.CR"
-      ],
-      "abstract": "Web applications have been essential to accessing and managing online services. Made available with weaknesses, much due to their rapid development and human error, they are exposed to frequent web injection attacks, leaving security analysts overwhelmed with threats and alerts that often lack critical details for proper risk assessment. Detecting these attacks requires inspecting the payload of network traffic packets, which becomes inaccessible when traffic is encrypted via HTTPS, as encryption hides the content of the traffic. This paper introduces a Multimodal Artificial Intelligence (AI) system to protect online services that rely on web application security by detecting and classifying web injection attacks, and provides security analysts with information to support attack prevention and incident response. The system employs unsupervised Machine Learning (ML) to flag potentially anomalous Network Flows (NetFlows). The corresponding data recorded in Web Server Logs (WebLogs) is then analysed using a heuristic framework based on Natural Language Processing (NLP) and supervised ML to detect and classify web injection attacks. Finally, the resulting classifications are scrutinised using a Similarity Search Engine (SSE) based on Locality Sensitive Hashing (LSH) to validate them. The solution handles encrypted traffic by analysing NetFlows and WebLogs, the latter in their natural, unencrypted form, by leveraging NetFlow-level metadata for anomaly detection and analysing web server logs after TLS termination, thereby avoiding any additional in-network traffic decryption. It was evaluated in the classification of eight web injection attack classes. The results demonstrated its ability to accurately identify attacks and their classes, achieving an F_1 score of 91% and an accuracy of 95%, and offering valuable insights for alert prioritisation.",
-      "added": "2026-11-21",
-      "seed": false,
-      "tier": "skip",
-      "score": 4,
-      "reason": "Web injection classification from WebLogs after TLS termination is outside the C2 beaconing thesis, though its NetFlow anomaly stage and SOC alert-triage angle make it a practical field read.",
-      "card": {
-        "summary": "Autorii propun un sistem multimodal care detectează și clasifică atacurile de tip web injection fără a decripta traficul HTTPS. Un model unsupervised semnalează NetFlow-uri anormale, apoi WebLogs corespunzătoare (după terminarea TLS) sunt analizate cu NLP și supervised ML, iar rezultatul este validat cu un Similarity Search Engine bazat pe LSH. Pe opt clase de atacuri obțin F1 de 91% și accuracy de 95%.",
-        "evaluation": "Abstractul menționează opt clase de atacuri web injection și metricile F1 (91%) și accuracy (95%). Nu numește seturi de date sau baseline-uri.",
-        "use": "Pentru teza ta e în afara subiectului, deoarece clasifică injecțiile web pe baza WebLogs, nu beaconing C2. Merită totuși o privire la prima etapă, anomaly detection unsupervised pe NetFlow, ca exemplu de pipeline în doi pași pe metadate fără payload, util în capitolul state of the art. Verifică în textul complet ce features NetFlow și ce model unsupervised folosesc și cum evaluează etapa aceea separat.",
-        "action": "note",
-        "concept": {
-          "name": "Locality Sensitive Hashing (LSH)",
-          "explanation": "LSH e o metodă de a găsi rapid elemente asemănătoare fără a compara fiecare pereche. Funcțiile de hash sunt alese astfel încât elementele apropiate să ajungă probabil în același „coș”, ca la sortarea poștei pe orașe: cauți doar în coșul potrivit. Aici ajută la validarea clasificărilor, căutând rapid cazuri similare deja cunoscute. Costul este că rezultatul e aproximativ, nu exact."
-        },
-        "terms": [
-          {
-            "term": "TLS termination",
-            "meaning": "Punctul (de obicei serverul web sau un proxy) unde traficul HTTPS este decriptat, astfel că logurile de acolo conțin cererile în clar."
-          },
-          {
-            "term": "Web injection",
-            "meaning": "Atac în care atacatorul strecoară cod sau comenzi malițioase în câmpurile de intrare ale unei aplicații web, de exemplu SQL injection."
           }
         ]
       },
